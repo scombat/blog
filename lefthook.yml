@@ -1,0 +1,21 @@
+# Git hooks, run on every machine (with or without Claude).
+# Each command calls a repo task so that local hooks, Claude hooks and CI stay identical.
+pre-commit:
+  parallel: true
+  commands:
+    format:
+      glob: "*.{js,mjs,cjs,ts,json,md,yml,yaml}"
+      run: pnpm exec prettier --check {staged_files}
+    secrets:
+      run: gitleaks git --pre-commit --staged --redact --no-banner
+    terraform-fmt:
+      glob: "*.tf"
+      run: terraform fmt -check -diff {staged_files}
+    hooks-tests:
+      glob: ".claude/hooks/*"
+      run: pnpm test:hooks
+
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}
