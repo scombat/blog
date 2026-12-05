@@ -1,0 +1,39 @@
+---
+// Tag index (G3): `ls tags/ | sort`, by frequency.
+import Base from "../layouts/Base.astro";
+import { sectionPath, ui, type Locale } from "../i18n";
+import { tagIndex } from "../lib/content";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = ui[locale];
+const tags = await tagIndex(locale);
+const other = locale === "fr" ? "en" : "fr";
+---
+
+<Base
+  locale={locale}
+  title={t.tagsTitle}
+  alternatePath={sectionPath("tags", other)}
+>
+  <div class="wrap">
+    <h1>{t.tagsTitle}</h1>
+    <p class="term-line">
+      <span class="p">$</span> ls tags/ | sort -rn
+    </p>
+    {tags.length === 0 ? (
+      <p class="empty">{t.empty}</p>
+    ) : (
+      <ul class="tag-ls">
+        {tags.map(({ tag, pieces }) => (
+          <li>
+            <span class="n">{pieces.length}</span>
+            <a href={sectionPath("tags", locale, tag)}>{tag}</a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</Base>

@@ -1,0 +1,71 @@
+---
+// 404 (N2): terminal error with the requested path, nearby content, search, `cd ~`.
+// The path and the nearby content are filled in by the browser (static page).
+import Base from "../layouts/Base.astro";
+import { homePath, ui, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = ui[locale].notFound;
+---
+
+<Base locale={locale} title={t.title} noindex>
+  <div
+    class="wrap"
+    data-404
+    data-index={`${locale === "fr" ? "" : "/en"}/search-index.json`}
+  >
+    <h1>{t.title}</h1>
+    <p class="term404">
+      <span class="l">
+        <span class="pre">steve@combat:~$</span> cd <span data-404-path>…</span>
+      </span>
+      <span class="l err">
+        bash: cd: <span data-404-path>…</span>: No such file or directory
+      </span>
+    </p>
+    <h2 class="sec">{t.nearby}</h2>
+    <ul class="nearby" data-404-nearby data-none={t.none}>
+      <li class="empty">{t.none}</li>
+    </ul>
+    <p class="acts">
+      <button class="btn" type="button" data-search-open>
+        {t.searchCta}
+      </button>
+      <a href={homePath(locale)} class="mono">
+        {t.home}
+      </a>
+    </p>
+  </div>
+  <script>
+    import { nearby, type SearchDoc } from "../lib/search";
+    const root = document.querySelector<HTMLElement>("[data-404]");
+    if (root) {
+      const path = location.pathname;
+      root
+        .querySelectorAll("[data-404-path]")
+        .forEach((el) => (el.textContent = path));
+      fetch(root.dataset["index"] ?? "/search-index.json")
+        .then((r) => (r.ok ? (r.json() as Promise<SearchDoc[]>) : []))
+        .then((docs) => {
+          const list =
+            root.querySelector<HTMLUListElement>("[data-404-nearby]");
+          const found = nearby(docs, path);
+          if (!list || found.length === 0) return;
+          list.replaceChildren(
+            ...found.map((d) => {
+              const li = document.createElement("li");
+              const a = document.createElement("a");
+              a.href = d.u;
+              a.textContent = d.t;
+              li.append(a, ` (${d.f.toLowerCase()})`);
+              return li;
+            }),
+          );
+        })
+        .catch(() => {});
+    }
+  </script>
+</Base>

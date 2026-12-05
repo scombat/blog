@@ -1,9 +1,14 @@
 {
   "$schema": "https://turborepo.com/schema.json",
+  "globalPassThroughEnv": ["PLAYWRIGHT_BROWSERS_PATH", "CI", "GITHUB_ACTIONS"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
+    },
+    "build:fixtures": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist-fixtures/**"]
     },
     "lint": {},
     "typecheck": {
@@ -11,6 +16,10 @@
     },
     "test": {
       "dependsOn": ["^build"]
+    },
+    "test:e2e": {
+      "dependsOn": ["build:fixtures"],
+      "outputs": []
     }
   }
 }

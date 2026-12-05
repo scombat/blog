@@ -1,0 +1,55 @@
+---
+// Dossier page: highlighted title, intro, progress bar, terminal tree of its episodes.
+import { render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import HighlightedTitle from "../components/HighlightedTitle.astro";
+import EpisodeTree from "../components/EpisodeTree.astro";
+import { sectionPath, ui } from "../i18n";
+import { dossiers as getDossiers, type Dossier } from "../lib/content";
+
+interface Props {
+  dossier: Dossier;
+}
+const { dossier } = Astro.props;
+const { locale, data } = dossier;
+const t = ui[locale];
+const { Content } = await render(dossier.entry);
+const total = dossier.episodes.length + data.planned.length;
+const pct = total ? Math.round((dossier.episodes.length / total) * 100) : 0;
+const other = locale === "fr" ? "en" : "fr";
+const translated = (await getDossiers(other)).some(
+  (d) => d.slug === dossier.slug,
+);
+const alternatePath = translated
+  ? sectionPath("dossiers", other, dossier.slug)
+  : undefined;
+---
+
+<Base
+  locale={locale}
+  title={data.title}
+  description={data.description}
+  alternatePath={alternatePath}
+  ogImage={`/og${dossier.path.replace(/\/$/, "")}.png`}
+>
+  <div class="wrap">
+    <p class="kicker">
+      <a href={sectionPath("dossiers", locale)}>{t.formatPlural.dossiers}</a> ·{" "}
+      {t.status[data.status]}
+    </p>
+    <HighlightedTitle title={data.title} highlight={data.highlight} />
+    <p class="intro">{data.description}</p>
+    <div class="prog" aria-hidden="true">
+      <span style={`width:${pct}%`}></span>
+    </div>
+    <p class="prog-label">{t.progress(dossier.episodes.length, total)}</p>
+    <div class="prose">
+      <Content />
+    </div>
+    <p class="term-line">
+      <span class="p">$</span> tree {t.formatPlural.dossiers.toLowerCase()}/
+      {dossier.slug}/
+    </p>
+    <EpisodeTree locale={locale} dossier={dossier} withFormat />
+  </div>
+</Base>

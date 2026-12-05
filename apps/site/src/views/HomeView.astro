@@ -1,0 +1,97 @@
+---
+// Home page (B2): big highlighted title and intro, "À la une" card, chronological list,
+// discreet "Dossiers en cours" line at the bottom.
+import Base from "../layouts/Base.astro";
+import HighlightedTitle from "../components/HighlightedTitle.astro";
+import { HOME, SITE } from "../config";
+import { formatDate, homePath, ui, type Locale } from "../i18n";
+import { dossiers as getDossiers, pieces } from "../lib/content";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = ui[locale];
+const home = HOME[locale];
+const all = await pieces(locale);
+const dossiers = await getDossiers(locale);
+// À la une: the latest pinned piece, else the latest piece of any format.
+const featured = all.find((p) => p.data.featured) ?? all[0];
+const latest = all.filter((p) => p !== featured).slice(0, 8);
+const ongoing = dossiers.filter(
+  (d) => d.data.status === "ongoing" && d.episodes.length > 0,
+);
+const dossierTitle = (slug?: string) =>
+  dossiers.find((d) => d.slug === slug)?.data.title;
+// Day and month only; the year is added when it is not the year of the latest piece.
+const refYear = all[0]?.date.getFullYear();
+const short = (d: Date) =>
+  new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", {
+    day: "numeric",
+    month: "short",
+    ...(d.getFullYear() === refYear ? {} : { year: "numeric" }),
+    timeZone: "Europe/Paris",
+  }).format(d);
+const other = locale === "fr" ? "en" : "fr";
+---
+
+<Base locale={locale} title={SITE.author} alternatePath={homePath(other)}>
+  <div class="wrap">
+    <HighlightedTitle title={home.title} highlight={home.highlight} big />
+    <p class="intro">{home.intro}</p>
+    {featured ? (
+      <>
+        <h2 class="sec">{t.featured}</h2>
+        <a class="feat" href={featured.path}>
+          <span class="fm">
+            {t.format[featured.format]} ·{" "}
+            {formatDate(featured.date, locale, "short")}
+            {featured.data.dossier && dossierTitle(featured.data.dossier) && (
+              <>
+                {" "}
+                · {t.inDossier} {dossierTitle(featured.data.dossier)}
+              </>
+            )}
+          </span>
+          <span class="ft">{featured.data.title}</span>
+          <span class="fs">{featured.data.description}</span>
+          <span class="fr">{locale === "fr" ? "Lire →" : "Read →"}</span>
+        </a>
+      </>
+    ) : (
+      <p class="empty">{t.empty}</p>
+    )}
+    {latest.length > 0 && (
+      <>
+        <h2 class="sec">{t.latest}</h2>
+        <ul class="latest">
+          {latest.map((p) => (
+            <li>
+              <span class="ty">{t.format[p.format]}</span>
+              <time class="when" datetime={p.date.toISOString()}>
+                {short(p.date)}
+              </time>
+              <a href={p.path}>{p.data.title}</a>
+              {p.data.dossier && dossierTitle(p.data.dossier) && (
+                <span class="dos">
+                  ↳ {t.inDossier} {dossierTitle(p.data.dossier)}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+    {ongoing.length > 0 && (
+      <p class="dline">
+        <span class="dl">{t.ongoingDossiers}</span>
+        {ongoing.map((d, i) => (
+          <>
+            {i > 0 && " · "}
+            <a href={d.path}>{d.data.title}</a>
+          </>
+        ))}
+      </p>
+    )}
+  </div>
+</Base>

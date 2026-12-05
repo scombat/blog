@@ -7,17 +7,19 @@
     "node": ">=26"
   },
   "scripts": {
-    "ci": "pnpm format:check && pnpm test:hooks && turbo run lint typecheck test build && pnpm secrets:scan && pnpm infra:check",
+    "ci": "pnpm format:check && pnpm test:hooks && turbo run lint typecheck test build test:e2e && pnpm secrets:scan && pnpm infra:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:hooks": "node --test \".claude/hooks/*.test.mjs\"",
     "secrets:scan": "gitleaks git --redact --no-banner",
-    "infra:check": "terraform -chdir=infra/terraform/prod fmt -check -recursive && terraform -chdir=infra/terraform/prod init -backend=false -input=false && terraform -chdir=infra/terraform/prod validate"
+    "infra:check": "terraform -chdir=infra/terraform/prod fmt -check -recursive && terraform -chdir=infra/terraform/prod init -backend=false -input=false && terraform -chdir=infra/terraform/prod validate",
+    "browsers:install": "pnpm --filter @blog/site exec playwright install --with-deps chromium"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "prettier": "3.10.2",
+    "prettier-plugin-astro": "1.1.2",
     "turbo": "2.11.13"
   }
 }

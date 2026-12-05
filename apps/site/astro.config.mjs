@@ -1,0 +1,52 @@
+// @ts-check
+import { defineConfig } from "astro/config";
+import mdx from "@astrojs/mdx";
+import { unified } from "@astrojs/markdown-remark";
+import sitemap from "@astrojs/sitemap";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import rehypeMermaid from "rehype-mermaid";
+import remarkCallouts from "./src/markdown/remark-callouts.mjs";
+import rehypeCode from "./src/markdown/rehype-code.mjs";
+import rehypeHeadingAnchors from "./src/markdown/rehype-heading-anchors.mjs";
+import rehypeFigures from "./src/markdown/rehype-figures.mjs";
+import rehypeMermaidTheme, { mermaidConfig } from "./src/markdown/mermaid.mjs";
+import notFoundPages from "./src/integrations/not-found-pages.mjs";
+
+export default defineConfig({
+  site: "https://stevecombat.fr",
+  trailingSlash: "always",
+  build: { format: "directory" },
+  // French at the root for everyone, English under /en/, no automatic redirect.
+  i18n: {
+    defaultLocale: "fr",
+    locales: ["fr", "en"],
+    routing: { prefixDefaultLocale: false, redirectToDefaultLocale: false },
+  },
+  // Validated: links are prefetched on hover.
+  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
+  integrations: [
+    mdx(),
+    notFoundPages(),
+    sitemap({
+      i18n: { defaultLocale: "fr", locales: { fr: "fr-FR", en: "en-US" } },
+      filter: (page) => !/\/404\/?$/.test(page),
+    }),
+  ],
+  markdown: {
+    // Code blocks are rendered by src/markdown/rehype-code.mjs (validated "C1" design).
+    syntaxHighlight: false,
+    // unified (remark/rehype) rather than Sätteri: KaTeX and Mermaid are unified plugins.
+    processor: unified({
+      remarkPlugins: [remarkMath, remarkCallouts],
+      rehypePlugins: [
+        [rehypeMermaid, { strategy: "inline-svg", mermaidConfig }],
+        rehypeMermaidTheme,
+        rehypeCode,
+        [rehypeKatex, { output: "html" }],
+        rehypeFigures,
+        rehypeHeadingAnchors,
+      ],
+    }),
+  },
+});

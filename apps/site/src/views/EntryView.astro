@@ -1,0 +1,138 @@
+---
+// Page of an article, a note or a lab (and of any episode of a dossier).
+import { render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import HighlightedTitle from "../components/HighlightedTitle.astro";
+import Toc from "../components/Toc.astro";
+import EpisodeTree from "../components/EpisodeTree.astro";
+import EpisodeNav from "../components/EpisodeNav.astro";
+import EndOfArticle from "../components/EndOfArticle.astro";
+import katexCss from "katex/dist/katex.min.css?url";
+import { formatDate, sectionPath, switchLocalePath, ui } from "../i18n";
+import {
+  backlinksOf,
+  dossierOf,
+  hasTranslation,
+  relatedOf,
+  type Piece,
+} from "../lib/content";
+
+interface Props {
+  piece: Piece;
+}
+const { piece } = Astro.props;
+const { locale, data } = piece;
+const t = ui[locale];
+const { Content, headings } = await render(piece.entry);
+const dossier = await dossierOf(piece);
+const idx = dossier
+  ? dossier.episodes.findIndex((p) => p.key === piece.key)
+  : -1;
+const prev = dossier && idx > 0 ? dossier.episodes[idx - 1] : undefined;
+const next = dossier && idx >= 0 ? dossier.episodes[idx + 1] : undefined;
+const total = dossier
+  ? dossier.episodes.length + dossier.data.planned.length
+  : 0;
+const other = locale === "fr" ? "en" : "fr";
+const alternatePath = (await hasTranslation(piece))
+  ? switchLocalePath(piece.path, other)
+  : undefined;
+const [backlinks, related] = await Promise.all([
+  backlinksOf(piece),
+  relatedOf(piece),
+]);
+const ogImage = `/og${piece.path.replace(/\/$/, "")}.png`;
+// KaTeX styles are loaded only on pages that contain formulas.
+const hasMath = /\$\$|(^|[^\\$])\$[^\s$][^$\n]*\$/.test(piece.body);
+const changes = [...data.changes].sort((a, b) => +b.date - +a.date);
+---
+
+<Base
+  locale={locale}
+  title={data.title}
+  description={data.description}
+  alternatePath={alternatePath}
+  ogImage={ogImage}
+  ogType="article"
+  progress
+>
+  {hasMath && <link slot="head" rel="stylesheet" href={katexCss} />}
+  <article class="wrap">
+    <p class="kicker">
+      {dossier ? (
+        <>
+          <a href={dossier.path}>
+            {t.format.dossiers} · {dossier.data.title}
+          </a>{" "}
+          · {t.episode} {data.episode}
+        </>
+      ) : (
+        <a href={sectionPath(piece.format, locale)}>
+          {t.formatPlural[piece.format]}
+        </a>
+      )}
+    </p>
+    <HighlightedTitle title={data.title} highlight={data.highlight} />
+    <p class="meta">
+      <time datetime={data.date.toISOString()}>
+        {formatDate(data.date, locale)}
+      </time>{" "}
+      · {t.readingTime(piece.minutes)}
+      {data.updated && (
+        <>
+          {" "}
+          · {t.updatedOn}{" "}
+          <time datetime={data.updated.toISOString()}>
+            {formatDate(data.updated, locale)}
+          </time>
+        </>
+      )}
+    </p>
+    {changes.length > 0 && (
+      <details class="changes">
+        <summary>{t.whatChanged}</summary>
+        <ul>
+          {changes.map((c) => (
+            <li>
+              <time datetime={c.date.toISOString()}>
+                {formatDate(c.date, locale)}
+              </time>{" "}
+              : {c.note}
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+    {dossier && (
+      <details class="ep">
+        <summary>
+          {t.episode} {data.episode} / {total} · {t.episodes.toLowerCase()}
+        </summary>
+        <EpisodeTree locale={locale} dossier={dossier} currentKey={piece.key} />
+      </details>
+    )}
+    <p class="lede">{data.description}</p>
+    <Toc locale={locale} headings={headings} file={`${piece.slug}.md`} />
+    <div class="prose">
+      <Content />
+    </div>
+    {piece.tags.length > 0 && (
+      <ul class="tags">
+        {piece.tags.map((tag) => (
+          <li>
+            <a class="tag" href={sectionPath("tags", locale, tag)}>
+              {tag}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+    <EpisodeNav locale={locale} prev={prev} next={next} />
+    <EndOfArticle
+      locale={locale}
+      slug={piece.slug}
+      backlinks={backlinks}
+      related={related}
+    />
+  </article>
+</Base>

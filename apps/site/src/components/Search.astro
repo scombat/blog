@@ -1,0 +1,74 @@
+---
+// Search modal (S1): ⌘K or the magnifier. Keyword mode searches a static index built
+// with the site; the question mode is wired to Cloudflare AI Search in a later PR.
+import { prefix, ui, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = ui[locale].searchUi;
+---
+
+<div
+  class="search-ov"
+  hidden
+  data-search
+  data-index={`${prefix(locale)}/search-index.json`}
+>
+  <div
+    class="search-dlg"
+    role="dialog"
+    aria-modal="true"
+    aria-label={ui[locale].search}
+  >
+    <div class="sbar">
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input
+        type="search"
+        placeholder={t.placeholder}
+        aria-label={t.placeholder}
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="search-results"
+        aria-autocomplete="list"
+        autocomplete="off"
+        spellcheck="false"
+        data-search-input
+      />
+      <button class="ico" type="button" data-search-close aria-label={t.close}>
+        <kbd>{t.esc}</kbd>
+      </button>
+    </div>
+    <div class="modes" role="group">
+      <button type="button" aria-pressed="true" data-mode="keywords">
+        {t.keywords}
+      </button>
+      <button type="button" aria-pressed="false" data-mode="question">
+        {t.question}
+      </button>
+    </div>
+    <p class="ai-soon" hidden data-ai-soon>
+      {t.questionSoon}
+    </p>
+    <ul
+      class="results"
+      id="search-results"
+      role="listbox"
+      data-search-results
+      data-none={t.noResult}
+    ></ul>
+    <p class="shint">{t.hint}</p>
+  </div>
+</div>

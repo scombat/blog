@@ -1,0 +1,140 @@
+/* Code blocks (C1), rendered by src/markdown/rehype-code.mjs. */
+.cb {
+  margin: 0 0 1.5em;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--code-bg);
+  position: relative;
+}
+.cb pre {
+  margin: 0;
+  background: none;
+  padding: 14px 0;
+  overflow-x: auto;
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+.cb code {
+  display: block;
+  min-width: max-content;
+}
+.cb .ln {
+  display: block;
+  position: relative;
+  padding: 0 18px;
+  min-height: 1.65em;
+}
+.cb .ln span {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
+  font-style: var(--shiki-light-font-style);
+}
+html[data-theme="dark"] .cb .ln span {
+  font-style: var(--shiki-dark-font-style);
+}
+.cb .ln.hlt {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.cb .ln.ins {
+  background: color-mix(in srgb, #40a02b 16%, transparent);
+}
+.cb .ln.del {
+  background: color-mix(in srgb, #d20f39 14%, transparent);
+}
+.cb .ln.ins::before,
+.cb .ln.del::before {
+  position: absolute;
+  left: 14px;
+  color: var(--text-3);
+}
+.cb .ln.ins::before {
+  content: "+";
+}
+.cb .ln.del::before {
+  content: "−";
+}
+.cb.diff .ln {
+  padding-left: 34px;
+}
+/* Line numbers in their own column, separate from the diff markers. */
+.cb.num .ln {
+  padding-left: 44px;
+}
+.cb.num .ln::after {
+  content: attr(data-n);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  text-align: right;
+  color: var(--text-3);
+  opacity: 0.6;
+  user-select: none;
+}
+.cb.num.diff .ln {
+  padding-left: 66px;
+}
+.cb.num.diff .ln.ins::before,
+.cb.num.diff .ln.del::before {
+  left: 44px;
+}
+/* Terminal: commands get a `$` prompt, output is dimmed. */
+.cb .ln.cmdl::before {
+  content: "$ ";
+  color: var(--text-3);
+  user-select: none;
+}
+.cb .ln.o {
+  color: var(--text-2);
+}
+.cb .hd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 16px;
+  font: 500 0.8rem var(--font-mono);
+  color: var(--text-3);
+  border-bottom: 1px solid var(--line);
+}
+.cb .hd .tt {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cb .dots {
+  display: none;
+  gap: 6px;
+}
+.cb.term .dots {
+  display: inline-flex;
+}
+.cb .dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--chip-line);
+  display: inline-block;
+}
+.cp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 0.78rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 0.25px solid transparent;
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.cp:hover {
+  color: var(--text);
+  border-color: var(--chip-line);
+}
+.cp.done {
+  color: var(--ok);
+}

@@ -1,0 +1,35 @@
+---
+// Previous / next episode cards (E2). Equal height, title clamped to 2 lines,
+// at most a third of the width each, placed at the edges.
+import { ui, type Locale } from "../i18n";
+import type { Piece } from "../lib/content";
+
+interface Props {
+  locale: Locale;
+  prev?: Piece | undefined;
+  next?: Piece | undefined;
+}
+const { locale, prev, next } = Astro.props;
+const t = ui[locale];
+---
+
+{(prev || next) && (
+  <nav class="pn" aria-label={t.episodes}>
+    {prev && (
+      <a class="pv" href={prev.path} rel="prev">
+        <span class="pl">
+          <span class="ar">←</span> {t.episode} {prev.data.episode}
+        </span>
+        <span class="pt">{prev.data.title}</span>
+      </a>
+    )}
+    {next && (
+      <a class="nx" href={next.path} rel="next">
+        <span class="pl">
+          {t.episode} {next.data.episode} <span class="ar">→</span>
+        </span>
+        <span class="pt">{next.data.title}</span>
+      </a>
+    )}
+  </nav>
+)}

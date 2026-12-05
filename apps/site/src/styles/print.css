@@ -1,0 +1,65 @@
+/* Print stylesheet (validated): no navigation, table of contents or progress bar;
+   the highlight becomes a black underline; external links show their URL;
+   code on a white background with a border. */
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #fff;
+    --text: #000;
+    --code-bg: #fff;
+  }
+  body {
+    font-size: 11pt;
+    background: #fff;
+    color: #000;
+  }
+  .site-nav,
+  .menu-btn,
+  .panel,
+  .role,
+  .caret,
+  .progress,
+  .toc,
+  .search-ov,
+  .socials,
+  .cp,
+  .al,
+  .pn,
+  .skip {
+    display: none !important;
+  }
+  .site-header {
+    position: static;
+    border-bottom: 1px solid #000;
+  }
+  mark.hl::before {
+    background: none;
+    border-bottom: 3px solid #000;
+    border-radius: 0;
+    transform: none;
+  }
+  .prose a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #444;
+  }
+  .cb {
+    border: 1px solid #bbb;
+    background: #fff;
+    break-inside: avoid;
+  }
+  .cb pre {
+    white-space: pre-wrap;
+  }
+  .co,
+  figure,
+  table {
+    break-inside: avoid;
+  }
+  .ep {
+    display: none;
+  }
+  main {
+    padding: 0;
+  }
+}

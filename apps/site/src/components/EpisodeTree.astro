@@ -1,0 +1,78 @@
+---
+// `tree dossiers/<slug>/` with the current episode marked "← ici" and, when the dossier
+// enables it, the planned episodes as dimmed lines with a violet `# TODO`.
+import { treeLines } from "../lib/tree";
+import { ui, type Locale } from "../i18n";
+import type { Dossier } from "../lib/content";
+
+interface Props {
+  locale: Locale;
+  dossier: Dossier;
+  currentKey?: string | undefined;
+  withFormat?: boolean;
+}
+const { locale, dossier, currentKey, withFormat = false } = Astro.props;
+const t = ui[locale];
+type Row =
+  | {
+      kind: "ep";
+      n: number;
+      title: string;
+      href: string;
+      key: string;
+      format: string;
+    }
+  | { kind: "todo"; n: number; title: string };
+const rows: Row[] = [
+  ...dossier.episodes.map((p): Row => ({
+    kind: "ep",
+    n: p.data.episode ?? 0,
+    title: p.data.title,
+    href: p.path,
+    key: p.key,
+    format: t.format[p.format].toLowerCase(),
+  })),
+  ...dossier.data.planned.map((title, i): Row => ({
+    kind: "todo",
+    n: dossier.episodes.length + i + 1,
+    title,
+  })),
+];
+const lines = treeLines(
+  rows,
+  (r) => r.kind === "ep" || dossier.data.showPlanned,
+);
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<ul class="tree">
+  <li class="root">{dossier.slug}/</li>
+  {lines.map(({ item, connector }) =>
+    item.kind === "ep" ? (
+      item.key === currentKey ? (
+        <li class="cur" aria-current="page">
+          <span class="br">{connector}</span>
+          {pad(item.n)}
+          {withFormat && `-${item.format}`} {item.title}{" "}
+          <span class="here">{t.here}</span>
+        </li>
+      ) : (
+        <li>
+          <span class="br">{connector}</span>
+          <a href={item.href}>
+            {pad(item.n)}
+            {withFormat && `-${item.format}`} {item.title}
+          </a>
+        </li>
+      )
+    ) : (
+      <li class="up">
+        <span class="br">{connector}</span>
+        <span class="ut">
+          {pad(item.n)} {item.title}
+        </span>
+        <span class="todo"># TODO</span>
+      </li>
+    ),
+  )}
+</ul>
