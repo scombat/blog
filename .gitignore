@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.turbo/
+.astro/
+.wrangler/
+coverage/
+*.log
+.DS_Store
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.auto.tfvars.example
+crash.log
+
+# Secrets never live in the repo
+.env
+.env.*
+!.env.example
+.dev.vars
