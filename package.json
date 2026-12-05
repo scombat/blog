@@ -1,0 +1,23 @@
+{
+  "name": "stevecombat-blog",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "ci": "pnpm format:check && pnpm test:hooks && turbo run lint typecheck test build && pnpm secrets:scan && pnpm infra:check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:hooks": "node --test \".claude/hooks/*.test.mjs\"",
+    "secrets:scan": "gitleaks git --redact --no-banner",
+    "infra:check": "terraform -chdir=infra/terraform/prod fmt -check -recursive && terraform -chdir=infra/terraform/prod init -backend=false -input=false && terraform -chdir=infra/terraform/prod validate"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "prettier": "3.10.2",
+    "turbo": "2.11.13"
+  }
+}
