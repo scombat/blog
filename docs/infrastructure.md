@@ -64,8 +64,8 @@ locally with `pnpm infra:check` (format, init without backend, validate).
    and runs the smoke checks through Access. The URL is on the PR
    ("View deployment"), behind Access.
 3. When the PR closes, `preview-cleanup.yml` destroys the environment and
-   deletes the workspace. The `blog-previews` project's auto-destroy setting
-   catches anything left behind.
+   deletes the workspace. Each PR workspace is created with auto-destroy
+   after 3 days of inactivity, which catches anything left behind.
 
 PR environments read the CI credentials from `blog-prod`: they work once
 production has been deployed once.
@@ -126,8 +126,9 @@ an issue.
 1. Organization on the **Standard** plan (ephemeral workspaces).
 2. Project `blog` with the workspace **`blog-prod`** (CLI-driven, remote
    execution).
-3. Project **`blog-previews`**, settings → auto-destroy after 3 days of
-   inactivity.
+3. Project **`blog-previews`**, empty: CI creates one workspace per PR in
+   it, with auto-destroy after 3 days of inactivity
+   (`scripts/deploy/hcp.mjs`).
 4. Variable set `blog-cloudflare`, applied to both projects:
    - environment variable `CLOUDFLARE_API_TOKEN` = the `blog-terraform`
      token, **sensitive**;

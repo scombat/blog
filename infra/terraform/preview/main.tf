@@ -2,7 +2,7 @@
 # workers.dev, behind the Cloudflare Access application of the production
 # workspace (which covers every workers.dev address). Each PR has its own
 # HCP Terraform workspace, created by CI and destroyed when the PR closes;
-# the project's auto-destroy setting catches anything CI missed.
+# its auto-destroy setting (3 days of inactivity) catches anything CI missed.
 
 resource "cloudflare_worker" "preview" {
   account_id = var.account_id

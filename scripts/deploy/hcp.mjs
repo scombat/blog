@@ -53,9 +53,13 @@ export async function findWorkspace(name) {
   return body?.data ?? null;
 }
 
+// A forgotten PR environment destroys itself after this much inactivity
+// (HCP Terraform Standard or above). CI normally destroys it when the PR closes.
+export const PREVIEW_AUTO_DESTROY = "3d";
+
 /**
  * Creates the workspace in the previews project if it does not exist. The
- * project carries the shared variable set and the auto-destroy setting.
+ * project carries the shared variable set.
  */
 export async function ensurePreviewWorkspace(name) {
   const existing = await findWorkspace(name);
@@ -71,7 +75,12 @@ export async function ensurePreviewWorkspace(name) {
     body: JSON.stringify({
       data: {
         type: "workspaces",
-        attributes: { name, "execution-mode": "remote", "auto-apply": false },
+        attributes: {
+          name,
+          "execution-mode": "remote",
+          "auto-apply": false,
+          "auto-destroy-activity-duration": PREVIEW_AUTO_DESTROY,
+        },
         relationships: {
           project: { data: { type: "projects", id: project.id } },
         },
