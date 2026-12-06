@@ -34,18 +34,21 @@ export function mergedPull(pulls, sha) {
   return pulls.find((p) => p.merged_at && p.merge_commit_sha === sha) ?? null;
 }
 
-/** Latest successful CI run of the PR head that still has the build. */
-export function pickRun(runs, headSha) {
-  return (
-    runs
-      .filter(
-        (r) =>
-          r.head_sha === headSha &&
-          r.conclusion === "success" &&
-          r.event === "pull_request",
-      )
-      .sort((a, b) => b.run_number - a.run_number)[0] ?? null
-  );
+// The job of ci.yml that builds the site and uploads the artifact. Auto-merge
+// fires as soon as this required job passes, while other jobs of the same run
+// (the PR preview) may still be running: only this job's result counts.
+export const BUILD_JOB = "ci";
+
+/** PR runs of the head, newest first, whatever their overall status. */
+export function candidateRuns(runs, headSha) {
+  return runs
+    .filter((r) => r.head_sha === headSha && r.event === "pull_request")
+    .sort((a, b) => b.run_number - a.run_number);
+}
+
+/** True when the build job of a run passed. */
+export function buildPassed(jobs) {
+  return jobs.some((j) => j.name === BUILD_JOB && j.conclusion === "success");
 }
 
 async function main() {
@@ -67,12 +70,21 @@ async function main() {
   }
 
   const { workflow_runs: runs } = await github(
-    `/actions/workflows/ci.yml/runs?head_sha=${pull.head.sha}&status=success&per_page=100`,
+    `/actions/workflows/ci.yml/runs?head_sha=${pull.head.sha}&event=pull_request&per_page=100`,
   );
-  const run = pickRun(runs, pull.head.sha);
+  let run = null;
+  for (const candidate of candidateRuns(runs, pull.head.sha)) {
+    const { jobs } = await github(
+      `/actions/runs/${candidate.id}/jobs?per_page=100`,
+    );
+    if (buildPassed(jobs)) {
+      run = candidate;
+      break;
+    }
+  }
   if (!run)
     throw new Error(
-      `No successful CI run for PR #${pull.number} at ${pull.head.sha}.`,
+      `No CI run with a successful ${BUILD_JOB} job for PR #${pull.number} at ${pull.head.sha}.`,
     );
 
   const { artifacts } = await github(

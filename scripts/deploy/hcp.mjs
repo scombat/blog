@@ -33,9 +33,11 @@ async function api(path, init = {}) {
   });
   if (response.status === 404) return null;
   if (!response.ok) {
-    throw new Error(
+    const error = new Error(
       `HCP Terraform ${init.method ?? "GET"} ${path}: ${response.status} ${await response.text()}`,
     );
+    error.status = response.status;
+    throw error;
   }
   return response.status === 204 ? {} : response.json();
 }
@@ -115,13 +117,41 @@ export async function ensurePreviewWorkspace(name) {
   return created.data;
 }
 
+/**
+ * Retries `action` while it fails with HTTP 409. Right after a destroy, HCP
+ * Terraform answers safe-delete with 409 "Latest workspace state is being
+ * processed" until it has read the new (empty) state.
+ */
+export async function retryOnConflict(
+  action,
+  {
+    attempts = 10,
+    delayMs = 15_000,
+    sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+  } = {},
+) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await action();
+    } catch (error) {
+      if (error.status !== 409 || attempt >= attempts) throw error;
+      console.warn(
+        `HCP Terraform busy (409), retry ${attempt}/${attempts - 1}`,
+      );
+      await sleep(delayMs);
+    }
+  }
+}
+
 /** Deletes a workspace only if it manages nothing any more. */
 export async function safeDeleteWorkspace(name) {
   const workspace = await findWorkspace(name);
   if (!workspace) return false;
-  await api(`/workspaces/${workspace.id}/actions/safe-delete`, {
-    method: "POST",
-  });
+  await retryOnConflict(() =>
+    api(`/workspaces/${workspace.id}/actions/safe-delete`, {
+      method: "POST",
+    }),
+  );
   return true;
 }
 
