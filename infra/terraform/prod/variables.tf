@@ -36,7 +36,7 @@ variable "media_subdomain" {
 # Personal addresses live in the HCP Terraform workspace, never in the repo.
 
 variable "access_email" {
-  description = "Login address of the Cloudflare account, allowed through Cloudflare Access."
+  description = "Address allowed through Cloudflare Access (receives the one-time PIN)."
   type        = string
   sensitive   = true
 }
