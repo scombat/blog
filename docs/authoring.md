@@ -328,6 +328,12 @@ for the findings Steve accepts. `/translate [file or slug]` writes the English v
 it, has it read a second time in a separate context, then hands it to Steve, who reads the
 whole English text; `pnpm translate:stamp` runs only after that reading.
 
+Both commands are reserved to Steve: Claude cannot start them, on purpose (the cold review and
+the translation begin when Steve decides the text is ready). They are typed in the Claude Code
+session itself: the terminal, or the Code tab of the Claude app. Typed as a message in a
+project thread, `/review-content` reaches Claude as plain text and starts nothing: open the
+session of the thread in the Code tab and type the command there.
+
 Hooks (`.claude/settings.json`, tested by `pnpm test:claude`):
 
 | When                                     | Hook                | What it does                                                                                                   |
