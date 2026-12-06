@@ -113,7 +113,6 @@ an issue.
 2. Workers & Pages: open it once so the account has a **workers.dev
    subdomain**.
 3. Zero Trust: open it once and pick a **team name** (free plan is enough).
-   One-time PIN login is on by default.
 4. R2: open it once and **enable R2** (free tier). The API refuses to
    create buckets until then ("Please enable R2 through the Cloudflare
    Dashboard").
@@ -143,7 +142,7 @@ an issue.
    - Terraform variable `account_id` = the account ID.
 5. Workspace `blog-prod`, category **Terraform variable** (not
    environment variable), both **sensitive**:
-   `access_email` (address that receives the Access one-time PIN) and
+   `access_email` (the **login address of the Cloudflare account**: Access on workers.dev signs in with the Cloudflare account) and
    `contact_forward_to` (mailbox that receives `contact@`).
 6. Organization settings → Teams → `owners` → **team API token** (1-year
    expiry recommended). On a paid plan, prefer a dedicated `blog-ci` team
@@ -167,7 +166,7 @@ Until step 3 is done, the deployment jobs are skipped. Then run the
 merge any PR: it creates the zone (pending),
 the Worker, the bucket, Access and the CI tokens, then deploys the site to
 `https://blog.<subdomain>.workers.dev`, behind Access. Open it to check:
-Cloudflare sends a PIN to `access_email`.
+Access asks you to sign in with your Cloudflare account.
 
 A pending zone is deleted by Cloudflare after 28 days: delegate within
 that time, or the next apply recreates it with new name servers.

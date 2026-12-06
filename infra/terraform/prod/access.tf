@@ -1,6 +1,6 @@
 # Cloudflare Access protects every workers.dev address (decided by Steve).
-# Two reusable policies: Steve signs in with a one-time PIN sent to his
-# address, CI presents a service token.
+# Two reusable policies: Steve signs in with his Cloudflare account (the
+# identity Access uses on workers.dev), CI presents a service token.
 
 resource "cloudflare_zero_trust_access_service_token" "ci" {
   account_id = var.account_id
