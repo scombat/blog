@@ -1,6 +1,7 @@
 // Content model. One folder per format, one sub-folder per language:
 //   src/content/<format>/<lang>/<slug>.md(x)
-// The French and English versions of a piece share the same slug.
+// An English file has its own English slug and names the French piece it
+// translates in `translationOf` (docs/authoring.md, "Translating").
 // Schemas live in src/schema.ts (shared with the content tools); format contracts
 // are described in docs/formats/<format>.md and tested against them.
 import { defineCollection } from "astro:content";

@@ -17,6 +17,9 @@ pre-commit:
     content:
       glob: "apps/site/src/content/**/*.{md,mdx}"
       run: pnpm check:content {staged_files}
+    translation:
+      glob: "apps/site/src/content/**/*.{md,mdx}"
+      run: pnpm translate:check {staged_files}
     content-tools-tests:
       glob:
         - "apps/site/scripts/**/*.mjs"
@@ -28,6 +31,11 @@ pre-commit:
     glossary-tests:
       glob: "packages/glossary/**"
       run: pnpm --filter @blog/glossary test
+    translate-tests:
+      glob:
+        - "packages/translate/**"
+        - "packages/glossary/data/**"
+      run: pnpm --filter @blog/translate test
 
 commit-msg:
   commands:

@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 import HighlightedTitle from "../components/HighlightedTitle.astro";
 import PieceList from "../components/PieceList.astro";
 import { sectionPath, ui, type Locale } from "../i18n";
-import { dossiers, tagIndex, type Piece } from "../lib/content";
+import { dossiers, tagIndex, translateTag, type Piece } from "../lib/content";
 
 interface Props {
   locale: Locale;
@@ -15,13 +15,18 @@ const { locale, tag, pieces } = Astro.props;
 const t = ui[locale];
 const feed = `${sectionPath("tags", locale, tag)}rss.xml`;
 const other = locale === "fr" ? "en" : "fr";
-const translated = (await tagIndex(other)).some((x) => x.tag === tag);
+const otherTag = translateTag(tag, other);
+const translated =
+  otherTag !== undefined &&
+  (await tagIndex(other)).some((x) => x.tag === otherTag);
 ---
 
 <Base
   locale={locale}
   title={`#${tag}`}
-  alternatePath={translated ? sectionPath("tags", other, tag) : undefined}
+  alternatePath={
+    translated && otherTag ? sectionPath("tags", other, otherTag) : undefined
+  }
 >
   <link
     slot="head"

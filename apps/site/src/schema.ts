@@ -5,6 +5,24 @@
 // Plain TypeScript without Astro virtual modules: Node runs it directly.
 import { z } from "astro/zod";
 
+const slug = z
+  .string()
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "slugs are kebab-case");
+
+/**
+ * Fields of an English file only: the French piece it translates, and the hash of
+ * the French version it was checked against (`pnpm translate:stamp`).
+ */
+const translation = {
+  /** English only: slug of the French piece this file translates. */
+  translationOf: slug.optional(),
+  /** English only: source hash of the translated French version, set by pnpm translate:stamp. */
+  sourceHash: z
+    .string()
+    .regex(/^[0-9a-f]{16}$/, "sourceHash is set by pnpm translate:stamp")
+    .optional(),
+};
+
 const change = z.object({
   date: z.coerce.date(),
   note: z.string().min(1),
@@ -34,6 +52,7 @@ export const entry = z
     featured: z.boolean().default(false),
     /** Explicit "Voir aussi" list (slugs, any format). Falls back to shared tags. */
     related: z.array(z.string()).default([]),
+    ...translation,
     /** Never set to false automatically: Steve decides. */
     draft: z.boolean().default(true),
   })
@@ -57,6 +76,7 @@ export const dossier = z
     showPlanned: z.boolean().default(false),
     planned: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
+    ...translation,
     draft: z.boolean().default(true),
   })
   .refine((d) => !d.highlight || d.title.includes(d.highlight), {

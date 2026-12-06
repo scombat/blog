@@ -9,6 +9,8 @@ planned:
   - Signing artifacts with Sigstore
   - "SBOM: what to actually do with it"
 tags: [security, supply-chain]
+translationOf: supply-chain-logicielle
+sourceHash: 5caea6ea41cc79f0
 draft: false
 ---
 

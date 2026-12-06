@@ -5,7 +5,7 @@ import Base from "../layouts/Base.astro";
 import HighlightedTitle from "../components/HighlightedTitle.astro";
 import EpisodeTree from "../components/EpisodeTree.astro";
 import { sectionPath, ui } from "../i18n";
-import { dossiers as getDossiers, type Dossier } from "../lib/content";
+import { dossierTranslationPath, type Dossier } from "../lib/content";
 
 interface Props {
   dossier: Dossier;
@@ -16,13 +16,7 @@ const t = ui[locale];
 const { Content } = await render(dossier.entry);
 const total = dossier.episodes.length + data.planned.length;
 const pct = total ? Math.round((dossier.episodes.length / total) * 100) : 0;
-const other = locale === "fr" ? "en" : "fr";
-const translated = (await getDossiers(other)).some(
-  (d) => d.slug === dossier.slug,
-);
-const alternatePath = translated
-  ? sectionPath("dossiers", other, dossier.slug)
-  : undefined;
+const alternatePath = await dossierTranslationPath(dossier);
 ---
 
 <Base

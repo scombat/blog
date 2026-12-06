@@ -8,12 +8,12 @@ import EpisodeTree from "../components/EpisodeTree.astro";
 import EpisodeNav from "../components/EpisodeNav.astro";
 import EndOfArticle from "../components/EndOfArticle.astro";
 import katexCss from "katex/dist/katex.min.css?url";
-import { formatDate, sectionPath, switchLocalePath, ui } from "../i18n";
+import { formatDate, sectionPath, ui } from "../i18n";
 import {
   backlinksOf,
   dossierOf,
-  hasTranslation,
   relatedOf,
+  translationPath,
   type Piece,
 } from "../lib/content";
 
@@ -33,10 +33,7 @@ const next = dossier && idx >= 0 ? dossier.episodes[idx + 1] : undefined;
 const total = dossier
   ? dossier.episodes.length + dossier.data.planned.length
   : 0;
-const other = locale === "fr" ? "en" : "fr";
-const alternatePath = (await hasTranslation(piece))
-  ? switchLocalePath(piece.path, other)
-  : undefined;
+const alternatePath = await translationPath(piece);
 const [backlinks, related] = await Promise.all([
   backlinksOf(piece),
   relatedOf(piece),
