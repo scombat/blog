@@ -62,3 +62,14 @@ cloud sessions with this repository alone. Cloud threads of a Claude project do 
 nor the permission rules of `settings.json`; they do load `CLAUDE.md` and the skills
 ([Claude Code docs](https://code.claude.com/docs/en/claude-projects.md#what-threads-pick-up-from-your-repositories)).
 The repo tasks, the git hooks (Lefthook) and CI hold the same checks everywhere.
+
+Steve's choices (2026-12-06):
+
+- **Writing sessions run on Steve's computer** (a local Claude Code session, or a project
+  thread run there through Remote Control), so every hook runs while a piece is written.
+- **Cloud threads of the project** start with `bash scripts/session-start.sh` (tools, git
+  hooks, context), then run by hand what a hook would have run: the content checks after each
+  content change (`pnpm check:content`, `pnpm check:spelling`, `pnpm check:style`,
+  `pnpm translate:status`), and Steve's confirmation before any `draft: false`. This is a
+  standing rule of the project instructions; the git hooks at commit and CI still enforce
+  the checks.
