@@ -1,0 +1,11 @@
+# House rule 7: adverbs that play down the difficulty.
+extends: existence
+message: "Minimise la difficulté : « %s »."
+level: warning
+ignorecase: true
+tokens:
+  - simplement
+  - facilement
+  - évidemment
+  - il suffit de
+  - il suffit d['’]

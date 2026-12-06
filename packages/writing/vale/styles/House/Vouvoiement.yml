@@ -1,0 +1,10 @@
+# House rule 2: addressing the reader with "vous" must be justified.
+extends: existence
+message: "Vouvoiement à justifier : « %s »."
+level: warning
+ignorecase: false
+tokens:
+  - "[Vv]ous"
+  - "[Vv]otre"
+  - "[Vv]os"
+  - "(?:[Ll]e|[Ll]a|[Ll]es) [Vv]ôtres?"

@@ -1,0 +1,7 @@
+# House rule 11: sentences of more than 35 words.
+extends: occurrence
+message: "Phrase de plus de 35 mots."
+level: warning
+scope: sentence
+max: 35
+token: "[\\p{L}\\p{N}]+(?:['’-][\\p{L}\\p{N}]+)*"

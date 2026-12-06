@@ -1,0 +1,7 @@
+# House rule 13: a space before ; : ! ? (the site turns it into a non-breaking space).
+extends: existence
+message: "Espace manquante avant « %s »."
+level: warning
+nonword: true
+tokens:
+  - "(?<=[\\p{L}\\p{N})\\]»])[;:!?](?=\\s|$)"

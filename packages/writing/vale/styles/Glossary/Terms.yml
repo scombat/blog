@@ -1,0 +1,364 @@
+# Variants rejected by the glossary (level warning).
+# Generated from packages/glossary/data by `pnpm writing:generate`: do not edit.
+extends: substitution
+message: "Glossaire : préférer « %s » à « %s »."
+level: warning
+ignorecase: true
+swap:
+  access\s+control: contrôle d'accès
+  access\s+token: jeton d'accès
+  agentic\s+AI: IA agentique
+  aggregate: agrégat
+  alert: alerte
+  alignment: alignement
+  allowlist: liste d'autorisation
+  anonymization: anonymisation
+  anti-pattern: antipatron
+  application\s+security: sécurité applicative
+  artificial\s+intelligence: intelligence artificielle
+  asymmetric\s+encryption: chiffrement asymétrique
+  asynchronous\s+processing: traitement asynchrone
+  attack\s+chain: chaîne d'attaque
+  attack\s+path: chemin d'attaque
+  attack\s+surface: surface d'attaque
+  attack\s+vector: vecteur d'attaque
+  attention\s+mechanism: mécanisme d'attention
+  audit\s+trail: piste d'audit
+  auditability: auditabilité
+  authentication: authentification
+  authorization: autorisation
+  auto\s+scaling: mise à l'échelle automatique
+  autonomous\s+agent: agent autonome
+  autoscaling: mise à l'échelle automatique
+  availability: disponibilité
+  availability\s+zone: zone de disponibilité
+  backdoor(?!(?<=backdoor)\s+attack): porte dérobée
+  backpropagation: rétropropagation
+  backward\s+compatibility: rétrocompatibilité
+  bandwidth: bande passante
+  batch\s+processing: traitement par lots
+  blacklist: liste de blocage
+  block\s+storage: stockage par blocs
+  blocklist: liste de blocage
+  bottleneck: goulot d'étranglement
+  bounded\s+context: contexte délimité
+  brute\s+force\s+attack: attaque par force brute
+  business\s+continuity\s+plan: plan de continuité d'activité
+  cache\s+invalidation: invalidation du cache
+  cache\s+key: clé de cache
+  capacity\s+planning: planification de capacité
+  certificate\s+authority: autorité de certification
+  chain\s+of\s+thought: chaîne de pensée
+  chain\s+of\s+trust: chaîne de confiance
+  ciphertext: texte chiffré
+  classification\s+model: modèle de classification
+  classifier: classifieur
+  code\s+coverage: couverture de code
+  code\s+quality: qualité du code
+  code\s+review: revue de code
+  cohérence\s+éventuelle: cohérence à terme
+  cohesion: cohésion
+  compiler: compilateur
+  compliance: conformité
+  compromise: compromission
+  concept\s+drift: dérive conceptuelle
+  concurrency: concurrence
+  confidentiality: confidentialité
+  confusion\s+matrix: matrice de confusion
+  container: conteneur
+  containerization: conteneurisation
+  context\s+length: longueur de contexte
+  context\s+window: fenêtre de contexte
+  continuous\s+delivery: livraison continue
+  continuous\s+deployment: déploiement continu
+  continuous\s+improvement: amélioration continue
+  continuous\s+integration: intégration continue
+  convolutional\s+neural\s+network: réseau de neurones convolutif
+  coordinated\s+vulnerability\s+disclosure: divulgation coordonnée des vulnérabilités
+  correlation: corrélation
+  cosine\s+similarity: similarité cosinus
+  credentials: informations d'identification
+  cross-attention: attention croisée
+  dashboard: tableau de bord
+  data(?!(?<=data)\s+plane)(?!(?<=Change\s+data)\s+Capture): donnée
+  data\s+augmentation: augmentation de données
+  data\s+breach: violation de données
+  data\s+drift: dérive des données
+  data\s+exfiltration: exfiltration de données
+  data\s+leak: fuite de données
+  data\s+minimization: minimisation des données
+  data\s+poisoning: empoisonnement des données
+  data\s+protection: protection des données
+  data\s+residency: résidence des données
+  data\s+schema: schéma de données
+  data\s+warehouse: entrepôt de données
+  database: base de données
+  dead\s+code: code mort
+  deadlock: interblocage
+  debugger: débogueur
+  debugging: débogage
+  declarative\s+configuration: configuration déclarative
+  decoupling: découplage
+  décryptage: déchiffrement
+  décryptaient: déchiffrer
+  décryptais: déchiffrer
+  décryptait: déchiffrer
+  décryptant: déchiffrer
+  décrypte: déchiffrer
+  décrypté: déchiffrer
+  décryptée: déchiffrer
+  décryptées: déchiffrer
+  décryptent: déchiffrer
+  décrypter: déchiffrer
+  décryptera: déchiffrer
+  décrypterai: déchiffrer
+  décrypteraient: déchiffrer
+  décrypterais: déchiffrer
+  décrypterait: déchiffrer
+  décrypteras: déchiffrer
+  décrypterez: déchiffrer
+  décrypterons: déchiffrer
+  décrypteront: déchiffrer
+  décryptes: déchiffrer
+  décryptés: déchiffrer
+  décryptez: déchiffrer
+  décryptiez: déchiffrer
+  décryptions: déchiffrer
+  décryptons: déchiffrer
+  deep\s+learning: apprentissage profond
+  default\s+value: valeur par défaut
+  denial\s+of\s+service: déni de service
+  dependency(?!(?<=dependency)\s+confusion): dépendance
+  deserialization: désérialisation
+  design\s+pattern: patron de conception
+  dev\s+environment: environnement de développement
+  digital\s+certificate: certificat numérique
+  digital\s+signature: signature numérique
+  digital\s+sovereignty: souveraineté numérique
+  dimensionality: dimensionnalité
+  dimensionality\s+reduction: réduction de dimensionnalité
+  directory\s+traversal: traversée de répertoires
+  disaster\s+recovery: reprise après sinistre
+  disaster\s+recovery\s+plan: plan de reprise d'activité
+  distributed\s+architecture: architecture distribuée
+  distributed\s+lock: verrou distribué
+  distributed\s+trace: trace distribuée
+  distributed\s+transaction: transaction distribuée
+  DNS\s+record: enregistrement DNS
+  domain-driven\s+design: conception pilotée par le domaine
+  domain\s+event: événement de domaine
+  domain\s+name: nom de domaine
+  dynamic\s+analysis: analyse dynamique
+  dynamic\s+typing: typage dynamique
+  elasticity: élasticité
+  encryption\s+at\s+rest: chiffrement au repos
+  encryption\s+in\s+transit: chiffrement en transit
+  end-to-end\s+encryption: chiffrement de bout en bout
+  end-to-end\s+test: test de bout en bout
+  entry\s+point: point d'entrée
+  ephemeral\s+environment: environnement éphémère
+  error\s+budget: budget d'erreur
+  error\s+handling: gestion des erreurs
+  Euclidean\s+distance: distance euclidienne
+  event-driven\s+architecture: architecture événementielle
+  event\s+handler: gestionnaire d'événements
+  eventual\s+consistency: cohérence à terme
+  execution: exécution
+  explainability: explicabilité
+  exponential\s+backoff: temporisation exponentielle
+  F1\s+score: score F1
+  failback: retour au système principal
+  faille\s+de\s+sécurité: vulnérabilité
+  failover: basculement
+  false\s+negative: faux négatif
+  false\s+positive: faux positif
+  fault\s+tolerance: tolérance aux pannes
+  file\s+storage: stockage de fichiers
+  filesystem: système de fichiers
+  firewall: pare-feu
+  foundation\s+model: modèle de fondation
+  function\s+call: appel de fonction
+  GenAI: IA générative
+  generalization: généralisation
+  generative\s+AI: IA générative
+  generative\s+model: modèle génératif
+  governance: gouvernance
+  graceful\s+degradation: dégradation progressive
+  gradient\s+descent: descente de gradient
+  hash\s+function: fonction de hachage
+  hashing: hachage
+  hexagonal\s+architecture: architecture hexagonale
+  high\s+availability: haute disponibilité
+  horizontal\s+scaling: mise à l'échelle horizontale
+  hybrid\s+search: recherche hybride
+  hyperparameter: hyperparamètre
+  identifier: identifiant
+  identity\s+and\s+access\s+management: gestion des identités et des accès
+  immutability: immuabilité
+  imperative\s+configuration: configuration impérative
+  inbound\s+traffic: trafic entrant
+  incident\s+management: gestion des incidents
+  incident\s+response: réponse à incident
+  indicator\s+of\s+compromise: indicateur de compromission
+  infra: infrastructure
+  infrastructure\s+as\s+code: infrastructure en tant que code
+  integration\s+test: test d'intégration
+  integrity: intégrité
+  interface\s+contract: contrat d'interface
+  interpretability: interprétabilité
+  IP\s+address: adresse IP
+  IT\s+security: sécurité informatique
+  jitter: gigue
+  key\s+management: gestion des clés
+  key\s+rotation: rotation des clés
+  labeling: annotation
+  language\s+model: modèle de langage
+  large\s+language\s+model: grand modèle de langage
+  latency: latence
+  least\s+privilege: moindre privilège
+  load\s+balancer: équilibreur de charge
+  load\s+balancing: équilibrage de charge
+  load\s+test: test de charge
+  loose\s+coupling: couplage faible
+  loss\s+function: fonction de perte
+  machine\s+learning: apprentissage automatique
+  maintainability: maintenabilité
+  man-in-the-middle\s+attack: attaque de l'intercepteur
+  memory\s+footprint: empreinte mémoire
+  memory\s+leak: fuite de mémoire
+  message\s+broker: courtier de messages
+  message\s+queue: file de messages
+  mitigation: atténuation
+  model\s+drift: dérive du modèle
+  model\s+extraction: extraction de modèle
+  model\s+poisoning: empoisonnement du modèle
+  modular\s+monolith: monolithe modulaire
+  monolithic\s+architecture: architecture monolithique
+  multi-agent\s+system: système multiagent
+  multi-factor\s+authentication: authentification multifacteur
+  multimodal\s+model: modèle multimodal
+  name\s+resolution: résolution de noms
+  network\s+segmentation: segmentation réseau
+  neural\s+network: réseau de neurones
+  object\s+storage: stockage objet
+  observability: observabilité
+  outage: panne
+  outbound\s+traffic: trafic sortant
+  overfitting: surapprentissage
+  package\s+manager: gestionnaire de paquets
+  packet\s+loss: perte de paquets
+  parallelism: parallélisme
+  parameter: paramètre
+  partitioning: partitionnement
+  passwordless\s+authentication: authentification sans mot de passe
+  patch\s+management: gestion des correctifs
+  penetration\s+test: test d'intrusion
+  performance\s+test: test de performance
+  plaintext: texte en clair
+  point\s+of\s+presence: point de présence
+  preprocessing: prétraitement
+  pretraining: préentraînement
+  private\s+key: clé privée
+  private\s+network: réseau privé
+  privilege\s+escalation: élévation de privilèges
+  prod: environnement de production
+  prompt\s+leakage: fuite de prompt
+  provisioning(?!(?<=thin\s+provisioning)): approvisionnement de ressources
+  pseudonymization: pseudonymisation
+  public\s+key: clé publique
+  public\s+network: réseau public
+  quantization: quantification
+  query: requête
+  queue(?!(?<=Dead\s+Letter\s+queue)): file d'attente
+  ransomware(?!(?<=ransomware)-as-a-service): rançongiciel
+  rate\s+limiting: limitation du débit
+  reasoning(?!(?<=reasoning)\s+effort): raisonnement
+  reasoning\s+model: modèle de raisonnement
+  redundancy: redondance
+  refresh\s+token: jeton de rafraîchissement
+  regression\s+model: modèle de régression
+  regression\s+test: test de non-régression
+  regularization: régularisation
+  reinforcement\s+learning: apprentissage par renforcement
+  reliability: fiabilité
+  remediation: remédiation
+  remote\s+code\s+execution: exécution de code à distance
+  replay\s+attack: attaque par rejeu
+  replication: réplication
+  repo: dépôt
+  repository: dépôt
+  request(?!(?<=pull\s+request))(?!(?<=merge\s+request))(?!(?<=request)-Reply): requête
+  resilience(?!(?<=Cyber\s+resilience)\s+Act): résilience
+  response\s+time: temps de réponse
+  restore: restauration
+  retention\s+period: durée de conservation
+  return\s+value: valeur de retour
+  reversibility: réversibilité
+  risk\s+management: gestion des risques
+  risk\s+mapping: cartographie des risques
+  rollout\s+progressif: déploiement progressif
+  root\s+cause\s+analysis: analyse des causes racines
+  routing(?!(?<=model\s+routing)): routage
+  routing\s+table: table de routage
+  sampling: échantillonnage
+  self-attention: auto-attention
+  self-supervised\s+learning: apprentissage auto-supervisé
+  semantic\s+search: recherche sémantique
+  separation\s+of\s+concerns: séparation des responsabilités
+  separation\s+of\s+duties: séparation des tâches
+  serialization: sérialisation
+  service-oriented\s+architecture: architecture orientée services
+  service\s+discovery: découverte de services
+  service\s+level\s+agreement: accord de niveau de service
+  service\s+level\s+indicator: indicateur de niveau de service
+  service\s+level\s+objective: objectif de niveau de service
+  session\s+hijacking: détournement de session
+  session\s+token: jeton de session
+  single\s+point\s+of\s+failure: point unique de défaillance
+  single\s+sign-on: authentification unique
+  social\s+engineering: ingénierie sociale
+  software\s+bill\s+of\s+materials: nomenclature logicielle
+  software\s+supply\s+chain: chaîne d'approvisionnement logicielle
+  source\s+code: code source
+  spear\s+phishing: hameçonnage ciblé
+  spyware: logiciel espion
+  SQL\s+injection: injection SQL
+  staging\s+environment: environnement de préproduction
+  state\s+of\s+the\s+art: état de l'art
+  static\s+analysis: analyse statique
+  static\s+typing: typage statique
+  steganography: stéganographie
+  strong\s+consistency: cohérence forte
+  structured\s+output: sortie structurée
+  subnet: sous-réseau
+  supervised\s+learning: apprentissage supervisé
+  symmetric\s+encryption: chiffrement symétrique
+  synthetic\s+data: données synthétiques
+  technical\s+debt: dette technique
+  test\s+de\s+régression: test de non-régression
+  test\s+environment: environnement de test
+  threat\s+actor: acteur de la menace
+  threat\s+intelligence: renseignement sur les menaces
+  tight\s+coupling: couplage fort
+  tokenization: segmentation en jetons
+  tool\s+call: appel d'outil
+  traceability: traçabilité
+  traffic\s+distribution: répartition du trafic
+  training: entraînement
+  training\s+data: données d'entraînement
+  transfer\s+learning: apprentissage par transfert
+  trojan: cheval de Troie
+  underfitting: sous-apprentissage
+  unit\s+test: test unitaire
+  unsupervised\s+learning: apprentissage non supervisé
+  validation\s+data: données de validation
+  value\s+object: objet-valeur
+  vector\s+database: base de données vectorielle
+  vector\s+search: recherche vectorielle
+  vector\s+space: espace vectoriel
+  vertical\s+scaling: mise à l'échelle verticale
+  virtual\s+machine: machine virtuelle
+  virtual\s+network: réseau virtuel
+  vulnerability: vulnérabilité
+  vulnerability\s+scanning: analyse de vulnérabilités
+  whitelist: liste d'autorisation

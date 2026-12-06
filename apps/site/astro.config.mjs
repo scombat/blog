@@ -10,6 +10,7 @@ import remarkCallouts from "./src/markdown/remark-callouts.mjs";
 import rehypeCode from "./src/markdown/rehype-code.mjs";
 import rehypeHeadingAnchors from "./src/markdown/rehype-heading-anchors.mjs";
 import rehypeFigures from "./src/markdown/rehype-figures.mjs";
+import rehypeFrenchSpacing from "./src/markdown/rehype-french-spacing.mjs";
 import rehypeMermaidTheme, { mermaidConfig } from "./src/markdown/mermaid.mjs";
 import notFoundPages from "./src/integrations/not-found-pages.mjs";
 
@@ -40,6 +41,8 @@ export default defineConfig({
     processor: unified({
       remarkPlugins: [remarkMath, remarkCallouts],
       rehypePlugins: [
+        // First, while code and math are still plain <code> elements it skips.
+        rehypeFrenchSpacing,
         [rehypeMermaid, { strategy: "inline-svg", mermaidConfig }],
         rehypeMermaidTheme,
         rehypeCode,

@@ -1,0 +1,32 @@
+# House rule 14: capitals keep their accent ("À la fin", "État").
+extends: existence
+message: "Majuscule non accentuée : « %s »."
+level: warning
+ignorecase: false
+tokens:
+  - "(?<!\\p{L}\\s+)A(?=\\s+\\p{Ll})"
+  # "Ça" and words that start with "É" or "Ê".
+  - "Ca"
+  - "Etre"
+  - "Eté"
+  - "Etats?"
+  - "Etapes?"
+  - "Etudes?"
+  - "Etablir"
+  - "Ecrire"
+  - "Ecriture"
+  - "Ecrans?"
+  - "Echecs?"
+  - "Economie"
+  - "Editions?"
+  - "Egalement"
+  - "Eléments?"
+  - "Elements?"
+  - "Equipes?"
+  - "Evénements?"
+  - "Evenements?"
+  - "Evaluer"
+  - "Evaluation"
+  - "Eviter"
+  - "Evolutions?"
+  - "Energie"

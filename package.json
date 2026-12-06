@@ -7,7 +7,7 @@
     "node": ">=26"
   },
   "scripts": {
-    "ci": "pnpm format:check && pnpm test:hooks && pnpm test:scripts && turbo run lint typecheck test build test:e2e && pnpm translate:check && pnpm secrets:scan && pnpm infra:check",
+    "ci": "pnpm format:check && pnpm test:hooks && pnpm test:scripts && turbo run lint typecheck test build test:e2e && pnpm translate:check && pnpm check:spelling && pnpm check:style && pnpm secrets:scan && pnpm infra:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "new": "node apps/site/scripts/content/new.mjs",
@@ -18,6 +18,12 @@
     "translate:diff": "node apps/site/scripts/translate/cli.mjs diff",
     "translate:sync": "node apps/site/scripts/translate/cli.mjs sync",
     "translate:stamp": "node apps/site/scripts/translate/cli.mjs stamp",
+    "check:spelling": "node packages/writing/bin/check-spelling.mjs",
+    "check:style": "node packages/writing/bin/check-style.mjs",
+    "check:grammar": "node packages/writing/bin/check-grammar.mjs",
+    "writing:generate": "node packages/writing/bin/generate.mjs",
+    "languagetool:start": "node packages/writing/bin/languagetool.mjs start",
+    "languagetool:stop": "node packages/writing/bin/languagetool.mjs stop",
     "test:hooks": "node --test \".claude/hooks/*.test.mjs\"",
     "test:scripts": "node --test \"scripts/**/*.test.mjs\"",
     "secrets:scan": "gitleaks git --redact --no-banner",
@@ -34,6 +40,8 @@
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
+    "@cspell/dict-fr-fr": "2.3.2",
+    "cspell": "10.7.0",
     "prettier": "3.10.2",
     "prettier-plugin-astro": "1.1.2",
     "turbo": "2.11.13"

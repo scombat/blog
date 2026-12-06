@@ -18,6 +18,11 @@ import rehypeCode, {
 } from "../../src/markdown/rehype-code.mjs";
 import rehypeFigures from "../../src/markdown/rehype-figures.mjs";
 import rehypeHeadingAnchors from "../../src/markdown/rehype-heading-anchors.mjs";
+import rehypeFrenchSpacing, {
+  NBSP,
+  NNBSP,
+  frenchSpacing,
+} from "../../src/markdown/rehype-french-spacing.mjs";
 import { themeSvgText } from "../../src/markdown/mermaid.mjs";
 import { checkMarkdown } from "../../scripts/content/check.mjs";
 
@@ -183,5 +188,48 @@ describe("content checks", () => {
   });
   it("accepts correct content", () => {
     expect(checkMarkdown("![alt](a.png)\n```text\nok\n```")).toEqual([]);
+  });
+});
+
+describe("French spacing", () => {
+  async function spaced(source: string, path = "src/content/articles/fr/x.md") {
+    const file = new VFile({ value: source, path });
+    const out = await unified()
+      .use(remarkParse)
+      .use(remarkGfm)
+      .use(remarkRehype)
+      .use(rehypeFrenchSpacing)
+      .use(rehypeStringify)
+      .process(file);
+    return String(out);
+  }
+
+  it("sets no-break spaces before ; : ! ? and inside « »", () => {
+    expect(frenchSpacing("Pourquoi ? Attention : oui ; non ! « mot »")).toBe(
+      `Pourquoi${NNBSP}? Attention${NBSP}: oui${NNBSP}; non${NNBSP}! «${NBSP}mot${NBSP}»`,
+    );
+    expect(frenchSpacing("«mot»")).toBe(`«${NBSP}mot${NBSP}»`);
+  });
+  it("leaves alone what has no space: URLs, times, glued punctuation", () => {
+    expect(frenchSpacing("https://example.com/a?b=c à 10:30, Attention:")).toBe(
+      "https://example.com/a?b=c à 10:30, Attention:",
+    );
+  });
+  it("is idempotent", () => {
+    const once = frenchSpacing("Vraiment ? « oui » : non");
+    expect(frenchSpacing(once)).toBe(once);
+  });
+  it("applies to French prose only, never to code", async () => {
+    const html = await spaced(
+      "Pourquoi **ça** ? Voir `a ? b : c` :\n\n```js\nx ? y : z;\n```",
+    );
+    expect(html).toContain(`<strong>ça</strong>${NNBSP}?`);
+    expect(html).toContain("<code>a ? b : c</code>" + NBSP + ":");
+    expect(html).toContain("x ? y : z;");
+    const en = await spaced(
+      "Why ? Because : yes",
+      "src/content/articles/en/x.md",
+    );
+    expect(en).toContain("Why ? Because : yes");
   });
 });

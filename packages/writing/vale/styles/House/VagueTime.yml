@@ -1,0 +1,10 @@
+# House rule 8: vague time references; a date or a version ages better.
+extends: existence
+message: "Repère de temps flou : « %s ». Préférer une date ou une version."
+level: warning
+ignorecase: true
+tokens:
+  - récemment
+  - actuellement
+  - à ce jour
+  - l['’]an dernier

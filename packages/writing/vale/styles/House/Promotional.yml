@@ -1,0 +1,11 @@
+# House rule 6: promotional vocabulary.
+extends: existence
+message: "Vocabulaire promotionnel : « %s »."
+level: warning
+ignorecase: true
+tokens:
+  - révolutionnaires?
+  - incontournables?
+  - ultimes?
+  - game[ -]changers?
+  - incroyables?

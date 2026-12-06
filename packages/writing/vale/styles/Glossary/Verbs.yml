@@ -1,0 +1,1161 @@
+# French verbs derived from English terms.
+# Generated from packages/glossary/data by `pnpm writing:generate`: do not edit.
+extends: substitution
+message: "Glossaire : préférer « %s » à « %s »."
+level: warning
+ignorecase: true
+swap:
+  autoscalaient: mettre à l'échelle automatiquement
+  autoscalais: mettre à l'échelle automatiquement
+  autoscalait: mettre à l'échelle automatiquement
+  autoscalant: mettre à l'échelle automatiquement
+  autoscale: mettre à l'échelle automatiquement
+  autoscalé: mettre à l'échelle automatiquement
+  autoscalée: mettre à l'échelle automatiquement
+  autoscalées: mettre à l'échelle automatiquement
+  autoscalent: mettre à l'échelle automatiquement
+  autoscaler: mettre à l'échelle automatiquement
+  autoscalera: mettre à l'échelle automatiquement
+  autoscalerai: mettre à l'échelle automatiquement
+  autoscaleraient: mettre à l'échelle automatiquement
+  autoscalerais: mettre à l'échelle automatiquement
+  autoscalerait: mettre à l'échelle automatiquement
+  autoscaleras: mettre à l'échelle automatiquement
+  autoscalerez: mettre à l'échelle automatiquement
+  autoscalerons: mettre à l'échelle automatiquement
+  autoscaleront: mettre à l'échelle automatiquement
+  autoscales: mettre à l'échelle automatiquement
+  autoscalés: mettre à l'échelle automatiquement
+  autoscalez: mettre à l'échelle automatiquement
+  autoscaliez: mettre à l'échelle automatiquement
+  autoscalions: mettre à l'échelle automatiquement
+  autoscalons: mettre à l'échelle automatiquement
+  benchmarkaient: réaliser un benchmark
+  benchmarkais: réaliser un benchmark
+  benchmarkait: réaliser un benchmark
+  benchmarkant: réaliser un benchmark
+  benchmarke: réaliser un benchmark
+  benchmarké: réaliser un benchmark
+  benchmarkée: réaliser un benchmark
+  benchmarkées: réaliser un benchmark
+  benchmarkent: réaliser un benchmark
+  benchmarker: réaliser un benchmark
+  benchmarkera: réaliser un benchmark
+  benchmarkerai: réaliser un benchmark
+  benchmarkeraient: réaliser un benchmark
+  benchmarkerais: réaliser un benchmark
+  benchmarkerait: réaliser un benchmark
+  benchmarkeras: réaliser un benchmark
+  benchmarkerez: réaliser un benchmark
+  benchmarkerons: réaliser un benchmark
+  benchmarkeront: réaliser un benchmark
+  benchmarkes: réaliser un benchmark
+  benchmarkés: réaliser un benchmark
+  benchmarkez: réaliser un benchmark
+  benchmarkiez: réaliser un benchmark
+  benchmarkions: réaliser un benchmark
+  benchmarkons: réaliser un benchmark
+  buildaient: lancer un build
+  buildais: lancer un build
+  buildait: lancer un build
+  buildant: lancer un build
+  builde: lancer un build
+  buildé: lancer un build
+  buildée: lancer un build
+  buildées: lancer un build
+  buildent: lancer un build
+  buildera: lancer un build
+  builderai: lancer un build
+  builderaient: lancer un build
+  builderais: lancer un build
+  builderait: lancer un build
+  builderas: lancer un build
+  builderez: lancer un build
+  builderons: lancer un build
+  builderont: lancer un build
+  buildes: lancer un build
+  buildés: lancer un build
+  buildez: lancer un build
+  buildiez: lancer un build
+  buildions: lancer un build
+  buildons: lancer un build
+  bypassaient: contourner
+  bypassais: contourner
+  bypassait: contourner
+  bypassant: contourner
+  bypasse: contourner
+  bypassé: contourner
+  bypassée: contourner
+  bypassées: contourner
+  bypassent: contourner
+  bypasser: contourner
+  bypassera: contourner
+  bypasserai: contourner
+  bypasseraient: contourner
+  bypasserais: contourner
+  bypasserait: contourner
+  bypasseras: contourner
+  bypasserez: contourner
+  bypasserons: contourner
+  bypasseront: contourner
+  bypasses: contourner
+  bypassés: contourner
+  bypassez: contourner
+  bypassiez: contourner
+  bypassions: contourner
+  bypassons: contourner
+  castaient: convertir le type
+  castais: convertir le type
+  castait: convertir le type
+  castant: convertir le type
+  caste: convertir le type
+  casté: convertir le type
+  castée: convertir le type
+  castées: convertir le type
+  castent: convertir le type
+  caster: convertir le type
+  castera: convertir le type
+  casterai: convertir le type
+  casteraient: convertir le type
+  casterais: convertir le type
+  casterait: convertir le type
+  casteras: convertir le type
+  casterez: convertir le type
+  casterons: convertir le type
+  casteront: convertir le type
+  castes: convertir le type
+  castés: convertir le type
+  castez: convertir le type
+  castiez: convertir le type
+  castions: convertir le type
+  castons: convertir le type
+  checkaient: vérifier
+  checkais: vérifier
+  checkait: vérifier
+  checkant: vérifier
+  checke: vérifier
+  checké: vérifier
+  checkée: vérifier
+  checkées: vérifier
+  checkent: vérifier
+  checkera: vérifier
+  checkerai: vérifier
+  checkeraient: vérifier
+  checkerais: vérifier
+  checkerait: vérifier
+  checkeras: vérifier
+  checkerez: vérifier
+  checkerons: vérifier
+  checkeront: vérifier
+  checkes: vérifier
+  checkés: vérifier
+  checkez: vérifier
+  checkiez: vérifier
+  checkions: vérifier
+  checkons: vérifier
+  cleanaient: nettoyer
+  cleanais: nettoyer
+  cleanait: nettoyer
+  cleanant: nettoyer
+  cleane: nettoyer
+  cleané: nettoyer
+  cleanée: nettoyer
+  cleanées: nettoyer
+  cleanent: nettoyer
+  cleanera: nettoyer
+  cleanerai: nettoyer
+  cleaneraient: nettoyer
+  cleanerais: nettoyer
+  cleanerait: nettoyer
+  cleaneras: nettoyer
+  cleanerez: nettoyer
+  cleanerons: nettoyer
+  cleaneront: nettoyer
+  cleanes: nettoyer
+  cleanés: nettoyer
+  cleanez: nettoyer
+  cleaniez: nettoyer
+  cleanions: nettoyer
+  cleanons: nettoyer
+  commitaient: créer un commit
+  commitais: créer un commit
+  commitait: créer un commit
+  commitant: créer un commit
+  commite: créer un commit
+  commité: créer un commit
+  commitée: créer un commit
+  commitées: créer un commit
+  commitent: créer un commit
+  commiter: créer un commit
+  commitera: créer un commit
+  commiterai: créer un commit
+  commiteraient: créer un commit
+  commiterais: créer un commit
+  commiterait: créer un commit
+  commiteras: créer un commit
+  commiterez: créer un commit
+  commiterons: créer un commit
+  commiteront: créer un commit
+  commites: créer un commit
+  commités: créer un commit
+  commitez: créer un commit
+  commitiez: créer un commit
+  commitions: créer un commit
+  commitons: créer un commit
+  committaient: créer un commit
+  committais: créer un commit
+  committait: créer un commit
+  committant: créer un commit
+  committe: créer un commit
+  committé: créer un commit
+  committée: créer un commit
+  committées: créer un commit
+  committent: créer un commit
+  committera: créer un commit
+  committerai: créer un commit
+  committeraient: créer un commit
+  committerais: créer un commit
+  committerait: créer un commit
+  committeras: créer un commit
+  committerez: créer un commit
+  committerons: créer un commit
+  committeront: créer un commit
+  committes: créer un commit
+  committés: créer un commit
+  committez: créer un commit
+  committiez: créer un commit
+  committions: créer un commit
+  committons: créer un commit
+  deployaient: déployer
+  deployais: déployer
+  deployait: déployer
+  deployant: déployer
+  deploye: déployer
+  deployé: déployer
+  deployée: déployer
+  deployées: déployer
+  deployent: déployer
+  deployer: déployer
+  deployera: déployer
+  deployerai: déployer
+  deployeraient: déployer
+  deployerais: déployer
+  deployerait: déployer
+  deployeras: déployer
+  deployerez: déployer
+  deployerons: déployer
+  deployeront: déployer
+  deployes: déployer
+  deployés: déployer
+  deployez: déployer
+  deployiez: déployer
+  deployions: déployer
+  deployons: déployer
+  downgradaient: revenir à une version antérieure
+  downgradais: revenir à une version antérieure
+  downgradait: revenir à une version antérieure
+  downgradant: revenir à une version antérieure
+  downgrade: revenir à une version antérieure
+  downgradé: revenir à une version antérieure
+  downgradée: revenir à une version antérieure
+  downgradées: revenir à une version antérieure
+  downgradent: revenir à une version antérieure
+  downgrader: revenir à une version antérieure
+  downgradera: revenir à une version antérieure
+  downgraderai: revenir à une version antérieure
+  downgraderaient: revenir à une version antérieure
+  downgraderais: revenir à une version antérieure
+  downgraderait: revenir à une version antérieure
+  downgraderas: revenir à une version antérieure
+  downgraderez: revenir à une version antérieure
+  downgraderons: revenir à une version antérieure
+  downgraderont: revenir à une version antérieure
+  downgrades: revenir à une version antérieure
+  downgradés: revenir à une version antérieure
+  downgradez: revenir à une version antérieure
+  downgradiez: revenir à une version antérieure
+  downgradions: revenir à une version antérieure
+  downgradons: revenir à une version antérieure
+  dumpaient: exporter, extraire
+  dumpais: exporter, extraire
+  dumpait: exporter, extraire
+  dumpant: exporter, extraire
+  dumpe: exporter, extraire
+  dumpé: exporter, extraire
+  dumpée: exporter, extraire
+  dumpées: exporter, extraire
+  dumpent: exporter, extraire
+  dumpera: exporter, extraire
+  dumperai: exporter, extraire
+  dumperaient: exporter, extraire
+  dumperais: exporter, extraire
+  dumperait: exporter, extraire
+  dumperas: exporter, extraire
+  dumperez: exporter, extraire
+  dumperons: exporter, extraire
+  dumperont: exporter, extraire
+  dumpes: exporter, extraire
+  dumpés: exporter, extraire
+  dumpez: exporter, extraire
+  dumpiez: exporter, extraire
+  dumpions: exporter, extraire
+  dumpons: exporter, extraire
+  embeddaient: générer des embeddings
+  embeddais: générer des embeddings
+  embeddait: générer des embeddings
+  embeddant: générer des embeddings
+  embedde: générer des embeddings
+  embeddé: générer des embeddings
+  embeddée: générer des embeddings
+  embeddées: générer des embeddings
+  embeddent: générer des embeddings
+  embeddera: générer des embeddings
+  embedderai: générer des embeddings
+  embedderaient: générer des embeddings
+  embedderais: générer des embeddings
+  embedderait: générer des embeddings
+  embedderas: générer des embeddings
+  embedderez: générer des embeddings
+  embedderons: générer des embeddings
+  embedderont: générer des embeddings
+  embeddes: générer des embeddings
+  embeddés: générer des embeddings
+  embeddez: générer des embeddings
+  embeddiez: générer des embeddings
+  embeddions: générer des embeddings
+  embeddons: générer des embeddings
+  failaient: échouer
+  failais: échouer
+  failait: échouer
+  failant: échouer
+  faile: échouer
+  failé: échouer
+  failée: échouer
+  failées: échouer
+  failent: échouer
+  failer: échouer
+  failera: échouer
+  failerai: échouer
+  faileraient: échouer
+  failerais: échouer
+  failerait: échouer
+  faileras: échouer
+  failerez: échouer
+  failerons: échouer
+  faileront: échouer
+  failes: échouer
+  failés: échouer
+  failez: échouer
+  failiez: échouer
+  failions: échouer
+  failons: échouer
+  fetchaient: récupérer
+  fetchais: récupérer
+  fetchait: récupérer
+  fetchant: récupérer
+  fetche: récupérer
+  fetché: récupérer
+  fetchée: récupérer
+  fetchées: récupérer
+  fetchent: récupérer
+  fetchera: récupérer
+  fetcherai: récupérer
+  fetcheraient: récupérer
+  fetcherais: récupérer
+  fetcherait: récupérer
+  fetcheras: récupérer
+  fetcherez: récupérer
+  fetcherons: récupérer
+  fetcheront: récupérer
+  fetches: récupérer
+  fetchés: récupérer
+  fetchez: récupérer
+  fetchiez: récupérer
+  fetchions: récupérer
+  fetchons: récupérer
+  fine-tunaient: effectuer un fine-tuning
+  fine-tunais: effectuer un fine-tuning
+  fine-tunait: effectuer un fine-tuning
+  fine-tunant: effectuer un fine-tuning
+  fine-tune: effectuer un fine-tuning
+  fine-tuné: effectuer un fine-tuning
+  fine-tunée: effectuer un fine-tuning
+  fine-tunées: effectuer un fine-tuning
+  fine-tunent: effectuer un fine-tuning
+  fine-tuner: effectuer un fine-tuning
+  fine-tunera: effectuer un fine-tuning
+  fine-tunerai: effectuer un fine-tuning
+  fine-tuneraient: effectuer un fine-tuning
+  fine-tunerais: effectuer un fine-tuning
+  fine-tunerait: effectuer un fine-tuning
+  fine-tuneras: effectuer un fine-tuning
+  fine-tunerez: effectuer un fine-tuning
+  fine-tunerons: effectuer un fine-tuning
+  fine-tuneront: effectuer un fine-tuning
+  fine-tunes: effectuer un fine-tuning
+  fine-tunés: effectuer un fine-tuning
+  fine-tunez: effectuer un fine-tuning
+  fine-tuniez: effectuer un fine-tuning
+  fine-tunions: effectuer un fine-tuning
+  fine-tunons: effectuer un fine-tuning
+  fix: corriger
+  flaggaient: signaler
+  flaggais: signaler
+  flaggait: signaler
+  flaggant: signaler
+  flagge: signaler
+  flaggé: signaler
+  flaggée: signaler
+  flaggées: signaler
+  flaggent: signaler
+  flagger: signaler
+  flaggera: signaler
+  flaggerai: signaler
+  flaggeraient: signaler
+  flaggerais: signaler
+  flaggerait: signaler
+  flaggeras: signaler
+  flaggerez: signaler
+  flaggerons: signaler
+  flaggeront: signaler
+  flagges: signaler
+  flaggés: signaler
+  flaggez: signaler
+  flaggiez: signaler
+  flaggions: signaler
+  flaggons: signaler
+  forkaient: créer un fork
+  forkais: créer un fork
+  forkait: créer un fork
+  forkant: créer un fork
+  forke: créer un fork
+  forké: créer un fork
+  forkée: créer un fork
+  forkées: créer un fork
+  forkent: créer un fork
+  forker: créer un fork
+  forkera: créer un fork
+  forkerai: créer un fork
+  forkeraient: créer un fork
+  forkerais: créer un fork
+  forkerait: créer un fork
+  forkeras: créer un fork
+  forkerez: créer un fork
+  forkerons: créer un fork
+  forkeront: créer un fork
+  forkes: créer un fork
+  forkés: créer un fork
+  forkez: créer un fork
+  forkiez: créer un fork
+  forkions: créer un fork
+  forkons: créer un fork
+  forwardaient: transférer
+  forwardais: transférer
+  forwardait: transférer
+  forwardant: transférer
+  forwarde: transférer
+  forwardé: transférer
+  forwardée: transférer
+  forwardées: transférer
+  forwardent: transférer
+  forwardera: transférer
+  forwarderai: transférer
+  forwarderaient: transférer
+  forwarderais: transférer
+  forwarderait: transférer
+  forwarderas: transférer
+  forwarderez: transférer
+  forwarderons: transférer
+  forwarderont: transférer
+  forwardes: transférer
+  forwardés: transférer
+  forwardez: transférer
+  forwardiez: transférer
+  forwardions: transférer
+  forwardons: transférer
+  linkaient: relier
+  linkais: relier
+  linkait: relier
+  linkant: relier
+  linke: relier
+  linké: relier
+  linkée: relier
+  linkées: relier
+  linkent: relier
+  linkera: relier
+  linkerai: relier
+  linkeraient: relier
+  linkerais: relier
+  linkerait: relier
+  linkeras: relier
+  linkerez: relier
+  linkerons: relier
+  linkeront: relier
+  linkes: relier
+  linkés: relier
+  linkez: relier
+  linkiez: relier
+  linkions: relier
+  linkons: relier
+  loadaient: charger
+  loadais: charger
+  loadait: charger
+  loadant: charger
+  loade: charger
+  loadé: charger
+  loadée: charger
+  loadées: charger
+  loadent: charger
+  loadera: charger
+  loaderai: charger
+  loaderaient: charger
+  loaderais: charger
+  loaderait: charger
+  loaderas: charger
+  loaderez: charger
+  loaderons: charger
+  loaderont: charger
+  loades: charger
+  loadés: charger
+  loadez: charger
+  loadiez: charger
+  loadions: charger
+  loadons: charger
+  loggaient: journaliser
+  loggais: journaliser
+  loggait: journaliser
+  loggant: journaliser
+  logge: journaliser
+  loggé: journaliser
+  loggée: journaliser
+  loggées: journaliser
+  loggent: journaliser
+  loggera: journaliser
+  loggerai: journaliser
+  loggeraient: journaliser
+  loggerais: journaliser
+  loggerait: journaliser
+  loggeras: journaliser
+  loggerez: journaliser
+  loggerons: journaliser
+  loggeront: journaliser
+  logges: journaliser
+  loggés: journaliser
+  loggez: journaliser
+  loggiez: journaliser
+  loggions: journaliser
+  loggons: journaliser
+  mappaient: établir une correspondance
+  mappais: établir une correspondance
+  mappait: établir une correspondance
+  mappant: établir une correspondance
+  mappe: établir une correspondance
+  mappé: établir une correspondance
+  mappée: établir une correspondance
+  mappées: établir une correspondance
+  mappent: établir une correspondance
+  mappera: établir une correspondance
+  mapperai: établir une correspondance
+  mapperaient: établir une correspondance
+  mapperais: établir une correspondance
+  mapperait: établir une correspondance
+  mapperas: établir une correspondance
+  mapperez: établir une correspondance
+  mapperons: établir une correspondance
+  mapperont: établir une correspondance
+  mappes: établir une correspondance
+  mappés: établir une correspondance
+  mappez: établir une correspondance
+  mappiez: établir une correspondance
+  mappions: établir une correspondance
+  mappons: établir une correspondance
+  mergaient: effectuer un merge
+  mergais: effectuer un merge
+  mergait: effectuer un merge
+  mergant: effectuer un merge
+  mergé: effectuer un merge
+  mergée: effectuer un merge
+  mergées: effectuer un merge
+  mergent: effectuer un merge
+  merger: effectuer un merge
+  mergera: effectuer un merge
+  mergerai: effectuer un merge
+  mergeraient: effectuer un merge
+  mergerais: effectuer un merge
+  mergerait: effectuer un merge
+  mergeras: effectuer un merge
+  mergerez: effectuer un merge
+  mergerons: effectuer un merge
+  mergeront: effectuer un merge
+  merges: effectuer un merge
+  mergés: effectuer un merge
+  mergez: effectuer un merge
+  mergiez: effectuer un merge
+  mergions: effectuer un merge
+  mergons: effectuer un merge
+  mockaient: créer un mock
+  mockais: créer un mock
+  mockait: créer un mock
+  mockant: créer un mock
+  mocke: créer un mock
+  mocké: créer un mock
+  mockée: créer un mock
+  mockées: créer un mock
+  mockent: créer un mock
+  mocker: créer un mock
+  mockera: créer un mock
+  mockerai: créer un mock
+  mockeraient: créer un mock
+  mockerais: créer un mock
+  mockerait: créer un mock
+  mockeras: créer un mock
+  mockerez: créer un mock
+  mockerons: créer un mock
+  mockeront: créer un mock
+  mockes: créer un mock
+  mockés: créer un mock
+  mockez: créer un mock
+  mockiez: créer un mock
+  mockions: créer un mock
+  mockons: créer un mock
+  monitoraient: superviser
+  monitorais: superviser
+  monitorait: superviser
+  monitorant: superviser
+  monitore: superviser
+  monitoré: superviser
+  monitorée: superviser
+  monitorées: superviser
+  monitorent: superviser
+  monitorer: superviser
+  monitorera: superviser
+  monitorerai: superviser
+  monitoreraient: superviser
+  monitorerais: superviser
+  monitorerait: superviser
+  monitoreras: superviser
+  monitorerez: superviser
+  monitorerons: superviser
+  monitoreront: superviser
+  monitores: superviser
+  monitorés: superviser
+  monitorez: superviser
+  monitoriez: superviser
+  monitorions: superviser
+  monitorons: superviser
+  parsaient: analyser syntaxiquement
+  parsais: analyser syntaxiquement
+  parsait: analyser syntaxiquement
+  parsant: analyser syntaxiquement
+  parse: analyser syntaxiquement
+  parsé: analyser syntaxiquement
+  parsée: analyser syntaxiquement
+  parsées: analyser syntaxiquement
+  parsent: analyser syntaxiquement
+  parsera: analyser syntaxiquement
+  parserai: analyser syntaxiquement
+  parseraient: analyser syntaxiquement
+  parserais: analyser syntaxiquement
+  parserait: analyser syntaxiquement
+  parseras: analyser syntaxiquement
+  parserez: analyser syntaxiquement
+  parserons: analyser syntaxiquement
+  parseront: analyser syntaxiquement
+  parses: analyser syntaxiquement
+  parsés: analyser syntaxiquement
+  parsez: analyser syntaxiquement
+  parsiez: analyser syntaxiquement
+  parsions: analyser syntaxiquement
+  parsons: analyser syntaxiquement
+  patchaient: appliquer un correctif
+  patchais: appliquer un correctif
+  patchait: appliquer un correctif
+  patchant: appliquer un correctif
+  patche: appliquer un correctif
+  patché: appliquer un correctif
+  patchée: appliquer un correctif
+  patchées: appliquer un correctif
+  patchent: appliquer un correctif
+  patchera: appliquer un correctif
+  patcherai: appliquer un correctif
+  patcheraient: appliquer un correctif
+  patcherais: appliquer un correctif
+  patcherait: appliquer un correctif
+  patcheras: appliquer un correctif
+  patcherez: appliquer un correctif
+  patcherons: appliquer un correctif
+  patcheront: appliquer un correctif
+  patches: appliquer un correctif
+  patchés: appliquer un correctif
+  patchez: appliquer un correctif
+  patchiez: appliquer un correctif
+  patchions: appliquer un correctif
+  patchons: appliquer un correctif
+  promptaient: soumettre un prompt
+  promptais: soumettre un prompt
+  promptait: soumettre un prompt
+  promptant: soumettre un prompt
+  prompte: soumettre un prompt
+  prompté: soumettre un prompt
+  promptée: soumettre un prompt
+  promptées: soumettre un prompt
+  promptent: soumettre un prompt
+  prompter: soumettre un prompt
+  promptera: soumettre un prompt
+  prompterai: soumettre un prompt
+  prompteraient: soumettre un prompt
+  prompterais: soumettre un prompt
+  prompterait: soumettre un prompt
+  prompteras: soumettre un prompt
+  prompterez: soumettre un prompt
+  prompterons: soumettre un prompt
+  prompteront: soumettre un prompt
+  promptes: soumettre un prompt
+  promptés: soumettre un prompt
+  promptez: soumettre un prompt
+  promptiez: soumettre un prompt
+  promptions: soumettre un prompt
+  promptons: soumettre un prompt
+  provisionnaient: allouer ou configurer les ressources
+  provisionnais: allouer ou configurer les ressources
+  provisionnait: allouer ou configurer les ressources
+  provisionnant: allouer ou configurer les ressources
+  provisionne: allouer ou configurer les ressources
+  provisionné: allouer ou configurer les ressources
+  provisionnée: allouer ou configurer les ressources
+  provisionnées: allouer ou configurer les ressources
+  provisionnent: allouer ou configurer les ressources
+  provisionner: allouer ou configurer les ressources
+  provisionnera: allouer ou configurer les ressources
+  provisionnerai: allouer ou configurer les ressources
+  provisionneraient: allouer ou configurer les ressources
+  provisionnerais: allouer ou configurer les ressources
+  provisionnerait: allouer ou configurer les ressources
+  provisionneras: allouer ou configurer les ressources
+  provisionnerez: allouer ou configurer les ressources
+  provisionnerons: allouer ou configurer les ressources
+  provisionneront: allouer ou configurer les ressources
+  provisionnes: allouer ou configurer les ressources
+  provisionnés: allouer ou configurer les ressources
+  provisionnez: allouer ou configurer les ressources
+  provisionniez: allouer ou configurer les ressources
+  provisionnions: allouer ou configurer les ressources
+  provisionnons: allouer ou configurer les ressources
+  prunaient: élaguer
+  prunais: élaguer
+  prunait: élaguer
+  prunant: élaguer
+  prune: élaguer
+  pruné: élaguer
+  prunée: élaguer
+  prunées: élaguer
+  prunent: élaguer
+  prunera: élaguer
+  prunerai: élaguer
+  pruneraient: élaguer
+  prunerais: élaguer
+  prunerait: élaguer
+  pruneras: élaguer
+  prunerez: élaguer
+  prunerons: élaguer
+  pruneront: élaguer
+  prunes: élaguer
+  prunés: élaguer
+  prunez: élaguer
+  pruniez: élaguer
+  prunions: élaguer
+  prunons: élaguer
+  pullaient: récupérer les modifications
+  pullais: récupérer les modifications
+  pullait: récupérer les modifications
+  pullant: récupérer les modifications
+  pulle: récupérer les modifications
+  pullé: récupérer les modifications
+  pullée: récupérer les modifications
+  pullées: récupérer les modifications
+  pullent: récupérer les modifications
+  puller: récupérer les modifications
+  pullera: récupérer les modifications
+  pullerai: récupérer les modifications
+  pulleraient: récupérer les modifications
+  pullerais: récupérer les modifications
+  pullerait: récupérer les modifications
+  pulleras: récupérer les modifications
+  pullerez: récupérer les modifications
+  pullerons: récupérer les modifications
+  pulleront: récupérer les modifications
+  pulles: récupérer les modifications
+  pullés: récupérer les modifications
+  pullez: récupérer les modifications
+  pulliez: récupérer les modifications
+  pullions: récupérer les modifications
+  pullons: récupérer les modifications
+  pushaient: pousser les modifications
+  pushais: pousser les modifications
+  pushait: pousser les modifications
+  pushant: pousser les modifications
+  pushe: pousser les modifications
+  pushé: pousser les modifications
+  pushée: pousser les modifications
+  pushées: pousser les modifications
+  pushent: pousser les modifications
+  pusher: pousser les modifications
+  pushera: pousser les modifications
+  pusherai: pousser les modifications
+  pusheraient: pousser les modifications
+  pusherais: pousser les modifications
+  pusherait: pousser les modifications
+  pusheras: pousser les modifications
+  pusherez: pousser les modifications
+  pusherons: pousser les modifications
+  pusheront: pousser les modifications
+  pushes: pousser les modifications
+  pushés: pousser les modifications
+  pushez: pousser les modifications
+  pushiez: pousser les modifications
+  pushions: pousser les modifications
+  pushons: pousser les modifications
+  rebasaient: effectuer un rebase
+  rebasais: effectuer un rebase
+  rebasait: effectuer un rebase
+  rebasant: effectuer un rebase
+  rebasé: effectuer un rebase
+  rebasée: effectuer un rebase
+  rebasées: effectuer un rebase
+  rebasent: effectuer un rebase
+  rebaser: effectuer un rebase
+  rebasera: effectuer un rebase
+  rebaserai: effectuer un rebase
+  rebaseraient: effectuer un rebase
+  rebaserais: effectuer un rebase
+  rebaserait: effectuer un rebase
+  rebaseras: effectuer un rebase
+  rebaserez: effectuer un rebase
+  rebaserons: effectuer un rebase
+  rebaseront: effectuer un rebase
+  rebases: effectuer un rebase
+  rebasés: effectuer un rebase
+  rebasez: effectuer un rebase
+  rebasiez: effectuer un rebase
+  rebasions: effectuer un rebase
+  rebasons: effectuer un rebase
+  releasaient: publier une version
+  releasais: publier une version
+  releasait: publier une version
+  releasant: publier une version
+  releasé: publier une version
+  releasée: publier une version
+  releasées: publier une version
+  releasent: publier une version
+  releaser: publier une version
+  releasera: publier une version
+  releaserai: publier une version
+  releaseraient: publier une version
+  releaserais: publier une version
+  releaserait: publier une version
+  releaseras: publier une version
+  releaserez: publier une version
+  releaserons: publier une version
+  releaseront: publier une version
+  releases: publier une version
+  releasés: publier une version
+  releasez: publier une version
+  releasiez: publier une version
+  releasions: publier une version
+  releasons: publier une version
+  rollbackaient: effectuer un rollback
+  rollbackais: effectuer un rollback
+  rollbackait: effectuer un rollback
+  rollbackant: effectuer un rollback
+  rollbacke: effectuer un rollback
+  rollbacké: effectuer un rollback
+  rollbackée: effectuer un rollback
+  rollbackées: effectuer un rollback
+  rollbackent: effectuer un rollback
+  rollbacker: effectuer un rollback
+  rollbackera: effectuer un rollback
+  rollbackerai: effectuer un rollback
+  rollbackeraient: effectuer un rollback
+  rollbackerais: effectuer un rollback
+  rollbackerait: effectuer un rollback
+  rollbackeras: effectuer un rollback
+  rollbackerez: effectuer un rollback
+  rollbackerons: effectuer un rollback
+  rollbackeront: effectuer un rollback
+  rollbackes: effectuer un rollback
+  rollbackés: effectuer un rollback
+  rollbackez: effectuer un rollback
+  rollbackiez: effectuer un rollback
+  rollbackions: effectuer un rollback
+  rollbackons: effectuer un rollback
+  runner\s+un\s+job: exécuter un job
+  scalaient: mettre à l'échelle
+  scalais: mettre à l'échelle
+  scalait: mettre à l'échelle
+  scalant: mettre à l'échelle
+  scale: mettre à l'échelle
+  scalé: mettre à l'échelle
+  scalée: mettre à l'échelle
+  scalées: mettre à l'échelle
+  scalent: mettre à l'échelle
+  scaler: mettre à l'échelle
+  scalera: mettre à l'échelle
+  scalerai: mettre à l'échelle
+  scaleraient: mettre à l'échelle
+  scalerais: mettre à l'échelle
+  scalerait: mettre à l'échelle
+  scaleras: mettre à l'échelle
+  scalerez: mettre à l'échelle
+  scalerons: mettre à l'échelle
+  scaleront: mettre à l'échelle
+  scales: mettre à l'échelle
+  scalés: mettre à l'échelle
+  scalez: mettre à l'échelle
+  scaliez: mettre à l'échelle
+  scalions: mettre à l'échelle
+  scalons: mettre à l'échelle
+  schedulaient: planifier
+  schedulais: planifier
+  schedulait: planifier
+  schedulant: planifier
+  schedule: planifier
+  schedulé: planifier
+  schedulée: planifier
+  schedulées: planifier
+  schedulent: planifier
+  schedulera: planifier
+  schedulerai: planifier
+  scheduleraient: planifier
+  schedulerais: planifier
+  schedulerait: planifier
+  scheduleras: planifier
+  schedulerez: planifier
+  schedulerons: planifier
+  scheduleront: planifier
+  schedules: planifier
+  schedulés: planifier
+  schedulez: planifier
+  scheduliez: planifier
+  schedulions: planifier
+  schedulons: planifier
+  scoraient: attribuer un score
+  scorais: attribuer un score
+  scorait: attribuer un score
+  scorant: attribuer un score
+  score: attribuer un score
+  scoré: attribuer un score
+  scorée: attribuer un score
+  scorées: attribuer un score
+  scorent: attribuer un score
+  scorera: attribuer un score
+  scorerai: attribuer un score
+  scoreraient: attribuer un score
+  scorerais: attribuer un score
+  scorerait: attribuer un score
+  scoreras: attribuer un score
+  scorerez: attribuer un score
+  scorerons: attribuer un score
+  scoreront: attribuer un score
+  scores: attribuer un score
+  scorés: attribuer un score
+  scorez: attribuer un score
+  scoriez: attribuer un score
+  scorions: attribuer un score
+  scorons: attribuer un score
+  skippaient: ignorer
+  skippais: ignorer
+  skippait: ignorer
+  skippant: ignorer
+  skippe: ignorer
+  skippé: ignorer
+  skippée: ignorer
+  skippées: ignorer
+  skippent: ignorer
+  skipper: ignorer
+  skippera: ignorer
+  skipperai: ignorer
+  skipperaient: ignorer
+  skipperais: ignorer
+  skipperait: ignorer
+  skipperas: ignorer
+  skipperez: ignorer
+  skipperons: ignorer
+  skipperont: ignorer
+  skippes: ignorer
+  skippés: ignorer
+  skippez: ignorer
+  skippiez: ignorer
+  skippions: ignorer
+  skippons: ignorer
+  squashaient: regrouper les commits
+  squashais: regrouper les commits
+  squashait: regrouper les commits
+  squashant: regrouper les commits
+  squashe: regrouper les commits
+  squashé: regrouper les commits
+  squashée: regrouper les commits
+  squashées: regrouper les commits
+  squashent: regrouper les commits
+  squasher: regrouper les commits
+  squashera: regrouper les commits
+  squasherai: regrouper les commits
+  squasheraient: regrouper les commits
+  squasherais: regrouper les commits
+  squasherait: regrouper les commits
+  squasheras: regrouper les commits
+  squasherez: regrouper les commits
+  squasherons: regrouper les commits
+  squasheront: regrouper les commits
+  squashes: regrouper les commits
+  squashés: regrouper les commits
+  squashez: regrouper les commits
+  squashiez: regrouper les commits
+  squashions: regrouper les commits
+  squashons: regrouper les commits
+  tokenizaient: segmenter en jetons
+  tokenizais: segmenter en jetons
+  tokenizait: segmenter en jetons
+  tokenizant: segmenter en jetons
+  tokenize: segmenter en jetons
+  tokenizé: segmenter en jetons
+  tokenizée: segmenter en jetons
+  tokenizées: segmenter en jetons
+  tokenizent: segmenter en jetons
+  tokenizera: segmenter en jetons
+  tokenizerai: segmenter en jetons
+  tokenizeraient: segmenter en jetons
+  tokenizerais: segmenter en jetons
+  tokenizerait: segmenter en jetons
+  tokenizeras: segmenter en jetons
+  tokenizerez: segmenter en jetons
+  tokenizerons: segmenter en jetons
+  tokenizeront: segmenter en jetons
+  tokenizes: segmenter en jetons
+  tokenizés: segmenter en jetons
+  tokenizez: segmenter en jetons
+  tokeniziez: segmenter en jetons
+  tokenizions: segmenter en jetons
+  tokenizons: segmenter en jetons
+  trackaient: suivre
+  trackais: suivre
+  trackait: suivre
+  trackant: suivre
+  tracke: suivre
+  tracké: suivre
+  trackée: suivre
+  trackées: suivre
+  trackent: suivre
+  trackera: suivre
+  trackerai: suivre
+  trackeraient: suivre
+  trackerais: suivre
+  trackerait: suivre
+  trackeras: suivre
+  trackerez: suivre
+  trackerons: suivre
+  trackeront: suivre
+  trackes: suivre
+  trackés: suivre
+  trackez: suivre
+  trackiez: suivre
+  trackions: suivre
+  trackons: suivre
+  train\s+un\s+modèle: entraîner un modèle
+  triggeraient: déclencher
+  triggerais: déclencher
+  triggerait: déclencher
+  triggerant: déclencher
+  triggere: déclencher
+  triggeré: déclencher
+  triggerée: déclencher
+  triggerées: déclencher
+  triggerent: déclencher
+  triggerer: déclencher
+  triggerera: déclencher
+  triggererai: déclencher
+  triggereraient: déclencher
+  triggererais: déclencher
+  triggererait: déclencher
+  triggereras: déclencher
+  triggererez: déclencher
+  triggererons: déclencher
+  triggereront: déclencher
+  triggeres: déclencher
+  triggerés: déclencher
+  triggerez: déclencher
+  triggeriez: déclencher
+  triggerions: déclencher
+  triggerons: déclencher
+  updataient: mettre à jour
+  updatais: mettre à jour
+  updatait: mettre à jour
+  updatant: mettre à jour
+  update: mettre à jour
+  updaté: mettre à jour
+  updatée: mettre à jour
+  updatées: mettre à jour
+  updatent: mettre à jour
+  updatera: mettre à jour
+  updaterai: mettre à jour
+  updateraient: mettre à jour
+  updaterais: mettre à jour
+  updaterait: mettre à jour
+  updateras: mettre à jour
+  updaterez: mettre à jour
+  updaterons: mettre à jour
+  updateront: mettre à jour
+  updates: mettre à jour
+  updatés: mettre à jour
+  updatez: mettre à jour
+  updatiez: mettre à jour
+  updations: mettre à jour
+  updatons: mettre à jour
+  upgradaient: mettre à niveau
+  upgradais: mettre à niveau
+  upgradait: mettre à niveau
+  upgradant: mettre à niveau
+  upgrade: mettre à niveau
+  upgradé: mettre à niveau
+  upgradée: mettre à niveau
+  upgradées: mettre à niveau
+  upgradent: mettre à niveau
+  upgrader: mettre à niveau
+  upgradera: mettre à niveau
+  upgraderai: mettre à niveau
+  upgraderaient: mettre à niveau
+  upgraderais: mettre à niveau
+  upgraderait: mettre à niveau
+  upgraderas: mettre à niveau
+  upgraderez: mettre à niveau
+  upgraderons: mettre à niveau
+  upgraderont: mettre à niveau
+  upgrades: mettre à niveau
+  upgradés: mettre à niveau
+  upgradez: mettre à niveau
+  upgradiez: mettre à niveau
+  upgradions: mettre à niveau
+  upgradons: mettre à niveau
+  wrappaient: encapsuler
+  wrappais: encapsuler
+  wrappait: encapsuler
+  wrappant: encapsuler
+  wrappe: encapsuler
+  wrappé: encapsuler
+  wrappée: encapsuler
+  wrappées: encapsuler
+  wrappent: encapsuler
+  wrappera: encapsuler
+  wrapperai: encapsuler
+  wrapperaient: encapsuler
+  wrapperais: encapsuler
+  wrapperait: encapsuler
+  wrapperas: encapsuler
+  wrapperez: encapsuler
+  wrapperons: encapsuler
+  wrapperont: encapsuler
+  wrappes: encapsuler
+  wrappés: encapsuler
+  wrappez: encapsuler
+  wrappiez: encapsuler
+  wrappions: encapsuler
+  wrappons: encapsuler

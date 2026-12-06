@@ -17,6 +17,15 @@
     "test": {
       "dependsOn": ["^build"]
     },
+    "@blog/writing#test": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/.vale.ini",
+        "$TURBO_ROOT$/cspell.config.yaml",
+        "$TURBO_ROOT$/packages/glossary/data/**"
+      ]
+    },
     "test:e2e": {
       "dependsOn": ["build:fixtures"],
       "outputs": []

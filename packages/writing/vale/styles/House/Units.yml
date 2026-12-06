@@ -1,0 +1,10 @@
+# House rule 15: a space between a number and its unit, and French units.
+extends: existence
+message: "Unité : « %s ». Écrire « 10 ms », « 5 Go »."
+level: warning
+nonword: true
+tokens:
+  # Number glued to its unit: "10ms", "5Go", "3h".
+  - "(?<![\\p{L}\\p{N}.,])\\d+(?:[.,]\\d+)?(?:ns|µs|ms|s|min|h|[kKMGTP]i?[oB]|[kKMGT]b|[kMG]?Hz)(?![\\p{L}\\p{N}])"
+  # English byte units: "5 GB" is written "5 Go".
+  - "(?<![\\p{L}\\p{N}.,])\\d+(?:[.,]\\d+)?\\s[kKMGTP]i?B(?![\\p{L}\\p{N}])"
