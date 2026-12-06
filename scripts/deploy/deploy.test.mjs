@@ -2,8 +2,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { CANARY, decide } from "./canary.mjs";
-import { mergedPull, pickRun } from "./find-artifact.mjs";
-import { previewWorkspace } from "./hcp.mjs";
+import { buildPassed, candidateRuns, mergedPull } from "./find-artifact.mjs";
+import { previewWorkspace, retryOnConflict } from "./hcp.mjs";
 import { byVersion } from "./metrics.mjs";
 import { evaluate, requestHeaders } from "./smoke.mjs";
 import {
@@ -180,43 +180,75 @@ describe("artifact lookup", () => {
     assert.equal(mergedPull(pulls, "x").number, 2);
     assert.equal(mergedPull(pulls, "y"), null);
   });
-  it("picks the latest successful PR run of the head", () => {
+  it("lists the PR runs of the head, newest first", () => {
     const runs = [
-      {
-        id: 1,
-        run_number: 1,
-        head_sha: "h",
-        conclusion: "success",
-        event: "pull_request",
-      },
-      {
-        id: 2,
-        run_number: 2,
-        head_sha: "h",
-        conclusion: "success",
-        event: "pull_request",
-      },
-      {
-        id: 3,
-        run_number: 3,
-        head_sha: "h",
-        conclusion: "failure",
-        event: "pull_request",
-      },
-      {
-        id: 4,
-        run_number: 4,
-        head_sha: "h",
-        conclusion: "success",
-        event: "push",
-      },
+      { id: 1, run_number: 1, head_sha: "h", event: "pull_request" },
+      { id: 2, run_number: 2, head_sha: "h", event: "pull_request" },
+      { id: 4, run_number: 4, head_sha: "h", event: "push" },
+      { id: 5, run_number: 5, head_sha: "other", event: "pull_request" },
     ];
-    assert.equal(pickRun(runs, "h").id, 2);
-    assert.equal(pickRun(runs, "other"), null);
+    assert.deepEqual(
+      candidateRuns(runs, "h").map((r) => r.id),
+      [2, 1],
+    );
+  });
+
+  // Incident of 2026-12-06 (PR 14): auto-merge fired when the required ci job
+  // passed while the preview job of the same run was still running, and the
+  // deploy refused the run because it was not finished.
+  it("accepts a run whose build job passed while another job still runs", () => {
+    const jobs = [
+      { name: "ci", status: "completed", conclusion: "success" },
+      { name: "preview", status: "in_progress", conclusion: null },
+    ];
+    assert.equal(buildPassed(jobs), true);
+  });
+
+  it("refuses a run whose build job failed or has not finished", () => {
+    assert.equal(
+      buildPassed([{ name: "ci", status: "completed", conclusion: "failure" }]),
+      false,
+    );
+    assert.equal(
+      buildPassed([{ name: "ci", status: "in_progress", conclusion: null }]),
+      false,
+    );
+    assert.equal(buildPassed([]), false);
   });
 });
 
 describe("preview workspaces", () => {
+  // Incident of 2026-12-06 (PR 14): safe-delete answered 409 right after the
+  // destroy and the empty workspace was left behind.
+  it("retries a workspace action while HCP Terraform answers 409", async () => {
+    let calls = 0;
+    const result = await retryOnConflict(
+      async () => {
+        calls++;
+        if (calls < 3) throw Object.assign(new Error("busy"), { status: 409 });
+        return "deleted";
+      },
+      { sleep: async () => {} },
+    );
+    assert.equal(result, "deleted");
+    assert.equal(calls, 3);
+  });
+
+  it("does not retry other errors, and gives up after the last attempt", async () => {
+    let calls = 0;
+    const fail = (status) => async () => {
+      calls++;
+      throw Object.assign(new Error("x"), { status });
+    };
+    await assert.rejects(retryOnConflict(fail(500), { sleep: async () => {} }));
+    assert.equal(calls, 1);
+    calls = 0;
+    await assert.rejects(
+      retryOnConflict(fail(409), { attempts: 3, sleep: async () => {} }),
+    );
+    assert.equal(calls, 3);
+  });
+
   it("names the workspace after the PR", () => {
     assert.equal(previewWorkspace(12), "blog-pr-12");
   });
