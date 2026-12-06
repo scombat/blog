@@ -13,7 +13,7 @@ const SKILLS = join(ROOT, ".claude/skills");
 const HOOKS = join(ROOT, ".claude/hooks");
 
 /** Model-invoked skills (knowledge) and commands Steve launches. */
-const KNOWLEDGE = ["content-workflow", "editorial-line", "formats"];
+const KNOWLEDGE = ["content-workflow", "editorial-line", "formats", "method"];
 const COMMANDS = ["review-content", "translate"];
 
 /** Frontmatter keys Claude Code reads (code.claude.com/docs/en/skills). */
@@ -205,6 +205,15 @@ test("every hook script is wired and tested", () => {
   }
 });
 
+test("the session start shows the context and the method review", () => {
+  const start = commands.find((c) => c.event === "SessionStart");
+  assert.ok(start, "a session start hook");
+  const script = readFileSync(join(ROOT, "scripts/session-start.sh"), "utf8");
+  assert.match(script, /scripts\/session\/context\.mjs/);
+  assert.ok(scripts.includes("session:context"), "pnpm session:context");
+  assert.ok(scripts.includes("method:review"), "pnpm method:review");
+});
+
 test("the writing hooks listen to the right events", () => {
   const find = (event, script) =>
     commands.find((c) => c.event === event && c.command.includes(script));
@@ -223,5 +232,12 @@ test("the writing hooks listen to the right events", () => {
     );
   }
   assert.ok(find("Stop", "turn-reminder.mjs"), "end-of-turn reminder");
+  const method = find("PostToolUse", "method-change.mjs");
+  for (const tool of ["Edit", "Write", "MultiEdit"]) {
+    assert.ok(
+      method?.matcher?.split("|").includes(tool),
+      `method-change sees ${tool}`,
+    );
+  }
   assert.ok(find("PreToolUse", "guard-bash.mjs"), "command guard");
 });

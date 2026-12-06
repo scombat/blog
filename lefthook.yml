@@ -17,6 +17,13 @@ pre-commit:
         - "package.json"
         - "docs/**"
       run: pnpm test:claude
+    scripts-tests:
+      glob:
+        - "scripts/**"
+        - "CLAUDE.md"
+        - ".claude/**"
+        - "package.json"
+      run: pnpm test:scripts
     content:
       glob: "apps/site/src/content/**/*.{md,mdx}"
       run: pnpm check:content {staged_files}

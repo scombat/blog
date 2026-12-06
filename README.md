@@ -19,6 +19,8 @@ lefthook install
 | `pnpm run ci`           | Runs the whole CI locally                               |
 | `pnpm format`           | Formats the repo with Prettier                          |
 | `pnpm test:claude`      | Tests the Claude Code hooks and skills                  |
+| `pnpm session:context`  | Branch, open pull requests and alerts, method review    |
+| `pnpm method:review`    | Whether the working method needs a review, and why      |
 | `pnpm test:scripts`     | Tests the repo scripts (deployment, workflows)          |
 | `pnpm secrets:scan`     | Scans the git history for secrets                       |
 | `pnpm infra:check`      | Checks format and validates every Terraform root        |
@@ -27,7 +29,8 @@ lefthook install
 The site lives in `apps/site` (Astro). Its own tasks run with `pnpm --filter @blog/site <task>`:
 `dev`, `dev:fixtures`, `build`, `build:drafts`, `test`, `test:e2e`, `clean`.
 See [docs/authoring.md](docs/authoring.md) for writing content and
-[docs/design.md](docs/design.md) for the design decisions.
+[docs/design.md](docs/design.md) for the design decisions,
+[docs/method.md](docs/method.md) for how the working method with Claude evolves.
 
 The editorial glossary (French and English terms, product spellings, tags) lives in
 `packages/glossary` as YAML data (`pnpm --filter @blog/glossary test`): see its

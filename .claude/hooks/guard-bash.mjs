@@ -34,7 +34,7 @@ export const rules = [
   },
   {
     pattern: /\bgit\s+push\b.*(\s--force(?!-with-lease)\b|\s-f\b)/,
-    reason: "No force push.",
+    reason: "Force push only with --force-with-lease, on a PR branch.",
   },
   {
     pattern: /\bgit\s+push\b.*\b(origin\s+)?(HEAD:)?main\b/,
