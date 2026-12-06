@@ -45,7 +45,8 @@ export function parseSkill(source) {
     if (!kv) throw new Error(`not a flat "key: value" line: ${line}`);
     let value = kv[2] ?? "";
     if (/^".*"$/.test(value)) value = JSON.parse(value);
-    else if (/^'.*'$/.test(value)) value = value.slice(1, -1).replaceAll("''", "'");
+    else if (/^'.*'$/.test(value))
+      value = value.slice(1, -1).replaceAll("''", "'");
     data[kv[1] ?? ""] = value;
   }
   return { data, body: m[2] ?? "" };
