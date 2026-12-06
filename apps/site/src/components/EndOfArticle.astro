@@ -1,0 +1,55 @@
+---
+// End of article, terminal style: `grep -rl` lists the backlinks ("Cité dans"),
+// `ls voir-aussi/` the related content.
+import { treeLines } from "../lib/tree";
+import { ui, type Locale } from "../i18n";
+import type { Piece } from "../lib/content";
+
+interface Props {
+  locale: Locale;
+  slug: string;
+  backlinks: Piece[];
+  related: Piece[];
+}
+const { locale, slug, backlinks, related } = Astro.props;
+const t = ui[locale];
+const dir = locale === "fr" ? "contenus/" : "content/";
+const seeAlso = locale === "fr" ? "voir-aussi/" : "see-also/";
+---
+
+{(backlinks.length > 0 || related.length > 0) && (
+  <section class="endbox">
+    {backlinks.length > 0 && (
+      <>
+        <h2 class="term-line" aria-label={t.citedIn}>
+          <span class="p">$</span> grep -rl "{slug}" {dir}
+        </h2>
+        <ul class="tree">
+          {treeLines(backlinks).map(({ item, connector }) => (
+            <li>
+              <span class="br">{connector}</span>
+              <a href={item.path}>{item.data.title}</a>{" "}
+              <span class="pre">({t.format[item.format].toLowerCase()})</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+    {related.length > 0 && (
+      <>
+        <h2 class="term-line" aria-label={t.seeAlso}>
+          <span class="p">$</span> ls {seeAlso}
+        </h2>
+        <ul class="tree">
+          {treeLines(related).map(({ item, connector }) => (
+            <li>
+              <span class="br">{connector}</span>
+              <a href={item.path}>{item.data.title}</a>{" "}
+              <span class="pre">({t.format[item.format].toLowerCase()})</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+)}

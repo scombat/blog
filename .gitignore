@@ -20,3 +20,8 @@ crash.log
 .env.*
 !.env.example
 .dev.vars
+
+# Site build outputs and test reports
+dist-*/
+test-results/
+playwright-report/

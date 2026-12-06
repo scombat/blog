@@ -1,0 +1,34 @@
+---
+// Table of contents (T5): `grep '^## '` tree. Sticky in the right margin from 1180px,
+// at the top of the article below that. Hidden under 3 sections.
+import type { MarkdownHeading } from "astro";
+import { treeLines } from "../lib/tree";
+import { ui, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  headings: MarkdownHeading[];
+  file: string;
+}
+const { locale, headings, file } = Astro.props;
+const h2 = headings.filter((h) => h.depth === 2 && h.slug !== "footnote-label");
+const lines = treeLines(h2);
+const t = ui[locale];
+---
+
+{h2.length >= 3 && (
+  <nav class="toc" aria-label={t.toc} data-toc>
+    <p class="cmd">
+      <span class="pre">$</span> grep '^## ' {file}
+    </p>
+    <ol>
+      {lines.map(({ item, connector }) => (
+        <li data-id={item.slug} data-br={connector} data-here={t.here}>
+          <a href={`#${item.slug}`} title={item.text}>
+            {item.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

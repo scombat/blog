@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import { formatDate, sectionPath, ui, type Locale } from "../i18n";
+import { dossiers as getDossiers } from "../lib/content";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = ui[locale];
+const list = await getDossiers(locale);
+const other = locale === "fr" ? "en" : "fr";
+---
+
+<Base
+  locale={locale}
+  title={t.formatPlural.dossiers}
+  alternatePath={sectionPath("dossiers", other)}
+>
+  <div class="wrap">
+    <h1>{t.formatPlural.dossiers}</h1>
+    {list.length === 0 ? (
+      <p class="empty">{t.empty}</p>
+    ) : (
+      <ul class="l2">
+        {list.map((d) => (
+          <li>
+            <p class="m2">
+              {t.status[d.data.status]} ·{" "}
+              {t.progress(
+                d.episodes.length,
+                d.episodes.length + d.data.planned.length,
+              )}{" "}
+              ·{" "}
+              <time datetime={d.data.date.toISOString()}>
+                {formatDate(d.data.date, locale)}
+              </time>
+            </p>
+            <h2>
+              <a href={d.path}>{d.data.title}</a>
+            </h2>
+            <p class="s2">{d.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</Base>

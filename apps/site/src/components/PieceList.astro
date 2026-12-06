@@ -1,0 +1,67 @@
+---
+// L2 list: date, reading time, dossier, title, summary, tags.
+import { formatDate, sectionPath, ui, type Locale } from "../i18n";
+import type { Dossier, Piece } from "../lib/content";
+
+interface Props {
+  locale: Locale;
+  pieces: Piece[];
+  dossiers: Dossier[];
+  /** Shows the format in the meta line (tag pages mix formats). */
+  showFormat?: boolean;
+  headingLevel?: 2 | 3;
+}
+const {
+  locale,
+  pieces,
+  dossiers,
+  showFormat = false,
+  headingLevel = 2,
+} = Astro.props;
+const t = ui[locale];
+const H = headingLevel === 2 ? "h2" : "h3";
+const dossierTitle = (slug?: string) =>
+  dossiers.find((d) => d.slug === slug)?.data.title;
+---
+
+{pieces.length === 0 ? (
+  <p class="empty">{t.empty}</p>
+) : (
+  <ul class="l2">
+    {pieces.map((p) => (
+      <li>
+        <p class="m2">
+          {showFormat && <>{t.format[p.format]} · </>}
+          <time datetime={p.date.toISOString()}>
+            {formatDate(p.date, locale)}
+          </time>{" "}
+          · {t.readingTime(p.minutes)}
+          {p.data.dossier && dossierTitle(p.data.dossier) && (
+            <>
+              {" "}
+              · ↳ {t.inDossier}{" "}
+              <a href={sectionPath("dossiers", locale, p.data.dossier)}>
+                {dossierTitle(p.data.dossier)}
+              </a>
+            </>
+          )}
+        </p>
+        <H>
+          <a href={p.path}>{p.data.title}</a>
+        </H>
+        <p class="s2">{p.data.description}</p>
+        {p.tags.length > 0 && (
+          <ul class="tags">
+            {p.tags.map((tag) => (
+              <li>
+                <a class="tag" href={sectionPath("tags", locale, tag)}>
+                  {tag}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ul>
+)}

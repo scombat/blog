@@ -1,0 +1,187 @@
+import { describe, expect, it } from "vitest";
+import { unified } from "unified";
+import remarkParse from "remark-parse";
+import remarkRehype from "remark-rehype";
+import remarkGfm from "remark-gfm";
+import rehypeStringify from "rehype-stringify";
+import { VFile } from "vfile";
+import remarkCallouts, {
+  parseCalloutMarker,
+} from "../../src/markdown/remark-callouts.mjs";
+import rehypeCode, {
+  blockKind,
+  localeOf,
+  parseLineRanges,
+  parseMeta,
+  splitDiff,
+  splitTerminal,
+} from "../../src/markdown/rehype-code.mjs";
+import rehypeFigures from "../../src/markdown/rehype-figures.mjs";
+import rehypeHeadingAnchors from "../../src/markdown/rehype-heading-anchors.mjs";
+import { themeSvgText } from "../../src/markdown/mermaid.mjs";
+import { checkMarkdown } from "../../scripts/check-content.mjs";
+
+async function md(source: string, path = "src/content/articles/fr/x.md") {
+  const file = new VFile({ value: source, path });
+  const out = await unified()
+    .use(remarkParse)
+    .use(remarkGfm)
+    .use(remarkCallouts)
+    .use(remarkRehype)
+    .use(rehypeCode)
+    .use(rehypeFigures)
+    .use(rehypeHeadingAnchors)
+    .use(rehypeStringify)
+    .process(file);
+  return String(out);
+}
+
+describe("callouts", () => {
+  it("parses markers and aliases", () => {
+    expect(parseCalloutMarker("[!TIP] Mon titre")).toEqual({
+      type: "tip",
+      title: "Mon titre",
+    });
+    expect(parseCalloutMarker("[!caution]")).toEqual({
+      type: "warning",
+      title: undefined,
+    });
+    expect(parseCalloutMarker("pas un marqueur")).toBeUndefined();
+    expect(() => parseCalloutMarker("[!inconnu]")).toThrow(/Unknown callout/);
+  });
+  it("renders an aside with icon and localized label", async () => {
+    const fr = await md("> [!warning]\n> Attention au cache.");
+    expect(fr).toContain(
+      '<aside class="co warning" role="note" aria-label="Attention">',
+    );
+    expect(fr).toContain('<span class="lbl">Attention</span>');
+    expect(fr).toContain("<p>Attention au cache.</p>");
+    const en = await md(
+      "> [!warning]\n> Mind the cache.",
+      "src/content/articles/en/x.md",
+    );
+    expect(en).toContain('<span class="lbl">Warning</span>');
+  });
+  it("leaves plain quotes alone", async () => {
+    expect(await md("> Une citation.")).toContain("<blockquote>");
+  });
+});
+
+describe("code blocks", () => {
+  it("parses fence meta", () => {
+    const m = parseMeta('title="infra/main.tf" {1,3-4} lang=yaml nonum');
+    expect(m.title).toBe("infra/main.tf");
+    expect(m.lang).toBe("yaml");
+    expect([...m.highlight]).toEqual([1, 3, 4]);
+    expect(m.flags.has("nonum")).toBe(true);
+    expect([...parseLineRanges("2, 5-6")]).toEqual([2, 5, 6]);
+  });
+  it("treats untitled shell and console blocks as terminals", () => {
+    expect(blockKind("bash", parseMeta(""))).toBe("term");
+    expect(blockKind("bash", parseMeta('title="deploy.sh"'))).toBe("file");
+    expect(blockKind("console", parseMeta('title="x"'))).toBe("term");
+    expect(blockKind("rust", parseMeta(""))).toBe("file");
+  });
+  it("splits terminal commands from output", () => {
+    expect(splitTerminal("$ ls\na.txt\n$ pwd")).toEqual([
+      { text: "ls", cmd: true },
+      { text: "a.txt", cmd: false },
+      { text: "pwd", cmd: true },
+    ]);
+    expect(splitTerminal("pnpm ci")).toEqual([{ text: "pnpm ci", cmd: true }]);
+  });
+  it("splits diff markers", () => {
+    expect(
+      splitDiff("+a\n-b\n c").map((l: { kind: string }) => l.kind),
+    ).toEqual(["ins", "del", "ctx"]);
+  });
+  it("renders a file block with title, numbers and highlighted lines", async () => {
+    const html = await md('```hcl title="main.tf" {2}\na = 1\nb = 2\n```');
+    expect(html).toContain('class="cb file num"');
+    expect(html).toContain('<span class="tt">main.tf</span>');
+    expect(html).toContain('class="ln hlt" data-n="2"');
+    expect(html).toContain("Copier</span>");
+  });
+  it("renders a diff with separate markers and no copy of deleted lines", async () => {
+    const html = await md(
+      '```diff lang=yaml title="ci.yml"\n-a: 1\n+a: 2\n```',
+    );
+    expect(html).toContain('class="cb file diff num"');
+    expect(html).toContain('class="ln del"');
+    expect(html).toContain('class="ln ins"');
+  });
+  it("renders terminals with dots, label and prompt lines", async () => {
+    const html = await md(
+      "```console\n$ ls\nout\n```",
+      "src/content/articles/en/x.md",
+    );
+    expect(html).toContain('class="cb term"');
+    expect(html).toContain('<span class="tt">Terminal</span>');
+    expect(html).toContain('class="ln cmdl"');
+    expect(html).toContain('class="ln o"');
+    expect(html).toContain("Copy</span>");
+  });
+  it("fails the build on an unknown language", async () => {
+    await expect(md("```nolang\nx\n```")).rejects.toThrow(
+      /Unknown code language/,
+    );
+  });
+  it("detects the page language from its path", () => {
+    expect(localeOf("/x/src/content/notes/en/a.md")).toBe("en");
+    expect(localeOf("/x/src/content/notes/fr/a.md")).toBe("fr");
+  });
+});
+
+describe("headings, figures and quotes", () => {
+  it("adds an ASCII id and a copy-link anchor to h2", async () => {
+    const html = await md("## Épingler par empreinte");
+    expect(html).toContain('<h2 id="epingler-par-empreinte" class="anc">');
+    expect(html).toContain('href="#epingler-par-empreinte"');
+    expect(html).toContain('data-copied="Lien copié"');
+  });
+  it("turns an image title into a caption", async () => {
+    const html = await md('![Schéma](./a.png "Le pipeline.")');
+    expect(html).toContain(
+      '<figure class="fig"><img src="./a.png" alt="Schéma"><figcaption>Le pipeline.</figcaption></figure>',
+    );
+  });
+  it("wraps tables for horizontal scrolling", async () => {
+    expect(await md("| a |\n| - |\n| 1 |")).toContain(
+      '<div class="tw" tabindex="0"><table>',
+    );
+  });
+  it("moves a quote attribution into a footer", async () => {
+    const html = await md("> Une phrase.\n>\n> — Quelqu'un");
+    expect(html).toContain("<footer>Quelqu'un</footer>");
+  });
+});
+
+describe("mermaid theming", () => {
+  it("replaces sentinel colours by CSS variables", () => {
+    expect(themeSvgText("fill:#020202;stroke:#030303")).toBe(
+      "fill:var(--mm-node);stroke:var(--mm-border)",
+    );
+  });
+});
+
+describe("content checks", () => {
+  it("reports images without alt and fences without language", () => {
+    const problems = checkMarkdown(
+      "---\ntitle: x\n---\n![](a.png)\n```\ncode\n```\n<img src=a>",
+    );
+    expect(problems).toHaveLength(3);
+  });
+  it("requires an accessible title on Mermaid diagrams", () => {
+    expect(
+      checkMarkdown("```mermaid\nflowchart LR\n  A --> B\n```"),
+    ).toHaveLength(1);
+    expect(
+      checkMarkdown(
+        "```mermaid\nflowchart LR\n  accTitle: Flux\n  A --> B\n```",
+      ),
+    ).toEqual([]);
+  });
+  it("accepts correct content", () => {
+    expect(checkMarkdown("![alt](a.png)\n```text\nok\n```")).toEqual([]);
+  });
+});

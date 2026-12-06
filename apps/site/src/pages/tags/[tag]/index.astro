@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from "astro";
+import TagView from "../../../views/TagView.astro";
+import { tagIndex, type Piece } from "../../../lib/content";
+
+export const getStaticPaths = (async () =>
+  (await tagIndex("fr")).map(({ tag, pieces }) => ({
+    params: { tag },
+    props: { tag, pieces },
+  }))) satisfies GetStaticPaths;
+
+const { tag, pieces } = Astro.props as { tag: string; pieces: Piece[] };
+---
+
+<TagView locale="fr" tag={tag} pieces={pieces} />

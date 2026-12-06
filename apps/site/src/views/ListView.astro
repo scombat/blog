@@ -1,0 +1,47 @@
+---
+// Section index: L2 (summaries) for articles and labs, L1 (compact by year) for notes.
+import Base from "../layouts/Base.astro";
+import PieceList from "../components/PieceList.astro";
+import NoteList from "../components/NoteList.astro";
+import { sectionPath, ui, type Format, type Locale } from "../i18n";
+import { dossiers, pieces } from "../lib/content";
+
+interface Props {
+  locale: Locale;
+  format: Format;
+}
+const { locale, format } = Astro.props;
+const t = ui[locale];
+const list = await pieces(locale, format);
+const other = locale === "fr" ? "en" : "fr";
+const feed = `${sectionPath(format, locale)}rss.xml`;
+---
+
+<Base
+  locale={locale}
+  title={t.formatPlural[format]}
+  alternatePath={sectionPath(format, other)}
+>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    title={`${t.feedTitle} · ${t.formatPlural[format]}`}
+    href={feed}
+  />
+  <div class="wrap">
+    <h1>{t.formatPlural[format]}</h1>
+    {format === "notes" ? (
+      <NoteList locale={locale} pieces={list} />
+    ) : (
+      <PieceList
+        locale={locale}
+        pieces={list}
+        dossiers={await dossiers(locale)}
+      />
+    )}
+    <p class="more">
+      <a href={feed}>RSS</a>
+    </p>
+  </div>
+</Base>

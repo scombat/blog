@@ -22,6 +22,14 @@ It is a professional showcase: correctness and quality come before speed.
 - Tool versions are pinned in `.mise.toml`, shared by laptops, cloud sessions and CI.
 - `pnpm ci` runs the whole CI locally. Workflows only call repo tasks, so `pnpm ci` locally is the CI.
 
+## Site (`apps/site`)
+
+- Design decisions are frozen in `docs/design.md`: change it first, in a PR approved by Steve.
+- Writing syntax is in `docs/authoring.md`; format contracts in `docs/formats/`.
+- End-to-end tests run against `tests/fixtures/content`, never against the real content.
+- A Markdown plugin change needs `pnpm --filter @blog/site clean`: Astro caches rendered Markdown.
+- Interface text has no vouvoiement. Placeholders Steve must write are marked `TODO(steve)`.
+
 ## Git and PRs
 
 - Conventional Commits, checked on commits and PR titles. Use `content:` for published content (changelog section "Contenus").

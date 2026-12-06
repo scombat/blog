@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from "astro";
+import DossierView from "../../../views/DossierView.astro";
+import { dossiers, type Dossier } from "../../../lib/content";
+
+export const getStaticPaths = (async () =>
+  (await dossiers("en")).map((dossier) => ({
+    params: { slug: dossier.slug },
+    props: { dossier },
+  }))) satisfies GetStaticPaths;
+
+const { dossier } = Astro.props as { dossier: Dossier };
+---
+
+<DossierView dossier={dossier} />

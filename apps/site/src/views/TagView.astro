@@ -1,0 +1,49 @@
+---
+// Tag page: highlighted title, count, tag RSS feed, summarized list of every format.
+import Base from "../layouts/Base.astro";
+import HighlightedTitle from "../components/HighlightedTitle.astro";
+import PieceList from "../components/PieceList.astro";
+import { sectionPath, ui, type Locale } from "../i18n";
+import { dossiers, tagIndex, type Piece } from "../lib/content";
+
+interface Props {
+  locale: Locale;
+  tag: string;
+  pieces: Piece[];
+}
+const { locale, tag, pieces } = Astro.props;
+const t = ui[locale];
+const feed = `${sectionPath("tags", locale, tag)}rss.xml`;
+const other = locale === "fr" ? "en" : "fr";
+const translated = (await tagIndex(other)).some((x) => x.tag === tag);
+---
+
+<Base
+  locale={locale}
+  title={`#${tag}`}
+  alternatePath={translated ? sectionPath("tags", other, tag) : undefined}
+>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    title={`${t.feedTitle} · #${tag}`}
+    href={feed}
+  />
+  <div class="wrap">
+    <p class="kicker">
+      <a href={sectionPath("tags", locale)}>{t.tagsTitle}</a>
+    </p>
+    <HighlightedTitle title={`#${tag}`} highlight={tag} />
+    <p class="tag-head">
+      <span>{t.tagCount(pieces.length)}</span>
+      <a href={feed}>{t.tagFeed}</a>
+    </p>
+    <PieceList
+      locale={locale}
+      pieces={pieces}
+      dossiers={await dossiers(locale)}
+      showFormat
+    />
+  </div>
+</Base>

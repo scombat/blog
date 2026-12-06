@@ -1,0 +1,129 @@
+---
+import "../styles/index.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Search from "../components/Search.astro";
+import { SITE } from "../config";
+import { ui, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description?: string | undefined;
+  /** Path of this page in the other language, when it exists. */
+  alternatePath?: string | undefined;
+  /** Absolute or root-relative URL of the Open Graph image. */
+  ogImage?: string | undefined;
+  ogType?: "website" | "article";
+  /** Shows the thin reading progress bar (articles, notes, labs). */
+  progress?: boolean;
+  noindex?: boolean;
+}
+const {
+  locale,
+  title,
+  description,
+  alternatePath,
+  ogImage = "/og/default.png",
+  ogType = "website",
+  progress = false,
+  noindex = false,
+} = Astro.props;
+const t = ui[locale];
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const fullTitle = title === SITE.author ? title : `${title} · ${SITE.author}`;
+const desc = description ?? t.siteDescription;
+const frPath = locale === "fr" ? Astro.url.pathname : alternatePath;
+const enPath = locale === "en" ? Astro.url.pathname : alternatePath;
+const feed = locale === "fr" ? "/rss.xml" : "/en/rss.xml";
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {frPath && (
+      <link
+        rel="alternate"
+        hreflang="fr"
+        href={new URL(frPath, SITE.url).href}
+      />
+    )}
+    {enPath && (
+      <link
+        rel="alternate"
+        hreflang="en"
+        href={new URL(enPath, SITE.url).href}
+      />
+    )}
+    {frPath && (
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={new URL(frPath, SITE.url).href}
+      />
+    )}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={t.feedTitle}
+      href={feed}
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="color-scheme" content="light dark" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:image" content={new URL(ogImage, SITE.url).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Applies the saved theme before the first paint (system, light or dark).
+      (() => {
+        let p = "system";
+        try {
+          p = localStorage.getItem("theme") || "system";
+        } catch {}
+        const d = document.documentElement;
+        d.dataset.themePref = p;
+        if (p !== "system") d.dataset.theme = p;
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {t.skip}
+    </a>
+    {progress && (
+      <div
+        class="progress"
+        data-progress
+        role="progressbar"
+        aria-label={t.readProgress}
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <span />
+      </div>
+    )}
+    <Header locale={locale} alternatePath={alternatePath} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <Search locale={locale} />
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>

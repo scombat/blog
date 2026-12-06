@@ -1,0 +1,44 @@
+---
+// L1 list for notes: compact, grouped by year.
+import { formatDate, ui, type Locale } from "../i18n";
+import type { Piece } from "../lib/content";
+
+interface Props {
+  locale: Locale;
+  pieces: Piece[];
+}
+const { locale, pieces } = Astro.props;
+const years = [...new Set(pieces.map((p) => p.date.getFullYear()))];
+const short = (d: Date) =>
+  new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", {
+    day: "numeric",
+    month: "short",
+    timeZone: "Europe/Paris",
+  }).format(d);
+---
+
+{pieces.length === 0 ? (
+  <p class="empty">{ui[locale].empty}</p>
+) : (
+  years.map((y) => (
+    <section>
+      <h2 class="yr">{y}</h2>
+      <ul class="l1">
+        {pieces
+          .filter((p) => p.date.getFullYear() === y)
+          .map((p) => (
+            <li>
+              <time
+                class="when"
+                datetime={p.date.toISOString()}
+                title={formatDate(p.date, locale)}
+              >
+                {short(p.date)}
+              </time>
+              <a href={p.path}>{p.data.title}</a>
+            </li>
+          ))}
+      </ul>
+    </section>
+  ))
+)}

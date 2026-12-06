@@ -1,0 +1,18 @@
+---
+// Big title with the optional "stabilo" highlight (frontmatter `highlight`).
+import { splitHighlight } from "../lib/highlight";
+
+interface Props {
+  title: string;
+  highlight?: string | undefined;
+  big?: boolean;
+}
+const { title, highlight, big = false } = Astro.props;
+const parts = splitHighlight(title, highlight);
+---
+
+<h1 class:list={[{ big }]}>
+  {parts.before}
+  {parts.mark && <mark class="hl">{parts.mark}</mark>}
+  {parts.after}
+</h1>

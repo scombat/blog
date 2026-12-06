@@ -1,0 +1,23 @@
+---
+// Legal notice, required by the LCEN. TODO(steve): Steve writes the content.
+import Base from "../layouts/Base.astro";
+import { sectionPath, ui, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = ui[locale];
+const other = locale === "fr" ? "en" : "fr";
+---
+
+<Base
+  locale={locale}
+  title={t.legal}
+  alternatePath={sectionPath("legal", other)}
+>
+  <div class="wrap prose">
+    <h1>{t.legal}</h1>
+    <slot />
+  </div>
+</Base>

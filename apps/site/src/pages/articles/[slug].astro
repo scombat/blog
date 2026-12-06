@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from "astro";
+import EntryView from "../../views/EntryView.astro";
+import { pieces, type Piece } from "../../lib/content";
+
+export const getStaticPaths = (async () =>
+  (await pieces("fr", "articles")).map((piece) => ({
+    params: { slug: piece.slug },
+    props: { piece },
+  }))) satisfies GetStaticPaths;
+
+const { piece } = Astro.props as { piece: Piece };
+---
+
+<EntryView piece={piece} />

@@ -1,0 +1,331 @@
+/* Article body: typography, callouts, media, formulas, diagrams, anchors, footnotes. */
+h1 {
+  font-size: 2.4rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  margin: 0 0 18px;
+}
+h1.big {
+  font-size: 2.6rem;
+}
+@media (max-width: 560px) {
+  h1,
+  h1.big {
+    font-size: 1.9rem;
+  }
+}
+.prose h2 {
+  font-size: 1.55rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 750;
+  margin: 2.2em 0 0.6em;
+}
+.prose h3 {
+  font-size: 1.2rem;
+  line-height: 1.3;
+  font-weight: 700;
+  margin: 1.8em 0 0.5em;
+}
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1.15em;
+}
+.prose li + li {
+  margin-top: 0.3em;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2.5em 0;
+}
+.lede {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--text-2);
+  margin: 0 0 40px;
+  padding: 0 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+.intro {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--text-2);
+  margin: 0 0 48px;
+}
+:not(pre) > code {
+  font-size: 0.86em;
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+/* Heading anchors: link icon in the left margin, always visible. */
+.anc {
+  position: relative;
+}
+.al {
+  position: absolute;
+  left: -1.75em;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  padding: 2px;
+  color: var(--text-3);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.15s;
+}
+.al:hover {
+  color: var(--accent);
+}
+.al::after {
+  content: attr(data-copied);
+  position: absolute;
+  left: 50%;
+  bottom: 120%;
+  transform: translateX(-50%);
+  font: 600 0.7rem var(--font-sans);
+  background: var(--text);
+  color: var(--bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.al.ok::after {
+  opacity: 1;
+}
+@media (max-width: 800px) {
+  /* No margin to host the icon: it moves after the title. */
+  .al {
+    position: static;
+    transform: none;
+    vertical-align: middle;
+    margin-right: 0.35em;
+  }
+}
+
+/* Callouts (A1): tinted background, icon and label in the type colour. */
+.co {
+  --c: var(--accent);
+  margin: 0 0 1.2em;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background: color-mix(in srgb, var(--c) 10%, var(--bg));
+}
+.co.tip {
+  --c: light-dark(#2d771d, #a6e3a1);
+}
+.co.warning {
+  --c: light-dark(#a74d08, #f9e2af);
+}
+.co.danger {
+  --c: light-dark(#ca0e37, #f38ba8);
+}
+.co > :last-child {
+  margin-bottom: 0;
+}
+.co .ct {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-weight: 650;
+  color: var(--c);
+}
+.co .ic {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+/* Inline code in a callout: a tint of the callout colour, lighter than the card in light mode. */
+.co code {
+  background: light-dark(
+    color-mix(in srgb, var(--c) 4%, #fff),
+    color-mix(in srgb, var(--c) 18%, var(--bg))
+  );
+}
+
+/* Images: frameless, sober caption. */
+.fig {
+  margin: 0 0 1.6em;
+}
+.fig img,
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+figcaption {
+  font-size: 0.85rem;
+  color: var(--text-3);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+/* Tables: zebra; `<div class="grid">` around a table adds a grid. */
+.tw {
+  overflow-x: auto;
+  margin: 0 0 1.6em;
+}
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+  margin: 0;
+}
+.prose th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-2);
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--chip-line);
+}
+.prose td {
+  padding: 9px 12px;
+}
+.prose tbody tr:nth-child(odd) {
+  background: var(--code-bg);
+}
+.prose tbody tr td:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.prose tbody tr td:last-child {
+  border-radius: 0 6px 6px 0;
+}
+.grid .tw {
+  border: 0.25px solid var(--chip-line);
+  border-radius: 10px;
+}
+.grid tbody tr:nth-child(odd) {
+  background: none;
+}
+.grid th {
+  background: var(--code-bg);
+}
+.grid td,
+.grid th {
+  border-bottom: 1px solid var(--line);
+  border-radius: 0 !important;
+}
+.grid tr:last-child td {
+  border-bottom: 0;
+}
+.grid td + td,
+.grid th + th {
+  border-left: 1px solid var(--line);
+}
+
+/* Quotes: large, with accent French quotation marks, no border. */
+.prose blockquote:not(.co) {
+  margin: 0 0 1.4em;
+  padding: 6px 0;
+  border: 0;
+  color: var(--text-2);
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+.prose blockquote:not(.co) > p {
+  margin: 0 0 6px;
+}
+.prose blockquote:not(.co) > p:first-child::before {
+  content: "« ";
+  color: var(--accent);
+}
+.prose blockquote:not(.co) > p:last-of-type::after {
+  content: " »";
+  color: var(--accent);
+}
+.prose blockquote:not(.co) > footer {
+  font-size: 0.85rem;
+  color: var(--text-3);
+}
+.prose blockquote:not(.co) > footer::before {
+  content: "— ";
+}
+
+/* Formulas: centred display equations are numbered. */
+.prose {
+  counter-reset: eq;
+}
+.katex-display {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 3.5em;
+  margin: 0 0 1.4em;
+  counter-increment: eq;
+}
+.katex-display::after {
+  content: "(" counter(eq) ")";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+  font-size: 0.9rem;
+}
+
+/* Diagrams (Mermaid, rendered at build). Key steps (`A:::key`) use the accent. */
+figure.diagram {
+  --mm-bg: var(--bg);
+  --mm-node: var(--code-bg);
+  --mm-border: var(--chip-line);
+  --mm-text: var(--text);
+  --mm-line: var(--text-3);
+  --mm-cluster: transparent;
+  --mm-note: var(--code-bg);
+  margin: 0 0 1.4em;
+  padding: 20px;
+  border: 0.25px solid var(--chip-line);
+  border-radius: 10px;
+  text-align: center;
+  overflow-x: auto;
+}
+figure.diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+figure.diagram .key rect,
+figure.diagram .key polygon,
+figure.diagram .key circle,
+figure.diagram .key path.basic {
+  fill: color-mix(in srgb, var(--accent) 16%, var(--bg)) !important;
+  stroke: var(--accent) !important;
+}
+
+/* Footnotes: at the bottom only. */
+.prose .footnotes {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+  color: var(--text-2);
+}
+.prose .footnotes h2 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+  margin: 0 0 12px;
+}
+.prose .footnotes .al {
+  display: none;
+}
+.prose [data-footnote-ref] {
+  text-decoration: none;
+  color: var(--accent);
+}
