@@ -43,3 +43,11 @@ for (const file of workflows) {
     }
   });
 }
+
+// A fixed PR title must be re-checked without a new push (PR 13: the
+// pr-title check stayed red after the title was corrected).
+test("pr-title re-runs when a PR title is edited", () => {
+  const text = readFileSync(new URL("pr-title.yml", dir), "utf8");
+  assert.match(text, /types:\s*\[[^\]]*\bedited\b[^\]]*\]/);
+  assert.match(text, /^  pr-title:$/m);
+});
