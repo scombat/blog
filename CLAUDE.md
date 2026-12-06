@@ -15,6 +15,7 @@ It is a professional showcase: correctness and quality come before speed.
 - Every action Claude takes relies on a repo tool (a `pnpm` task or script) that Steve can run alone with the same result. If the tool is missing, create it first.
 - Everything related to the project lives in this repo.
 - `draft: false` is never set automatically: ask Steve, or wait for him to say so.
+- The method (this file and `.claude/`) changes only through a PR Steve approves: a rule proposed after a repeated correction, or the method review (`pnpm method:review`, skill `method`, `docs/method.md`).
 
 ## Repository
 

@@ -25,6 +25,8 @@
     "writing:generate": "node packages/writing/bin/generate.mjs",
     "languagetool:start": "node packages/writing/bin/languagetool.mjs start",
     "languagetool:stop": "node packages/writing/bin/languagetool.mjs stop",
+    "method:review": "node scripts/method/review.mjs",
+    "session:context": "node scripts/session/context.mjs",
     "test:claude": "node --test \".claude/**/*.test.mjs\"",
     "test:scripts": "node --test \"scripts/**/*.test.mjs\"",
     "secrets:scan": "gitleaks git --redact --no-banner",

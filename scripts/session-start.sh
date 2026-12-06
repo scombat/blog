@@ -18,5 +18,6 @@ else
   echo "lefthook not found: git hooks are not installed in this session."
 fi
 
-echo "Branch: $(git branch --show-current)"
+# Context: branch, open pull requests and alerts, method review (pnpm session:context).
+node scripts/session/context.mjs 2>/dev/null || echo "Branch: $(git branch --show-current)"
 git status --short | head -20
