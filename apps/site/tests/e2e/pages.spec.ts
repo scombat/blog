@@ -14,8 +14,8 @@ const PAGES = [
   "/tags/securite/",
   "/mentions-legales/",
   "/en/",
-  "/en/articles/durcir-un-pipeline-github-actions/",
-  "/en/series/supply-chain-logicielle/",
+  "/en/articles/hardening-a-github-actions-pipeline/",
+  "/en/series/software-supply-chain/",
   "/en/legal-notice/",
 ];
 
@@ -83,15 +83,30 @@ test("dossier page shows planned episodes as TODO, last line with └──", as
   await expect(page.locator(".tree li").last()).toContainText("└──");
 });
 
-test("language link points to the translation", async ({ page }) => {
+test("language link points to the translation, under its English slug", async ({
+  page,
+}) => {
   await page.goto("/articles/durcir-un-pipeline-github-actions/");
   await page.locator(".site-nav .lang a").click();
   await expect(page).toHaveURL(
-    "/en/articles/durcir-un-pipeline-github-actions/",
+    "/en/articles/hardening-a-github-actions-pipeline/",
   );
   await expect(page.locator('link[hreflang="fr"]')).toHaveAttribute(
     "href",
     "https://stevecombat.fr/articles/durcir-un-pipeline-github-actions/",
+  );
+  await page.locator(".site-nav .lang a").click();
+  await expect(page).toHaveURL("/articles/durcir-un-pipeline-github-actions/");
+  // Dossiers and tags too: their English slugs differ.
+  await page.goto("/dossiers/supply-chain-logicielle/");
+  await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
+    "href",
+    "https://stevecombat.fr/en/series/software-supply-chain/",
+  );
+  await page.goto("/tags/securite/");
+  await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
+    "href",
+    "https://stevecombat.fr/en/tags/security/",
   );
 });
 

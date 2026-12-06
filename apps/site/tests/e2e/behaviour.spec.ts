@@ -25,7 +25,7 @@ test("search: ⌘K opens, arrows select, Enter opens, Escape closes", async ({
   await page.keyboard.press("ControlOrMeta+k");
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
-  await page.keyboard.type("supply");
+  await page.keyboard.type("approvisionnement");
   const options = page.locator(".results [role=option]");
   await expect(options.first()).toHaveAttribute("aria-selected", "true");
   const count = await options.count();

@@ -38,7 +38,7 @@ patterns:
   - name: html_tag
     pattern: /<[^>\n]+>/g
   - name: frontmatter_keys
-    pattern: /^(?:draft|date|updated|dossier|episode|featured|related|tags|status|showPlanned|planned):.*$/gm
+    pattern: /^(?:draft|date|updated|dossier|episode|featured|related|tags|status|showPlanned|planned|translationOf|sourceHash):.*$/gm
 languageSettings:
   - languageId: markdown,mdx
     ignoreRegExpList:

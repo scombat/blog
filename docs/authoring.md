@@ -1,7 +1,8 @@
 # Writing content
 
 Content lives in `apps/site/src/content/<format>/<lang>/<slug>.md` (or `.mdx`).
-The French and English versions share the same slug. Format contracts are in
+French is the source language. The English version has its own English slug and names the
+French piece in `translationOf` (see [Translating](#translating)). Format contracts are in
 [`docs/formats/`](formats/).
 
 ## Frontmatter
@@ -136,7 +137,6 @@ Errors block the commit and CI:
   schemas as the build, `apps/site/src/schema.ts`);
 - image or `<img>` without alt text, code fence without a language, Mermaid diagram without
   `accTitle:`;
-- French and English versions in different dossiers or episodes;
 - internal links of the sources: unknown page or file, missing anchor, link from a published
   piece to a draft, unknown `dossier` or `related` slug;
 - a `TODO(steve)` placeholder left in a published piece.
@@ -157,7 +157,99 @@ pnpm update:content apps/site/src/content/articles/fr/durcir-un-pipeline-github-
 Sets `updated` to today (`--date YYYY-MM-DD` to change it) and appends the note to `changes`,
 shown to readers as "mis à jour le" and in "Ce qui a changé". The rest of the frontmatter stays
 as written; running it twice changes nothing. It refuses drafts (edit them freely) and dossiers.
-Only the given file changes: the English version follows with the translation flow.
+Only the given file changes: the English version follows with the translation flow (the note
+is translatable, so the English version becomes stale until it is translated and stamped).
+
+## Translating
+
+Every French piece gets an English translation. The checkable part lives in
+[`packages/translate`](../packages/translate/README.md) and in these tasks, which run without
+Claude; the translation itself is written by hand or by Claude, then read in full by Steve.
+
+| Task                                        | What it does                                                         |
+| ------------------------------------------- | -------------------------------------------------------------------- |
+| `pnpm translate:status [files...]`          | State of the English version of each piece                           |
+| `pnpm translate:check [files...]`           | The same as a check: pre-commit hook and CI, fails on errors         |
+| `pnpm translate:sync <piece> --slug <slug>` | Creates the English file as a draft copy of the French one           |
+| `pnpm translate:sync <piece>`               | Copies the copied fields from the French file again                  |
+| `pnpm translate:diff <piece>`               | What changed in French since the translation was stamped             |
+| `pnpm translate:stamp <piece>`              | Syncs, checks the structure, records that the English matches French |
+
+`<piece>` is a French or English file, or a slug (French or English).
+
+### The English file
+
+```yaml
+title: Hardening a GitHub Actions pipeline
+description: Pin actions by digest and reduce token permissions.
+date: 2026-12-12 # copied
+tags: [security, github-actions] # the English tags of the glossary
+dossier: software-supply-chain # the English slug of the French dossier
+episode: 3 # copied
+translationOf: durcir-un-pipeline-github-actions # slug of the French piece
+sourceHash: 8c81f200e23f6681 # set by pnpm translate:stamp
+draft: true # never copied: publishing each language is Steve's decision
+```
+
+- File: `<format>/en/<english-slug>.md`; URL: `/en/<section>/<english-slug>/`. The English slug
+  is chosen once, before the first publication: changing it later breaks links.
+- Translated: `title`, `description`, `highlight`, the notes of `changes` (`planned` for a
+  dossier), and the body.
+- Copied as they are: `date`, `updated`, the dates of `changes`, `episode`, `featured`
+  (`status`, `showPlanned` for a dossier).
+- Copied through translation: `tags` (French tag → English tag in
+  `packages/glossary/data/tags.yaml`), `dossier` and `related` (the English slug of the piece
+  they name; a related piece without an English version is left out).
+- `draft` is never copied.
+
+In the body, code blocks stay identical except their comments; inline code, images,
+footnotes, tables, formulas and callouts stay the same; headings keep their levels; internal
+links point to the English pages (`/en/...`, English slugs, English tags), or keep the French
+link while the target has no English version.
+
+### The source hash
+
+`sourceHash` is the fingerprint of the French version the English file translates: its body and
+translatable fields, after normalizing line endings and spaces. Copied fields stay outside, so
+changing a date or `featured` does not make a translation stale.
+
+| State        | Condition                                                                    | Commit and CI            |
+| ------------ | ---------------------------------------------------------------------------- | ------------------------ |
+| missing      | no English file names the French piece                                       | blocks if French is live |
+| not stamped  | English file without `sourceHash` (translation in progress)                  | blocks if French is live |
+| stale        | `sourceHash` differs from the French hash                                    | blocks if French is live |
+| up to date   | `sourceHash` equals the French hash                                          | passes                   |
+| inconsistent | pairing, copied fields, structure (when up to date), English published alone | always blocks            |
+
+"Live" means `draft: false`: on a French draft, a missing or stale translation is a warning
+(decision 1 of the writing method). Glossary findings (an imposed term, a kept term or a
+product name of the French text missing from the English one) are always warnings. A French
+piece published while its English version is still a draft is a warning too.
+
+### The flow
+
+1. `pnpm translate:status` lists what is missing or stale.
+2. New translation: the English file starts as a draft copy of the French one, with the copied
+   fields set; translate it in place.
+
+   ```bash
+   pnpm translate:sync durcir-un-pipeline-github-actions --slug hardening-a-github-actions-pipeline
+   ```
+
+   Stale translation: `pnpm translate:diff hardening-a-github-actions-pipeline` shows what
+   changed in French since the stamp; retranslate only those passages.
+
+3. `pnpm translate:check <file>` shows, as warnings prefixed "before stamping", what the stamp
+   would refuse while the translation is in progress.
+4. Steve reads the whole English text, at every translation and every update (decision 2).
+5. `pnpm translate:stamp hardening-a-github-actions-pipeline` copies the copied fields again,
+   checks the structure (refused while a problem remains, or while the English body is still
+   the French text) and writes `sourceHash`.
+
+A French fix that changes nothing in English (a typo): run `pnpm translate:stamp` alone.
+
+`translate:diff` finds the stamped French version in the git history (renames included). If
+it was never committed, compare the two versions by hand.
 
 ## Writing checks
 

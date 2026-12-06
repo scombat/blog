@@ -124,15 +124,13 @@ describe("check:content", () => {
     for (const r of results) expect(r.errors).toEqual([]);
   });
 
-  test("dossier, related, French/English consistency", async () => {
+  test("dossier and related", async () => {
     const results = await check({
       "notes/fr/a.md": piece(
         "dossier: absent\nepisode: 1\nrelated: [b, inconnu]\ndraft: true",
       ),
       "notes/fr/b.md": piece("dossier: d\nepisode: 1\ndraft: false"),
-      "notes/en/b.md": piece("dossier: d\nepisode: 2\ndraft: true"),
       "dossiers/fr/d.md": piece("draft: true"),
-      "dossiers/en/d.md": piece("draft: true"),
     });
     const by = Object.fromEntries(results.map((r) => [r.rel, r.errors]));
     expect(by["notes/fr/a.md"]).toEqual([
@@ -141,9 +139,6 @@ describe("check:content", () => {
     ]);
     expect(by["notes/fr/b.md"]).toEqual([
       'dossier "d" is a draft: a published piece needs a published dossier',
-    ]);
-    expect(by["notes/en/b.md"]).toEqual([
-      '"episode" differs from the French version',
     ]);
   });
 

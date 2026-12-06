@@ -8,7 +8,7 @@ changes:
     note: Ajout de la section sur Renovate ; correction de l'exemple de permissions.
 highlight: Durcir
 featured: true
-tags: [securite, supply-chain, github-actions, ci-cd]
+tags: [securite, chaine-approvisionnement, github-actions, ci-cd]
 dossier: supply-chain-logicielle
 episode: 3
 related: [canary-cloudflare-workers]

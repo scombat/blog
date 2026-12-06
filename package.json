@@ -7,12 +7,17 @@
     "node": ">=26"
   },
   "scripts": {
-    "ci": "pnpm format:check && pnpm test:hooks && pnpm test:scripts && turbo run lint typecheck test build test:e2e && pnpm check:spelling && pnpm check:style && pnpm secrets:scan && pnpm infra:check",
+    "ci": "pnpm format:check && pnpm test:hooks && pnpm test:scripts && turbo run lint typecheck test build test:e2e && pnpm translate:check && pnpm check:spelling && pnpm check:style && pnpm secrets:scan && pnpm infra:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "new": "node apps/site/scripts/content/new.mjs",
     "check:content": "node apps/site/scripts/content/check.mjs",
     "update:content": "node apps/site/scripts/content/update.mjs",
+    "translate:status": "node apps/site/scripts/translate/cli.mjs status",
+    "translate:check": "node apps/site/scripts/translate/cli.mjs check",
+    "translate:diff": "node apps/site/scripts/translate/cli.mjs diff",
+    "translate:sync": "node apps/site/scripts/translate/cli.mjs sync",
+    "translate:stamp": "node apps/site/scripts/translate/cli.mjs stamp",
     "check:spelling": "node packages/writing/bin/check-spelling.mjs",
     "check:style": "node packages/writing/bin/check-style.mjs",
     "check:grammar": "node packages/writing/bin/check-grammar.mjs",
