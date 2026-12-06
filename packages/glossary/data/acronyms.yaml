@@ -1,0 +1,364 @@
+# Acronyms and initialisms.
+# Shape:
+#   kept:       <domain>: [acronym]   identical in both languages
+#   polysemous: [acronym]             never expanded automatically without context
+#   localized:  [{ fr, en, meaning }] acronyms that change with the language
+# Define an acronym at its first occurrence when needed; expansion is never imposed.
+# "PoC" is the retained spelling (the source also allowed "POC").
+# Prefer the full form to acronyms that are unusual in English (SSI, PSSI).
+kept:
+  cloud:
+    - IaaS
+    - PaaS
+    - SaaS
+    - FaaS
+    - CaaS
+    - DBaaS
+    - BaaS
+    - NaaS
+    - IaC
+    - VPC
+    - VNet
+    - AZ
+    - CDN
+    - ALB
+    - NLB
+    - AMI
+  devops: [CI/CD, CI, CD, SCM, VCS, SDLC, SSDLC, IDP]
+  networking:
+    - IP
+    - IPv4
+    - IPv6
+    - TCP
+    - UDP
+    - QUIC
+    - HTTP
+    - HTTPS
+    - DNS
+    - DNSSEC
+    - DHCP
+    - ARP
+    - ICMP
+    - NAT
+    - SNAT
+    - DNAT
+    - VLAN
+    - VXLAN
+    - VPN
+    - BGP
+    - OSPF
+    - MTU
+    - MSS
+    - CIDR
+    - ASN
+    - FQDN
+    - RTT
+    - QoS
+    - DoH
+    - DoT
+  authentication:
+    - IAM
+    - IdP
+    - SP
+    - SSO
+    - MFA
+    - "2FA"
+    - OTP
+    - TOTP
+    - HOTP
+    - SAML
+    - OIDC
+    - JWT
+    - JWK
+    - JWKS
+    - JWS
+    - JWE
+    - RBAC
+    - ABAC
+    - ReBAC
+    - PBAC
+    - ACL
+    - PAM
+    - SCIM
+    - LDAP
+    - PKCE
+  cryptography:
+    - TLS
+    - SSL
+    - mTLS
+    - SSH
+    - AES
+    - RSA
+    - ECC
+    - ECDSA
+    - ECDH
+    - SHA
+    - SHA-256
+    - SHA-512
+    - HMAC
+    - KDF
+    - HKDF
+    - PBKDF2
+    - KMS
+    - HSM
+    - PKI
+    - X.509
+    - AEAD
+    - PQC
+    - ML-KEM
+    - ML-DSA
+  security:
+    - CVE
+    - CWE
+    - CVSS
+    - EPSS
+    - CPE
+    - KEV
+    - NVD
+    - IOC
+    - IOA
+    - TTP
+    - APT
+    - CTF
+    - PoC
+    - OSINT
+    - OPSEC
+    - DLP
+    - WAF
+    - IDS
+    - IPS
+    - SIEM
+    - SOAR
+    - EDR
+    - XDR
+    - MDR
+    - NDR
+  offensive-security:
+    - RCE
+    - XSS
+    - CSRF
+    - SSRF
+    - XXE
+    - SQLi
+    - SSTI
+    - IDOR
+    - BOLA
+    - BFLA
+    - LFI
+    - RFI
+    - UAF
+    - TOCTOU
+    - DoS
+    - DDoS
+    - MITM
+    - AITM
+    - C2
+  devsecops:
+    - SAST
+    - DAST
+    - IAST
+    - RASP
+    - SCA
+    - SBOM
+    - VEX
+    - SLSA
+    - SSDF
+    - CSPM
+    - CWPP
+    - CNAPP
+    - CIEM
+    - SSPM
+    - DSPM
+    - ASPM
+    - KSPM
+    - OSCAL
+  architecture:
+    - API
+    - REST
+    - RPC
+    - CRUD
+    - CQRS
+    - DDD
+    - EDA
+    - SOA
+    - BFF
+    - ADR
+    - RFC
+    - ACID
+    - BASE
+    - CAP
+    - DTO
+    - ORM
+    - ODM
+    - DAO
+    - DI
+    - IoC
+  web-development:
+    - HTML
+    - CSS
+    - JS
+    - TS
+    - DOM
+    - SSR
+    - SSG
+    - ISR
+    - CSR
+    - SPA
+    - MPA
+    - PWA
+    - WASM
+    - AJAX
+    - CORS
+    - CSP
+    - SRI
+    - HSTS
+    - SSE
+    - MIME
+  containers: [OCI, CRI, CNI, CSI, PV, PVC, HPA, VPA, PDB, OOM, PID]
+  sre: [SLA, SLO, SLI, SRE, RTO, RPO, MTTR, MTTD, MTBF, MTTF, MTTA, RED, USE]
+  data:
+    - SQL
+    - NoSQL
+    - OLAP
+    - OLTP
+    - ETL
+    - ELT
+    - CDC
+    - WAL
+    - MVCC
+    - RDBMS
+    - CSV
+    - TSV
+    - UUID
+    - ULID
+    - TTL
+  ai-and-ml:
+    - LLM
+    - SLM
+    - VLM
+    - VLA
+    - MLLM
+    - ML
+    - DL
+    - RL
+    - RLHF
+    - RLAIF
+    - RLVR
+    - SFT
+    - DPO
+    - PPO
+    - GRPO
+    - PEFT
+    - LoRA
+    - QLoRA
+    - MoE
+    - MHA
+    - MQA
+    - GQA
+    - MLA
+    - RoPE
+    - RMSNorm
+  rag-and-agents: [RAG, HyDE, MCP, A2A, MMR, HNSW, ANN, KNN, BM25, RRF]
+  ai-evaluation-and-research:
+    - BLEU
+    - ROUGE
+    - MMLU
+    - MMLU-Pro
+    - GPQA
+    - GSM8K
+    - SWE-bench
+    - NDCG
+    - MRR
+    - MAP
+    - AUC
+    - ROC
+    - F1
+  inference:
+    - GGUF
+    - GPTQ
+    - AWQ
+    - FP32
+    - FP16
+    - FP8
+    - FP4
+    - BF16
+    - INT8
+    - INT4
+    - QAT
+    - PTQ
+    - TTFT
+    - TPOT
+    - ITL
+    - TPS
+  hardware:
+    - CPU
+    - GPU
+    - TPU
+    - NPU
+    - RAM
+    - VRAM
+    - HBM
+    - SRAM
+    - DRAM
+    - NUMA
+    - SIMD
+    - SIMT
+    - RDMA
+    - NVMe
+    - PCIe
+  formats: [UTF-8, ASCII, JSON, YAML, XML, TOML, HTML, SVG, CSV, BSON, CBOR]
+  governance: [GRC, ISO, SOC 2, PCI DSS, NIS2, DORA, HIPAA, FedRAMP]
+  project-management: [MVP, OKR, KPI, PoC, TDD, BDD, ATDD]
+polysemous: [MCP, CSP, OCI, CD, SP, ML, IDP, DPO]
+localized:
+  - fr: IA
+    en: AI
+    meaning: Intelligence artificielle
+  - fr: IAG
+    en: GenAI
+    meaning: Intelligence artificielle générative
+  - fr: SI
+    en: IS
+    meaning: Système d'information
+  - fr: SSI
+    en: ISS
+    meaning: Sécurité des systèmes d'information
+  - fr: RSSI
+    en: CISO
+    meaning: Responsable de la sécurité des systèmes d'information
+  - fr: DSI
+    en: CIO
+    meaning: Directeur des systèmes d'information (fonction)
+  - fr: DSI
+    en: IT department
+    meaning: Direction des systèmes d'information (service)
+  - fr: RGPD
+    en: GDPR
+    meaning: Règlement général sur la protection des données
+  - fr: [DPD, DPO]
+    en: DPO
+    meaning: Délégué à la protection des données
+  - fr: AIPD
+    en: DPIA
+    meaning: Analyse d'impact relative à la protection des données
+  - fr: PCA
+    en: BCP
+    meaning: Plan de continuité d'activité
+  - fr: PRA
+    en: DRP
+    meaning: Plan de reprise d'activité
+  - fr: SMSI
+    en: ISMS
+    meaning: Système de management de la sécurité de l'information
+  - fr: PSSI
+    en: ISSP
+    meaning: Politique de sécurité des systèmes d'information
+  - fr: ETP
+    en: FTE
+    meaning: Équivalent temps plein
+  - fr: R&D
+    en: R&D
+    meaning: Recherche et développement
+  - fr: VM
+    en: VM
+    meaning: Machine virtuelle

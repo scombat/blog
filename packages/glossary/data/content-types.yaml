@@ -1,0 +1,6 @@
+# Editorial formats: French name to English name.
+# In English, "series" is invariant in the singular and the plural.
+article: article
+note: note
+lab: lab
+dossier: series

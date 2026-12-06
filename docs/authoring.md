@@ -90,6 +90,13 @@ flowchart LR
   the accent colour.
 - Formulas: `$inline$` and `$$ display $$` (KaTeX). Display equations are numbered.
 
+## Vocabulary
+
+Terms, product spellings and tags follow the editorial glossary in
+[`packages/glossary`](../packages/glossary/README.md): which term is written in French, which
+English term is kept, how a product is spelled, which English tag matches a French tag. It is
+data (`data/*.yaml`); a change to it goes through a PR like any other editorial decision.
+
 ## Previewing
 
 | Task                                    | What it does                                       |

@@ -1,0 +1,330 @@
+# Brands, products, software and projects: never translated, spelling and case preserved.
+# Shape:
+#   names:        <domain>: [canonical spelling]
+#   misspellings: [{ name, wrong, note? }]  wrong spellings to detect in prose
+# Commands, packages and identifiers are excluded: `argocd`, `openai`, `postgresql`
+# or `next` can be right in code. Check a spelling with its publisher before adding it.
+names:
+  cloud:
+    - AWS
+    - Amazon Web Services
+    - Microsoft Azure
+    - Google Cloud
+    - Google Cloud Platform
+    - OVHcloud
+    - Scaleway
+    - Clever Cloud
+    - Hetzner
+    - Cloudflare
+    - DigitalOcean
+    - Oracle Cloud Infrastructure
+  aws:
+    - Amazon S3
+    - Amazon EC2
+    - Amazon ECS
+    - Amazon EKS
+    - Amazon RDS
+    - Amazon Aurora
+    - Amazon DynamoDB
+    - Amazon CloudFront
+    - Amazon Route 53
+    - Amazon Bedrock
+    - Amazon EventBridge
+    - AWS Lambda
+    - AWS Fargate
+    - AWS WAF
+    - AWS Shield
+    - AWS IAM
+    - AWS KMS
+    - AWS Secrets Manager
+    - AWS Step Functions
+  infrastructure-as-code:
+    - Terraform
+    - OpenTofu
+    - Terragrunt
+    - Pulumi
+    - AWS CDK
+    - CloudFormation
+    - Crossplane
+    - Packer
+    - Ansible
+    - SaltStack
+    - Puppet
+    - Chef
+  containers:
+    - Docker
+    - Kubernetes
+    - K3s
+    - k3d
+    - kind
+    - Minikube
+    - Podman
+    - containerd
+    - runc
+    - CRI-O
+    - Helm
+    - Kustomize
+    - Rancher
+    - OpenShift
+    - Nomad
+    - BuildKit
+  ci-cd:
+    - GitHub
+    - GitHub Actions
+    - GitLab
+    - GitLab CI/CD
+    - CircleCI
+    - Jenkins
+    - Dagger
+    - Tekton
+    - Argo CD
+    - Argo Workflows
+    - Flux
+    - Buildkite
+    - just
+  security:
+    - Trivy
+    - Checkov
+    - tfsec
+    - TFLint
+    - Semgrep
+    - Snyk
+    - Grype
+    - Syft
+    - Gitleaks
+    - TruffleHog
+    - Falco
+    - Wazuh
+    - CrowdSec
+    - OWASP ZAP
+    - Burp Suite
+    - Nmap
+    - Metasploit
+    - Wireshark
+    - HashiCorp Vault
+    - OpenBao
+    - Sigstore
+    - Cosign
+    - in-toto
+  policy-as-code: [Open Policy Agent, OPA, Rego, Gatekeeper, Kyverno, Cedar]
+  observability:
+    - Prometheus
+    - Grafana
+    - Loki
+    - Tempo
+    - Mimir
+    - OpenTelemetry
+    - Jaeger
+    - Zipkin
+    - Datadog
+    - Dynatrace
+    - New Relic
+    - Elasticsearch
+    - Logstash
+    - Kibana
+    - OpenSearch
+    - Sentry
+  networking:
+    - NGINX
+    - HAProxy
+    - Envoy
+    - Traefik
+    - Caddy
+    - Istio
+    - Linkerd
+    - Cilium
+    - Calico
+    - CoreDNS
+    - WireGuard
+    - Tailscale
+  databases:
+    - PostgreSQL
+    - Postgres
+    - MySQL
+    - MariaDB
+    - SQLite
+    - Redis
+    - Valkey
+    - MongoDB
+    - Cassandra
+    - ClickHouse
+    - DuckDB
+    - TimescaleDB
+  messaging: [RabbitMQ, Apache Kafka, NATS, Apache Pulsar, Redpanda]
+  search-and-rag:
+    - Qdrant
+    - Weaviate
+    - Milvus
+    - Chroma
+    - FAISS
+    - pgvector
+    - Pinecone
+    - Typesense
+    - Meilisearch
+  languages-and-runtimes:
+    - Node.js
+    - Bun
+    - Deno
+    - TypeScript
+    - JavaScript
+    - Python
+    - Rust
+    - Go
+    - Java
+    - Kotlin
+    - Swift
+    - WebAssembly
+  frameworks:
+    - React
+    - React Native
+    - Next.js
+    - NestJS
+    - Fastify
+    - Express
+    - Vue.js
+    - Angular
+    - Svelte
+    - SvelteKit
+    - Django
+    - Flask
+    - FastAPI
+    - Astro
+    - Tauri
+    - Expo
+  testing:
+    - Vitest
+    - Jest
+    - Playwright
+    - Cypress
+    - Selenium
+    - pytest
+    - k6
+    - JMeter
+    - Testcontainers
+  ai:
+    - OpenAI
+    - Anthropic
+    - Mistral AI
+    - Hugging Face
+    - Google DeepMind
+    - Ollama
+    - LiteLLM
+    - Open WebUI
+    - Dify
+    - LangChain
+    - LangGraph
+    - LlamaIndex
+    - vLLM
+    - SGLang
+    - llama.cpp
+    - MLX
+    - PyTorch
+    - TensorFlow
+    - ONNX Runtime
+  ai-evaluation:
+    - Promptfoo
+    - Giskard
+    - garak
+    - PyRIT
+    - DeepEval
+    - Ragas
+    - Langfuse
+    - Arize Phoenix
+    - MLflow
+    - Weights & Biases
+  automation: [n8n, Temporal, Apache Airflow, Prefect, Dagster, BullMQ]
+  formats-and-interfaces:
+    - JSON
+    - YAML
+    - TOML
+    - XML
+    - Markdown
+    - MDX
+    - GraphQL
+    - OpenAPI
+    - Swagger
+    - Protocol Buffers
+    - Apache Parquet
+    - SafeTensors
+misspellings:
+  - name: GitHub
+    wrong: [Github, github]
+  - name: GitLab
+    wrong: [Gitlab, gitlab]
+  - name: JavaScript
+    wrong: [Javascript, javascript]
+  - name: TypeScript
+    wrong: [Typescript, typescript]
+  - name: Node.js
+    wrong: [NodeJS, NodeJs, Node JS]
+  - name: Next.js
+    wrong: [NextJS, NextJs, Next JS]
+  - name: NestJS
+    wrong: [Nest.js, NestJs]
+  - name: FastAPI
+    wrong: [FastApi, Fastapi]
+  - name: Fastify
+    wrong: [FastIfy]
+  - name: PostgreSQL
+    wrong: [Postgresql, PostGreSQL]
+  - name: MySQL
+    wrong: [Mysql, MySql]
+  - name: MongoDB
+    wrong: [MongoDb, Mongodb]
+  - name: OpenAI
+    wrong: [OpenAi, Open AI]
+  - name: LiteLLM
+    wrong: [Litellm, LiteLlm]
+  - name: Open WebUI
+    wrong: [OpenWebUI, Open Web UI]
+  - name: PyTorch
+    wrong: [Pytorch, PyTOrch]
+  - name: TensorFlow
+    wrong: [Tensorflow, Tensor Flow]
+  - name: Hugging Face
+    wrong: [HuggingFace]
+  - name: GraphQL
+    wrong: [Graphql, GraphQl]
+  - name: OpenAPI
+    wrong: [OpenApi, Open API]
+  - name: OpenTelemetry
+    wrong: [Opentelemetry, Open Telemetry]
+  - name: WebAssembly
+    wrong: [Webassembly, Web Assembly]
+  - name: WebSocket
+    wrong: [Websocket, Web Socket]
+  - name: OAuth
+    wrong: [Oauth, OAUTH]
+  - name: OAuth 2.0
+    wrong: [OAuth2.0, Oauth 2.0]
+  - name: gRPC
+    wrong: [GRPC, Grpc]
+  - name: Cloudflare
+    wrong: [CloudFlare]
+  - name: CloudFront
+    wrong: [Cloudfront, Cloud Front]
+  - name: DynamoDB
+    wrong: [DynamoDb, Dynamodb]
+  - name: Route 53
+    wrong: [Route53, Route-53]
+  - name: Argo CD
+    wrong: [ArgoCD]
+    note: "ArgoCD : prose"
+  - name: Kustomize
+    wrong: [Customize]
+    note: "Customize : uniquement si le produit est visé"
+  - name: Kubernetes
+    wrong: [Kubernete, kubernetes]
+    note: "kubernetes : nom du produit"
+  - name: DevOps
+    wrong: [Devops, Dev Ops]
+  - name: DevSecOps
+    wrong: [Devsecops, Dev Sec Ops]
+  - name: GitOps
+    wrong: [Gitops, Git Ops]
+  - name: MLOps
+    wrong: [MLops, MlOps]
+  - name: LLMOps
+    wrong: [LLMops, LlmOps]
+  - name: FinOps
+    wrong: [Finops, Fin Ops]

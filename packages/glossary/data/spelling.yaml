@@ -1,0 +1,170 @@
+# English spelling conventions, outside quotations and proper nouns.
+# Shape: <family>: [{ prefer, reject, note? }]
+#   american:  American English is imposed
+#   technical: retained technical spellings
+# Some rejected variants are linguistically correct: this is an editorial convention.
+american:
+  - prefer: behavior
+    reject: [behaviour]
+  - prefer: behavioral
+    reject: [behavioural]
+  - prefer: color
+    reject: [colour]
+  - prefer: favor
+    reject: [favour]
+  - prefer: optimize
+    reject: [optimise]
+  - prefer: optimization
+    reject: [optimisation]
+  - prefer: organization
+    reject: [organisation]
+  - prefer: authorization
+    reject: [authorisation]
+  - prefer: virtualization
+    reject: [virtualisation]
+  - prefer: containerization
+    reject: [containerisation]
+  - prefer: serialization
+    reject: [serialisation]
+  - prefer: initialization
+    reject: [initialisation]
+  - prefer: normalization
+    reject: [normalisation]
+  - prefer: tokenization
+    reject: [tokenisation]
+  - prefer: centralization
+    reject: [centralisation]
+  - prefer: modeling
+    reject: [modelling]
+  - prefer: labeling
+    reject: [labelling]
+  - prefer: labeled
+    reject: [labelled]
+  - prefer: signaling
+    reject: [signalling]
+  - prefer: defense
+    reject: [defence]
+  - prefer: center
+    reject: [centre]
+  - prefer: data center
+    reject: [data centre]
+  - prefer: license
+    reject: [licence]
+  - prefer: artifact
+    reject: [artefact]
+  - prefer: catalog
+    reject: [catalogue]
+  - prefer: analyze
+    reject: [analyse]
+  - prefer: aging
+    reject: [ageing]
+  - prefer: gray
+    reject: [grey]
+  - prefer: acknowledgment
+    reject: [acknowledgement]
+technical:
+  - prefer: cybersecurity
+    reject: [cyber security, cyber-security]
+  - prefer: frontend
+    reject: [front-end, front end]
+  - prefer: backend
+    reject: [back-end, back end]
+  - prefer: full-stack
+    reject: [fullstack]
+    note: adjectif
+  - prefer: full stack
+    reject: [fullstack]
+    note: nom
+  - prefer: open source
+    reject: [opensource]
+    note: nom
+  - prefer: open-source
+    reject: [opensource]
+    note: adjectif anglais
+  - prefer: cloud native
+    reject: [cloudnative]
+    note: nom
+  - prefer: cloud-native
+    reject: [cloudnative]
+    note: adjectif anglais
+  - prefer: on-premises
+    reject: [on-premise]
+  - prefer: self-hosted
+    reject: [selfhosted]
+  - prefer: serverless
+    reject: [server-less]
+  - prefer: multicloud
+    reject: [multi-cloud]
+  - prefer: multi-tenant
+    reject: [multitenant]
+  - prefer: single-tenant
+    reject: [singletenant]
+  - prefer: end-to-end
+    reject: [end to end]
+    note: "end to end : adjectif"
+  - prefer: real-time
+    reject: [realtime]
+    note: "realtime : adjectif"
+  - prefer: zero-day
+    reject: [zeroday]
+  - prefer: zero trust
+    reject: [zerotrust]
+  - prefer: fine-tuning
+    reject: [finetuning, fine tuning]
+    note: "fine tuning : nom"
+  - prefer: pretraining
+    reject: [pre-training]
+  - prefer: pretrained
+    reject: [pre-trained]
+  - prefer: dataset
+    reject: [data set]
+  - prefer: benchmark
+    reject: [bench-mark]
+  - prefer: checkpoint
+    reject: [check-point]
+  - prefer: runtime
+    reject: [run-time]
+  - prefer: compile time
+    reject: [compiletime]
+    note: nom
+  - prefer: compile-time
+    reject: [compiletime]
+    note: adjectif
+  - prefer: filesystem
+    reject: [file-system]
+  - prefer: microservice
+    reject: [micro-service]
+  - prefer: monorepo
+    reject: [mono-repo]
+  - prefer: webhook
+    reject: [web-hook]
+  - prefer: endpoint
+    reject: [end-point]
+  - prefer: rollback
+    reject: [roll-back]
+    note: "roll-back : nom"
+  - prefer: rollout
+    reject: [roll-out]
+    note: "roll-out : nom"
+  - prefer: middleware
+    reject: [middle-ware]
+  - prefer: autoscaling
+    reject: [auto-scaling]
+    note: "auto-scaling : hors noms officiels"
+  - prefer: username
+    reject: [user-name]
+  - prefer: passphrase
+    reject: [pass-phrase]
+  - prefer: allowlist
+    reject: [whitelist, allow-list]
+  - prefer: blocklist
+    reject: [blacklist, block-list]
+  - prefer: email
+    reject: [e-mail]
+  - prefer: metadata
+    reject: [meta-data]
+  - prefer: plaintext
+    reject: [plain-text]
+    note: "plain-text : nom cryptographique"
+  - prefer: ciphertext
+    reject: [cipher-text]

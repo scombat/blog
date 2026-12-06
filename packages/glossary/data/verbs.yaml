@@ -1,0 +1,116 @@
+# French verbs derived from English terms, flagged in French prose.
+# Shape: [{ forms, prefer, note? }]
+# Level "warning" rather than "error": some of them are settled in professional usage.
+# English homonym nouns that are allowed are never flagged.
+- forms: [merger]
+  prefer: effectuer un merge
+- forms: [commiter, committer]
+  prefer: créer un commit
+- forms: [pusher]
+  prefer: pousser les modifications
+- forms: [puller]
+  prefer: récupérer les modifications
+- forms: [rebaser]
+  prefer: effectuer un rebase
+- forms: [squasher]
+  prefer: regrouper les commits
+- forms: [forker]
+  prefer: créer un fork
+- forms: [builder]
+  prefer: lancer un build
+- forms: [runner un job]
+  prefer: exécuter un job
+- forms: [rollbacker]
+  prefer: effectuer un rollback
+- forms: [releaser]
+  prefer: publier une version
+- forms: [deployer]
+  prefer: déployer
+  note: sans accent
+- forms: [provisionner]
+  prefer: allouer ou configurer les ressources
+- forms: [instancier]
+  prefer: "créer, lancer, selon le contexte"
+  note: emploi abusif
+- forms: [scaler]
+  prefer: mettre à l'échelle
+- forms: [autoscaler]
+  prefer: mettre à l'échelle automatiquement
+- forms: [monitorer]
+  prefer: superviser
+- forms: [logger]
+  prefer: journaliser
+- forms: [patcher]
+  prefer: appliquer un correctif
+- forms: [scanner]
+  prefer: analyser
+  note: si imprécis
+- forms: [mocker]
+  prefer: créer un mock
+- forms: [wrapper]
+  prefer: encapsuler
+- forms: [parser]
+  prefer: analyser syntaxiquement
+- forms: [mapper]
+  prefer: établir une correspondance
+- forms: [caster]
+  prefer: convertir le type
+- forms: [fine-tuner]
+  prefer: effectuer un fine-tuning
+- forms: [prompter]
+  prefer: soumettre un prompt
+- forms: [embedder]
+  prefer: générer des embeddings
+- forms: [tokenizer]
+  prefer: segmenter en jetons
+  note: verbe
+- forms: [pruner]
+  prefer: élaguer
+- forms: [train un modèle]
+  prefer: entraîner un modèle
+- forms: [benchmarker]
+  prefer: réaliser un benchmark
+- forms: [scorer]
+  prefer: attribuer un score
+- forms: [flagger]
+  prefer: signaler
+- forms: [triggerer]
+  prefer: déclencher
+- forms: [checker]
+  prefer: vérifier
+- forms: [tracker]
+  prefer: suivre
+- forms: [scheduler]
+  prefer: planifier
+  note: verbe
+- forms: [cleaner]
+  prefer: nettoyer
+- forms: [updater]
+  prefer: mettre à jour
+- forms: [upgrader]
+  prefer: mettre à niveau
+- forms: [downgrader]
+  prefer: revenir à une version antérieure
+- forms: [fix]
+  prefer: corriger
+  note: verbe
+- forms: [failer]
+  prefer: échouer
+- forms: [skipper]
+  prefer: ignorer
+- forms: [bypasser]
+  prefer: contourner
+- forms: [forwarder]
+  prefer: transférer
+- forms: [linker]
+  prefer: relier
+- forms: [fetcher]
+  prefer: récupérer
+- forms: [loader]
+  prefer: charger
+  note: verbe
+- forms: [dumper]
+  prefer: "exporter, extraire"
+- forms: [randomiser]
+  prefer: rendre aléatoire
+  note: emploi abusif

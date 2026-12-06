@@ -1,0 +1,774 @@
+# English terms kept as they are in both languages.
+# Shape: <domain>: [{ term, avoid?, group?, note?, fr? }]
+#   avoid: French renderings that must not replace the technical term
+#          (explanatory translations stay allowed; never flagged out of context)
+#   fr:    French spelling, when it differs from the English one
+# Generic French homonyms are never forbidden (for example "observateur").
+# Notes are in French: they describe French usage.
+git:
+  - term: commit
+    avoid: [validation, soumission]
+  - term: merge
+    avoid: [fusion]
+    note: "fusion : opération Git"
+  - term: pull request
+    avoid: [demande de tirage]
+  - term: merge request
+    avoid: [demande de fusion]
+  - term: fork
+    avoid: [fourche]
+  - term: rebase
+    avoid: [rebasage]
+  - term: cherry-pick
+    avoid: [sélection de cerises]
+  - term: squash
+    avoid: [écrasement]
+  - term: stash
+    avoid: [remise]
+  - term: tag
+    avoid: [étiquette]
+    note: "étiquette : Git"
+  - term: hook
+    avoid: [crochet]
+  - term: pre-commit
+    avoid: [prévalidation]
+  - term: pre-push
+  - term: worktree
+    avoid: [arbre de travail]
+  - term: reflog
+  - term: blame
+    avoid: [blâme]
+  - term: Gitflow
+  - term: trunk-based development
+    avoid: [développement basé sur le tronc]
+  - term: monorepo
+    avoid: [monodépôt]
+  - term: multirepo
+    avoid: [multidépôt]
+  - term: changeset
+  - term: changelog
+    avoid: [journal des modifications]
+    note: "journal des modifications : artefact"
+software:
+  - term: build
+  - term: rebuild
+  - term: framework
+  - term: plugin
+  - term: middleware
+  - term: frontend
+  - term: backend
+  - term: full stack
+  - term: full-stack
+  - term: runtime
+  - term: sandbox
+  - term: boilerplate
+  - term: scaffolding
+  - term: callback
+  - term: closure
+  - term: endpoint
+  - term: webhook
+  - term: payload
+  - term: binding
+  - term: wrapper
+  - term: mock
+  - term: stub
+  - term: fixture
+  - term: spy
+  - term: namespace
+  - term: mixin
+  - term: trait
+  - term: getter
+  - term: setter
+  - term: decorator
+  - term: bundler
+  - term: transpiler
+  - term: linter
+  - term: polyfill
+  - term: shim
+  - term: tree shaking
+  - term: code splitting
+  - term: hot reload
+  - term: hot module replacement
+  - term: lazy loading
+  - term: eager loading
+  - term: type narrowing
+  - term: type guard
+  - term: generics
+  - term: duck typing
+  - term: pattern matching
+  - term: backpressure
+  - term: stream
+  - term: streaming
+  - term: worker
+  - term: thread
+  - term: thread pool
+  - term: event loop
+  - term: garbage collection
+  - term: socket
+  - term: WebSocket
+  - term: buffer
+  - term: cache
+  - term: lockfile
+  - term: cookie
+  - term: slug
+  - term: debug
+    note: mode
+  - term: breakpoint
+    note: outil
+devops:
+  - term: DevOps
+  - term: DevSecOps
+  - term: GitOps
+  - term: SecOps
+  - term: MLOps
+  - term: AIOps
+  - term: LLMOps
+  - term: Platform Engineering
+    avoid: [ingénierie de plateforme]
+    note: "ingénierie de plateforme : nom de discipline"
+  - term: pipeline
+    avoid: [chaîne de traitement]
+  - term: workflow
+    avoid: [flux de travail]
+  - term: runner
+    avoid: [exécuteur]
+  - term: job
+    avoid: [travail]
+  - term: stage
+    avoid: [étage]
+  - term: step
+  - term: release
+    avoid: [libération]
+  - term: rollback
+    avoid: [retour en arrière]
+  - term: rollforward
+  - term: rollout
+    avoid: [déroulement]
+  - term: canary
+    avoid: [canari]
+  - term: canary deployment
+    avoid: [déploiement canari]
+  - term: blue-green deployment
+    avoid: [déploiement bleu-vert]
+  - term: rolling update
+    avoid: [mise à jour roulante]
+  - term: rolling deployment
+  - term: feature flag
+    avoid: [drapeau de fonctionnalité]
+  - term: feature toggling
+    avoid: [basculement de fonctionnalité]
+  - term: feature flipping
+  - term: feature freeze
+    avoid: [gel des fonctionnalités]
+    note: "gel des fonctionnalités : nom de pratique"
+  - term: shift left
+    avoid: [déplacement vers la gauche]
+  - term: shift right
+    avoid: [déplacement vers la droite]
+  - term: dry run
+    avoid: [exécution à blanc]
+    note: "exécution à blanc : mode nommé"
+  - term: smoke test
+    avoid: [test de fumée]
+  - term: quality gate
+    avoid: [porte de qualité]
+  - term: build matrix
+  - term: sidecar
+  - term: self-hosted
+    avoid: [auto-hébergé]
+    note: "auto-hébergé : type d'offre ou runner"
+  - term: self-service
+  - term: golden path
+    avoid: [chemin doré]
+  - term: golden image
+    avoid: [image dorée]
+  - term: snowflake server
+    avoid: [serveur flocon de neige]
+  - term: drift
+    avoid: [dérive]
+    note: "dérive : selon contexte IaC"
+  - term: preview environment
+  - term: progressive delivery
+  - term: continuous testing
+  - term: continuous profiling
+  - term: policy as code
+  - term: security as code
+  - term: everything as code
+  - term: documentation as code
+  - term: docs as code
+  - term: chaos engineering
+  - term: immutable infrastructure
+    note: pratique nommée
+infrastructure:
+  - term: cloud
+    avoid: [nuage]
+  - term: cloud computing
+    avoid: [informatique en nuage]
+  - term: cloud native
+    avoid: [natif du nuage]
+  - term: multicloud
+    avoid: [multinuage]
+  - term: edge computing
+    avoid: [informatique en périphérie]
+  - term: fog computing
+    avoid: [informatique en brouillard]
+  - term: serverless
+    avoid: [sans serveur]
+  - term: on-premises
+    avoid: [sur site]
+    note: "sur site : catégorie d'infrastructure"
+  - term: bare metal
+    avoid: [métal nu]
+  - term: cluster
+    avoid: [grappe]
+  - term: node pool
+  - term: control plane
+    avoid: [plan de contrôle]
+  - term: data plane
+    avoid: [plan de données]
+  - term: service mesh
+    avoid: [maillage de services]
+  - term: reverse proxy
+    avoid: [mandataire inverse]
+  - term: API gateway
+    avoid: [passerelle d'API]
+    note: "passerelle d'API : catégorie"
+  - term: ingress
+    avoid: [entrée]
+  - term: egress
+    avoid: [sortie]
+  - term: bastion
+  - term: snapshot
+    avoid: [instantané]
+    note: "instantané : artefact nommé"
+  - term: health check
+    avoid: [contrôle de santé]
+  - term: readiness probe
+    avoid: [sonde de préparation]
+  - term: liveness probe
+    avoid: [sonde de vivacité]
+  - term: startup probe
+    avoid: [sonde de démarrage]
+  - term: warm-up
+    avoid: [préchauffage]
+  - term: cold start
+    avoid: [démarrage à froid]
+  - term: warm start
+    avoid: [démarrage à chaud]
+  - term: bootstrap
+    avoid: [amorçage]
+    note: "amorçage : provisionnement"
+  - term: spot instance
+  - term: burstable
+  - term: overcommit
+  - term: thin provisioning
+  - term: split-brain
+    avoid: [cerveau divisé]
+  - term: sharding
+  - term: shard
+    avoid: [fragment]
+    note: "fragment : ressource"
+  - term: peering
+    avoid: [appairage]
+  - term: tunneling
+  - term: blackhole
+    avoid: [trou noir]
+    note: "trou noir : réseau"
+  - term: anycast
+  - term: unicast
+  - term: multicast
+  - term: broadcast
+  - term: handshake
+    avoid: [poignée de main]
+  - term: keepalive
+  - term: passthrough
+  - term: offloading
+  - term: air gap
+  - term: landing zone
+    avoid: [zone d'atterrissage]
+  - term: shared services
+  - term: greenfield
+    avoid: [terrain vierge]
+  - term: brownfield
+    avoid: [friche industrielle]
+  - term: lift and shift
+    avoid: [soulever et déplacer]
+  - term: vendor lock-in
+    avoid: [verrouillage fournisseur]
+  - term: cloud bursting
+  - term: hyperscaler
+security:
+  - term: exploit
+  - term: zero-day
+    avoid: [jour zéro]
+  - term: zero trust
+    avoid: [confiance zéro]
+  - term: red team
+    avoid: [équipe rouge]
+  - term: blue team
+    avoid: [équipe bleue]
+  - term: purple team
+    avoid: [équipe violette]
+  - term: red teaming
+  - term: blue teaming
+  - term: purple teaming
+  - term: threat modeling
+  - term: bug bounty
+    avoid: [prime aux bogues]
+  - term: capture the flag
+    avoid: [capture du drapeau]
+  - term: write-up
+  - term: sandbox
+    avoid: [bac à sable]
+  - term: sandboxing
+  - term: honeypot
+    avoid: [pot de miel]
+  - term: honeynet
+    avoid: [réseau de pots de miel]
+  - term: rootkit
+  - term: bootkit
+  - term: dropper
+  - term: loader
+  - term: keylogger
+  - term: infostealer
+  - term: botnet
+    avoid: [réseau de robots]
+  - term: ransomware-as-a-service
+  - term: steganography
+    note: technique citée
+  - term: fuzzing
+    avoid: [test à données aléatoires]
+    note: "test à données aléatoires : nom de pratique"
+  - term: fuzzer
+  - term: reverse engineering
+    avoid: [ingénierie inverse]
+    note: "ingénierie inverse : discipline"
+  - term: hooking
+  - term: shellcode
+  - term: reverse shell
+    avoid: [shell inversé]
+  - term: bind shell
+  - term: web shell
+  - term: jailbreak
+  - term: pivoting
+  - term: fingerprinting
+  - term: enumeration
+    note: phase nommée
+  - term: spoofing
+  - term: sniffing
+    avoid: [reniflage]
+  - term: credential stuffing
+    avoid: [bourrage d'identifiants]
+  - term: password spraying
+    avoid: [pulvérisation de mots de passe]
+  - term: pass-the-hash
+  - term: pass-the-ticket
+  - term: living off the land
+  - term: Kerberoasting
+  - term: AS-REP roasting
+  - term: cryptojacking
+  - term: clickjacking
+  - term: typosquatting
+  - term: dependency confusion
+    avoid: [confusion de dépendances]
+  - term: prototype pollution
+    avoid: [pollution de prototype]
+  - term: buffer overflow
+    note: classe nommée
+  - term: heap spraying
+  - term: race condition
+    note: classe de vulnérabilité
+  - term: use-after-free
+  - term: double free
+  - term: side-channel attack
+    note: classe nommée
+  - term: supply chain attack
+    note: catégorie normalisée
+  - term: security by design
+  - term: security by default
+  - term: privacy by design
+  - term: privacy by default
+  - term: security posture
+  - term: runtime protection
+  - term: threat hunting
+    note: pratique nommée
+ai:
+  - term: prompt
+    avoid: [invite, incitation]
+  - term: system prompt
+    avoid: [invite système]
+  - term: user prompt
+    avoid: [invite utilisateur]
+  - term: meta-prompt
+    avoid: [méta-invite]
+  - term: prompt engineering
+    avoid: [ingénierie des invites]
+  - term: prompt chaining
+    avoid: [chaînage d'invites]
+  - term: prompt tuning
+  - term: context engineering
+  - term: context pruning
+  - term: context compression
+  - term: context caching
+  - term: prompt caching
+  - term: fine-tuning
+    avoid: [réglage fin]
+  - term: instruction tuning
+  - term: soft prompt
+    avoid: [invite souple]
+  - term: embedding
+    avoid: [plongement lexical, incorporation]
+  - term: chunk
+    avoid: [morceau]
+  - term: chunking
+    avoid: [découpage en morceaux]
+  - term: reranking
+    avoid: [reclassement]
+    note: "reclassement : pipeline RAG"
+  - term: reranker
+  - term: grounding
+    avoid: [ancrage]
+  - term: zero-shot
+    avoid: [zéro coup]
+  - term: one-shot
+    avoid: [un coup]
+  - term: few-shot
+    avoid: [quelques coups]
+  - term: in-context learning
+  - term: batch inference
+  - term: speculative decoding
+  - term: beam search
+    avoid: [recherche en faisceau]
+  - term: greedy decoding
+    avoid: [décodage glouton]
+  - term: temperature
+    note: paramètre nommé
+  - term: top-k
+  - term: top-p
+  - term: logprobs
+  - term: KV cache
+    avoid: [cache clé-valeur]
+    note: "cache clé-valeur : mécanisme LLM"
+  - term: prefill
+    avoid: [préremplissage]
+  - term: decode
+  - term: attention head
+  - term: attention sink
+  - term: Transformer
+    avoid: [transformateur]
+  - term: mixture of experts
+    avoid: [mélange d'experts]
+  - term: checkpoint
+    avoid: [point de contrôle]
+  - term: model checkpoint
+  - term: model merging
+  - term: model routing
+  - term: model serving
+  - term: model card
+    avoid: [carte de modèle]
+  - term: reasoning effort
+  - term: reward model
+  - term: reward hacking
+  - term: benchmark
+    avoid: [banc d'essai]
+  - term: baseline
+    avoid: [ligne de base]
+  - term: ablation study
+  - term: leaderboard
+    avoid: [tableau de classement]
+  - term: harness
+    avoid: [harnais]
+  - term: eval
+  - term: LLM-as-a-judge
+    avoid: [LLM en tant que juge]
+  - term: human-in-the-loop
+    avoid: [humain dans la boucle]
+  - term: human-on-the-loop
+  - term: agentic AI
+    avoid: [IA agentique]
+    note: "IA agentique : catégorie anglaise nommée"
+  - term: agent harness
+  - term: tool calling
+  - term: function calling
+  - term: tool use
+  - term: tool orchestration
+  - term: tool poisoning
+  - term: agent loop
+  - term: handoff
+  - term: skill
+    avoid: [compétence]
+    note: "compétence : artefact d'agent"
+  - term: memory store
+  - term: long-term memory
+  - term: short-term memory
+  - term: memory pruning
+  - term: semantic cache
+  - term: vector store
+  - term: knowledge graph
+  - term: graph RAG
+  - term: multimodal RAG
+  - term: agentic RAG
+  - term: AI gateway
+  - term: model router
+  - term: shadow AI
+    avoid: [IA fantôme]
+  - term: jailbreak
+  - term: indirect prompt injection
+  - term: prompt leaking
+  - term: adversarial prompting
+  - term: backdoor attack
+  - term: membership inference
+  - term: model inversion
+patterns:
+  - term: Singleton
+    group: creational
+  - term: Factory Method
+    group: creational
+  - term: Abstract Factory
+    group: creational
+  - term: Builder
+    group: creational
+  - term: Prototype
+    group: creational
+  - term: Adapter
+    group: structural
+  - term: Bridge
+    group: structural
+  - term: Composite
+    group: structural
+  - term: Decorator
+    group: structural
+  - term: Facade
+    group: structural
+  - term: Flyweight
+    group: structural
+  - term: Proxy
+    group: structural
+  - term: Chain of Responsibility
+    group: behavioral
+  - term: Command
+    group: behavioral
+  - term: Interpreter
+    group: behavioral
+  - term: Iterator
+    group: behavioral
+  - term: Mediator
+    group: behavioral
+  - term: Memento
+    group: behavioral
+  - term: Observer
+    group: behavioral
+  - term: State
+    group: behavioral
+  - term: Strategy
+    group: behavioral
+  - term: Template Method
+    group: behavioral
+  - term: Visitor
+    group: behavioral
+  - term: Circuit Breaker
+    group: distributed-systems
+  - term: Bulkhead
+    group: distributed-systems
+  - term: Saga
+    group: distributed-systems
+  - term: Retry
+    group: distributed-systems
+  - term: Timeout
+    group: distributed-systems
+  - term: Scatter-Gather
+    group: distributed-systems
+  - term: Leader Election
+    group: distributed-systems
+  - term: Gossip Protocol
+    group: distributed-systems
+  - term: Pub/Sub
+    group: messaging
+  - term: Fan-out
+    group: messaging
+  - term: Fan-in
+    group: messaging
+  - term: Dead Letter Queue
+    group: messaging
+  - term: Competing Consumers
+    group: messaging
+  - term: Request-Reply
+    group: messaging
+  - term: Transactional Outbox
+    group: messaging
+  - term: Event Sourcing
+    group: messaging
+  - term: Cache-Aside
+    group: data-and-cache
+  - term: Write-Through
+    group: data-and-cache
+  - term: Write-Back
+    group: data-and-cache
+  - term: Write-Around
+    group: data-and-cache
+  - term: Read-Through
+    group: data-and-cache
+  - term: Read Repair
+    group: data-and-cache
+  - term: Change Data Capture
+    group: data-and-cache
+  - term: Backend for Frontend
+    group: architecture
+  - term: API First
+    group: architecture
+  - term: API Gateway
+    group: architecture
+  - term: Shared Kernel
+    group: architecture
+  - term: Anti-Corruption Layer
+    group: architecture
+  - term: Strangler Fig
+    group: architecture
+  - term: Ports and Adapters
+    group: architecture
+  - term: Clean Architecture
+    group: development-practices
+  - term: Clean Code
+    group: development-practices
+  - term: SOLID
+    group: development-practices
+  - term: DRY
+    group: development-practices
+  - term: KISS
+    group: development-practices
+  - term: YAGNI
+    group: development-practices
+  - term: Twelve-Factor App
+    group: development-practices
+  - term: Contract Testing
+    group: integration
+  - term: Consumer-Driven Contract
+    group: integration
+  - term: Event Storming
+    group: integration
+  - term: Branch by Abstraction
+    group: integration
+operations:
+  - term: SRE
+  - term: FinOps
+  - term: GreenOps
+  - term: monitoring
+  - term: log
+  - term: logs
+  - term: log level
+  - term: tracing
+  - term: profiling
+  - term: span
+  - term: trace ID
+  - term: flame graph
+    avoid: [graphique de flammes]
+  - term: stack trace
+  - term: stack
+    avoid: [pile]
+    note: "pile : ensemble technologique"
+  - term: alerting
+  - term: runbook
+  - term: playbook
+  - term: postmortem
+    avoid: [autopsie]
+  - term: blameless postmortem
+  - term: on-call
+    note: organisation
+  - term: toil
+    avoid: [labeur]
+  - term: burn rate
+  - term: uptime
+  - term: downtime
+  - term: black-box monitoring
+  - term: white-box monitoring
+  - term: synthetic monitoring
+  - term: real user monitoring
+  - term: load shedding
+  - term: throttling
+    avoid: [étranglement]
+  - term: overprovisioning
+  - term: right-sizing
+  - term: cost allocation
+  - term: showback
+  - term: chargeback
+  - term: unit economics
+  - term: cost optimization
+practices:
+  - term: open source
+    group: development
+  - term: closed source
+    group: development
+  - term: source available
+    group: development
+  - term: upstream
+    group: development
+  - term: downstream
+    group: development
+  - term: breaking change
+    group: development
+  - term: README
+    group: documentation
+  - term: quickstart
+    group: documentation
+  - term: getting started
+    group: documentation
+  - term: troubleshooting
+    group: documentation
+  - term: cookbook
+    group: documentation
+  - term: cheat sheet
+    group: documentation
+  - term: snapshot testing
+    group: testing
+  - term: mutation testing
+    group: testing
+  - term: property-based testing
+    group: testing
+  - term: contract testing
+    group: testing
+  - term: test-driven development
+    group: testing
+  - term: behavior-driven development
+    group: testing
+  - term: backlog
+    group: project-management
+  - term: sprint
+    group: project-management
+  - term: milestone
+    group: project-management
+  - term: roadmap
+    group: project-management
+  - term: user story
+    group: project-management
+  - term: epic
+    group: project-management
+  - term: kanban
+    group: project-management
+  - term: stand-up
+    group: project-management
+  - term: proof of concept
+    group: engineering
+  - term: MVP
+    group: engineering
+  - term: greenfield
+    group: engineering
+  - term: brownfield
+    group: engineering
+  - term: best effort
+    group: engineering
+  - term: make or buy
+    group: technical-strategy
+  - term: build vs. buy
+    group: technical-strategy
+  - term: trade-off
+    group: technical-strategy
+  - term: state of the art
+    group: technical-strategy
+  - term: security first
+    group: security
+  - term: defense in depth
+    group: security
+    note: principe nommé
+  - term: responsible disclosure
+    group: security
+    note: politique nommée

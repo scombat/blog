@@ -1,0 +1,67 @@
+# Technical elements that are never translated nor modified, in prose or in code.
+# Shape: [{ type, examples?, note? }]
+# The translation check compares these elements between the French and English versions.
+- type: commands
+  examples: [terraform apply, kubectl get pods, docker compose up]
+- type: cli-options
+  examples: ["--dry-run", "--force", "--no-cache"]
+- type: environment-variables
+  examples: [AWS_REGION, DATABASE_URL, NODE_ENV]
+- type: code-identifiers
+  examples: [getUserById, current_color, AccessDeniedException]
+- type: file-names
+  examples: [Dockerfile, package.json, terraform.tfstate]
+- type: paths
+  examples: [/etc/hosts, "~/.ssh/config"]
+- type: extensions
+  examples: [.tf, .yaml, .tsx, .safetensors]
+- type: namespaces-and-imports
+  examples: ["@aws-sdk/client-s3", "std::collections"]
+- type: http-routes
+  examples: [/api/v1/users, /healthz, /readyz]
+- type: http-methods
+  examples: [GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD]
+- type: http-headers
+  examples: [Content-Type, Authorization, Cache-Control]
+- type: http-directives
+  examples: [no-store, max-age, stale-while-revalidate]
+- type: error-codes
+  examples: [AccessDenied, ECONNREFUSED, OOMKilled]
+- type: statuses-and-events
+  examples: [CrashLoopBackOff, ImagePullBackOff, SUCCESS]
+- type: iam-identifiers
+  examples: ["s3:GetObject", "sts:AssumeRole"]
+- type: terraform-resources
+  examples: [aws_ecs_service, aws_lb_target_group]
+- type: kubernetes-resources
+  examples:
+    - Deployment
+    - StatefulSet
+    - DaemonSet
+    - Pod
+    - Service
+    - ConfigMap
+    - Secret
+    - Ingress
+    - PersistentVolumeClaim
+    - HorizontalPodAutoscaler
+- type: vulnerability-identifiers
+  examples: [CVE-2025-55182, CWE-79]
+- type: mitre-attack-identifiers
+  examples: [T1059, T1078, TA0001]
+- type: model-identifiers
+  note: Noms officiels et identifiants API
+- type: versions
+  examples: [v1.2.3, Python 3.14, TLS 1.3]
+- type: regular-expressions
+  note: Toute expression régulière
+- type: hashes
+  note: "SHA-256, sommes de contrôle, UUID"
+- type: error-messages
+  note: Messages originaux des outils
+- type: licenses
+  examples: [MIT, Apache-2.0, GPL-3.0-only]
+- type: urls-and-uris
+  note: "Liens, adresses, ARN, URN"
+- type: quotations
+  note: Citations reproduites dans la langue originale
