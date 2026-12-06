@@ -193,6 +193,8 @@ that time, or the next apply recreates it with new name servers.
    Routing, the media subdomain and Web Analytics, and closes workers.dev
    for production. The plan refuses to run while the zone is still pending.
 5. Click the link in Cloudflare's verification email sent to
-   `contact_forward_to`: `contact@` forwards only after that.
+   `contact_forward_to`. Until then the API refuses the `contact@` rule
+   ("Destination address is not verified", error 2054), so the first apply
+   stops there: click the link, then run the deploy workflow again.
 6. OVH, DNSSEC tab: publish the key from the **`dnssec`** output (key tag,
    flags, algorithm, public key).
