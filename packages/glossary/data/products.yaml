@@ -249,6 +249,12 @@ names:
 misspellings:
   - name: GitHub
     wrong: [Github, github]
+  - name: Terraform
+    wrong: [terraform]
+    note: "en prose ; la commande s'écrit en code (`terraform apply`)"
+  - name: macOS
+    wrong: [MacOS, MacOs, Macos]
+    note: "« Mac OS X » reste correct pour les versions antérieures à 2012"
   - name: GitLab
     wrong: [Gitlab, gitlab]
   - name: JavaScript

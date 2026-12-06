@@ -1775,6 +1775,10 @@ LoRA
 loss
 lots
 machine
+macOS
+Macos
+MacOs
+MacOS
 maintainability
 maintenabilité
 make
