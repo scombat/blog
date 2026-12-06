@@ -35,20 +35,21 @@ switches `color-scheme`.
 
 ## Code (C1)
 
-- Theme: Catppuccin (Latte in light, Mocha in dark), adjusted:
-  functions in violet (`#7C3AED` / `#A78BFA`), HCL attribute names in lavender
-  (`#7287FD` / `#B4BEFE`), GLSL directives in mauve and globals in flamingo
-  (grammar injections). Source: `apps/site/src/markdown/code-theme.mjs`.
+- Light theme: GitHub Light Default, chosen by Steve for contrast. Every token meets WCAG AA
+  (4.5:1), which the accessibility tests check. On our code background, three GitHub colours
+  were just below it and are darkened slightly: comments `#5A616A`, functions `#733ADB`,
+  keywords `#BD1F2A`. Highlighted and diff lines use lighter tints in light mode (10 / 12 / 10 %
+  instead of 14 / 16 / 14 %).
+- Dark theme: Catppuccin Mocha, adjusted: functions in violet (`#A78BFA`), HCL attribute
+  names in lavender (`#B4BEFE`), GLSL directives in mauve and globals in flamingo
+  (grammar injections).
+- Source: `apps/site/src/markdown/code-theme.mjs`.
 - Title bar with the file name and a "Copier" button ("Copié" feedback).
 - Terminal blocks: 3 dots, "Terminal" label, `$` prompt, dimmed output, output never copied.
 - Line numbers on file blocks; highlighted lines get a tinted background.
 - Diff: green/red background, line numbers and `+`/`−` markers in separate columns.
 - Rendered by our own Shiki plugin (`rehype-code.mjs`) rather than Expressive Code, to match
   the validated design exactly.
-
-**Open question (Steve):** several Catppuccin Latte colours are below the WCAG AA contrast
-ratio (4.5:1) on the light code background (strings 3.0:1, numbers 2.6:1…). Mocha passes.
-The accessibility test excludes light code blocks until Steve decides.
 
 ## Header and footer
 

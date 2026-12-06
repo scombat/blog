@@ -1,23 +1,17 @@
-// Code theme: Catppuccin (latte for light, mocha for dark), adjusted for the site.
-// Validated by Steve on 2026-12-05 (see docs/design.md, "Code").
-//
-// Adjustments on top of the upstream themes:
-// - functions use the site accent (violet);
-// - HCL attribute names get their own colour (lavender), through a grammar injection;
-// - GLSL directives (mauve) and globals (flamingo) get colours, through a grammar injection.
-import catppuccinLatte from "@shikijs/themes/catppuccin-latte";
+// Code theme, validated by Steve on 2026-12-05 (see docs/design.md, "Code"):
+// - light: GitHub Light Default, with three colours darkened just enough to meet WCAG AA
+//   (4.5:1) on the code background and on highlighted and diff lines;
+// - dark: Catppuccin Mocha, adjusted for the site:
+//   - functions use the site accent (violet);
+//   - HCL attribute names get their own colour (lavender), through a grammar injection;
+//   - GLSL directives (mauve) and globals (flamingo) get colours, through a grammar injection.
+import githubLight from "@shikijs/themes/github-light-default";
 import catppuccinMocha from "@shikijs/themes/catppuccin-mocha";
 import hcl from "@shikijs/langs/hcl";
 import glsl from "@shikijs/langs/glsl";
 
-/** Colours added on top of each upstream theme. */
+/** Colours added on top of the dark upstream theme. */
 export const themeAdjustments = {
-  light: {
-    attr: "#7287FD",
-    directive: "#8839EF",
-    global: "#DD7878",
-    fn: "#7C3AED",
-  },
   dark: {
     attr: "#B4BEFE",
     directive: "#CBA6F7",
@@ -26,13 +20,25 @@ export const themeAdjustments = {
   },
 };
 
+/** Light colours darkened for contrast (GitHub colour → site colour). */
+export const lightColorFixes = {
+  "#6e7781": "#5a616a", // comments
+  "#8250df": "#733adb", // functions
+  "#cf222e": "#bd1f2a", // keywords
+};
+
 /** Code block backgrounds, shared with the site CSS (--code-bg). */
 export const codeBackgrounds = { light: "#F1F1EF", dark: "#1B1B1B" };
 
-function adjust(theme, name, c, background) {
+function withBackground(theme, name, background) {
   const t = structuredClone(theme);
   t.name = name;
   t.colors = { ...t.colors, "editor.background": background };
+  return t;
+}
+
+function adjust(theme, name, c, background) {
+  const t = withBackground(theme, name, background);
   t.tokenColors = [
     ...t.tokenColors,
     {
@@ -55,10 +61,18 @@ function adjust(theme, name, c, background) {
   return t;
 }
 
-export const lightTheme = adjust(
-  catppuccinLatte,
+function recolor(theme, fixes) {
+  const t = structuredClone(theme);
+  for (const rule of t.tokenColors) {
+    const fg = rule.settings.foreground?.toLowerCase();
+    if (fg && fixes[fg]) rule.settings.foreground = fixes[fg];
+  }
+  return t;
+}
+
+export const lightTheme = withBackground(
+  recolor(githubLight, lightColorFixes),
   "site-light",
-  themeAdjustments.light,
   codeBackgrounds.light,
 );
 export const darkTheme = adjust(

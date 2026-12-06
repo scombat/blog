@@ -22,15 +22,12 @@ for (const scheme of ["light", "dark"] as const) {
     }) => {
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
       await page.goto(path);
-      let axe = new AxeBuilder({ page }).withTags([
+      const axe = new AxeBuilder({ page }).withTags([
         "wcag2a",
         "wcag2aa",
         "wcag21aa",
         "wcag22aa",
       ]);
-      // TODO(steve): Catppuccin Latte token colours are below 4.5:1 on the light code
-      // background (validated theme). Excluded until Steve decides (see docs/design.md).
-      if (scheme === "light") axe = axe.exclude(".cb pre");
       const results = await axe.analyze();
       expect(
         results.violations.map(

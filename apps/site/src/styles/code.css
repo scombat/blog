@@ -31,14 +31,24 @@
 html[data-theme="dark"] .cb .ln span {
   font-style: var(--shiki-dark-font-style);
 }
+/* Light tints are lighter so code colours keep a 4.5:1 contrast (docs/design.md). */
 .cb .ln.hlt {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  background: light-dark(
+    color-mix(in srgb, var(--accent) 10%, transparent),
+    color-mix(in srgb, var(--accent) 14%, transparent)
+  );
 }
 .cb .ln.ins {
-  background: color-mix(in srgb, #40a02b 16%, transparent);
+  background: light-dark(
+    color-mix(in srgb, #40a02b 12%, transparent),
+    color-mix(in srgb, #40a02b 16%, transparent)
+  );
 }
 .cb .ln.del {
-  background: color-mix(in srgb, #d20f39 14%, transparent);
+  background: light-dark(
+    color-mix(in srgb, #d20f39 10%, transparent),
+    color-mix(in srgb, #d20f39 14%, transparent)
+  );
 }
 .cb .ln.ins::before,
 .cb .ln.del::before {
