@@ -12,7 +12,7 @@ variable "domain" {
 variable "zone_active" {
   description = "True once the name servers point to Cloudflare. Enables everything in zone.tf."
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "worker_name" {
