@@ -9,13 +9,10 @@ export const SITE = {
   repo: "https://github.com/scombat/blog",
 };
 
-/**
- * Roles typed in a loop under `steve@combat:~$`.
- * TODO(steve): final wording to write together (placeholder from the validated mock-up).
- */
+/** Roles typed in a loop under `steve@combat:~$` (chosen by Steve on 2026-12-06). */
 export const ROLES: Record<Locale, readonly string[]> = {
-  fr: ["architecte DevSecOps", "cloud", "sécurité", "IA"],
-  en: ["DevSecOps architect", "cloud", "security", "AI"],
+  fr: ["architecte DevSecOps", "cloud & sécurité", "IA appliquée"],
+  en: ["DevSecOps architect", "cloud & security", "applied AI"],
 };
 
 /**
