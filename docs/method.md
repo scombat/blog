@@ -67,6 +67,15 @@ Steve's choices (2026-12-06):
 
 - **Writing sessions run on Steve's computer** (a local Claude Code session, or a project
   thread run there through Remote Control), so every hook runs while a piece is written.
+- **A thread on Steve's Mac works in his clone, as it is**: it is not updated when the thread
+  starts, so the hooks, skills and tools can be older than `main`. The session start says by
+  how many commits the checkout is behind `origin/main`; pull (or rebase) first. It also says
+  when `PATH` resolves another Node than the one pinned in `.mise.toml` (README,
+  Requirements).
+- **Commands of a Mac thread run in a sandbox**: no network and no write under `.claude/`
+  unless Steve allows the command. `git fetch`, `git pull`, `git push`, `gh` and
+  `pnpm install` need that permission, and so does the local preview
+  (`pnpm --filter @blog/site dev`). The session start hook itself runs outside the sandbox.
 - **Cloud threads of the project** start with `bash scripts/session-start.sh` (tools, git
   hooks, context), then run by hand what a hook would have run: the content checks after each
   content change (`pnpm check:content`, `pnpm check:spelling`, `pnpm check:style`,
