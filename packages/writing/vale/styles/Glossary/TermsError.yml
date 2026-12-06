@@ -1,0 +1,62 @@
+# Variants rejected by the glossary (level error).
+# Generated from packages/glossary/data by `pnpm writing:generate`: do not edit.
+extends: substitution
+message: "Glossaire : écrire « %s » et non « %s »."
+level: error
+ignorecase: true
+swap:
+  cryptage: chiffrement
+  cryptaient: chiffrer
+  cryptais: chiffrer
+  cryptait: chiffrer
+  cryptant: chiffrer
+  crypte: chiffrer
+  crypté: chiffrer
+  cryptée: chiffrer
+  cryptées: chiffrer
+  cryptent: chiffrer
+  crypter: chiffrer
+  cryptera: chiffrer
+  crypterai: chiffrer
+  crypteraient: chiffrer
+  crypterais: chiffrer
+  crypterait: chiffrer
+  crypteras: chiffrer
+  crypterez: chiffrer
+  crypterons: chiffrer
+  crypteront: chiffrer
+  cryptes: chiffrer
+  cryptés: chiffrer
+  cryptez: chiffrer
+  cryptiez: chiffrer
+  cryptions: chiffrer
+  cryptons: chiffrer
+  cyber-sécurité: cybersécurité
+  encryptaient: chiffrer
+  encryptais: chiffrer
+  encryptait: chiffrer
+  encryptant: chiffrer
+  encrypte: chiffrer
+  encrypté: chiffrer
+  encryptée: chiffrer
+  encryptées: chiffrer
+  encryptent: chiffrer
+  encrypter: chiffrer
+  encryptera: chiffrer
+  encrypterai: chiffrer
+  encrypteraient: chiffrer
+  encrypterais: chiffrer
+  encrypterait: chiffrer
+  encrypteras: chiffrer
+  encrypterez: chiffrer
+  encrypterons: chiffrer
+  encrypteront: chiffrer
+  encryptes: chiffrer
+  encryptés: chiffrer
+  encryptez: chiffrer
+  encryptiez: chiffrer
+  encryption: chiffrement
+  encryptions: chiffrer
+  encryptons: chiffrer
+  librairie: bibliothèque
+  micro-service: microservice

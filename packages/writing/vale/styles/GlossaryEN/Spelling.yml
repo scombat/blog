@@ -1,0 +1,83 @@
+# American English and the technical spellings of the glossary.
+# Generated from packages/glossary/data by `pnpm writing:generate`: do not edit.
+extends: substitution
+message: Use '%s' instead of '%s'.
+level: error
+ignorecase: true
+swap:
+  acknowledgement: acknowledgment
+  ageing: aging
+  allow-list: allowlist
+  analyse: analyze
+  artefact: artifact
+  authorisation: authorization
+  auto-scaling: autoscaling
+  back-end: backend
+  back\s+end: backend
+  behaviour: behavior
+  behavioural: behavioral
+  bench-mark: benchmark
+  blacklist: blocklist
+  block-list: blocklist
+  catalogue: catalog
+  centralisation: centralization
+  centre: center
+  check-point: checkpoint
+  cipher-text: ciphertext
+  cloudnative: cloud native or cloud-native
+  colour: color
+  compiletime: compile time or compile-time
+  containerisation: containerization
+  cyber-security: cybersecurity
+  cyber\s+security: cybersecurity
+  data\s+centre: data center
+  data\s+set: dataset
+  defence: defense
+  e-mail: email
+  end-point: endpoint
+  end\s+to\s+end: end-to-end
+  favour: favor
+  file-system: filesystem
+  fine\s+tuning: fine-tuning
+  finetuning: fine-tuning
+  front-end: frontend
+  front\s+end: frontend
+  fullstack: full-stack or full stack
+  grey: gray
+  initialisation: initialization
+  labelled: labeled
+  labelling: labeling
+  licence: license
+  meta-data: metadata
+  micro-service: microservice
+  middle-ware: middleware
+  modelling: modeling
+  mono-repo: monorepo
+  multi-cloud: multicloud
+  multitenant: multi-tenant
+  normalisation: normalization
+  on-premise: on-premises
+  opensource: open source or open-source
+  optimisation: optimization
+  optimise: optimize
+  organisation: organization
+  pass-phrase: passphrase
+  plain-text: plaintext
+  pre-trained: pretrained
+  pre-training: pretraining
+  realtime: real-time
+  roll-back: rollback
+  roll-out: rollout
+  run-time: runtime
+  selfhosted: self-hosted
+  serialisation: serialization
+  server-less: serverless
+  signalling: signaling
+  singletenant: single-tenant
+  tokenisation: tokenization
+  user-name: username
+  virtualisation: virtualization
+  web-hook: webhook
+  whitelist: allowlist
+  zeroday: zero-day
+  zerotrust: zero trust

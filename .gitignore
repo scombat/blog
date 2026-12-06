@@ -25,3 +25,6 @@ crash.log
 dist-*/
 test-results/
 playwright-report/
+
+# LanguageTool server built by `pnpm languagetool:start`
+packages/writing/languagetool/target/

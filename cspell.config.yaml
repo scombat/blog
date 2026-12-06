@@ -1,0 +1,52 @@
+# cspell: spelling of the published content (packages/writing/README.md).
+# Run with `pnpm check:spelling`. Unknown words block the commit and the CI.
+version: "0.2"
+import:
+  - "@cspell/dict-fr-fr/cspell-ext.json"
+dictionaryDefinitions:
+  # Generated from the glossary by `pnpm writing:generate`: do not edit.
+  - name: glossary-words
+    path: packages/writing/dictionary/glossary-words.txt
+  # Words of the project that are neither in a dictionary nor in the glossary.
+  # One word per line, sorted; a glossary term belongs in packages/glossary instead.
+  - name: project-words
+    path: packages/writing/dictionary/project-words.txt
+    addWords: true
+dictionaries:
+  - glossary-words
+  - project-words
+overrides:
+  # French prose quotes English technical words: both dictionaries apply.
+  - filename: "**/fr/*.{md,mdx}"
+    language: fr-FR,en
+  - filename: "**/en/*.{md,mdx}"
+    language: en
+patterns:
+  - name: markdown_code_block
+    pattern: |
+      /
+          ^(\s*(?:`{3,}|~{3,})).*   # opening fence
+          [\s\S]*?                  # the code
+          ^\1                       # closing fence
+      /gmx
+  - name: markdown_inline_code
+    pattern: /(`+)[^`\n][\s\S]*?\1/g
+  - name: markdown_link_target
+    pattern: /\]\([^)\s]*(?:\s+"[^"]*")?\)/g
+  - name: math
+    pattern: /\$\$[\s\S]*?\$\$|\$[^$\n]+\$/g
+  - name: html_tag
+    pattern: /<[^>\n]+>/g
+  - name: frontmatter_keys
+    pattern: /^(?:draft|date|updated|dossier|episode|featured|related|tags|status|showPlanned|planned):.*$/gm
+languageSettings:
+  - languageId: markdown,mdx
+    ignoreRegExpList:
+      - markdown_code_block
+      - markdown_inline_code
+      - markdown_link_target
+      - math
+      - html_tag
+      - frontmatter_keys
+      - Urls
+      - Email

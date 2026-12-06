@@ -1,0 +1,88 @@
+# Product names spelled as their publisher does.
+# Generated from packages/glossary/data by `pnpm writing:generate`: do not edit.
+extends: substitution
+message: Write '%s', not '%s'.
+level: error
+ignorecase: false
+nonword: true
+swap:
+  (?<![\p{L}\p{N}_./@-])ArgoCD(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Argo CD
+  (?<![\p{L}\p{N}_./@-])Cloud\s+Front(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): CloudFront
+  (?<![\p{L}\p{N}_./@-])CloudFlare(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Cloudflare
+  (?<![\p{L}\p{N}_./@-])Cloudfront(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): CloudFront
+  (?<![\p{L}\p{N}_./@-])Dev\s+Ops(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): DevOps
+  (?<![\p{L}\p{N}_./@-])Dev\s+Sec\s+Ops(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): DevSecOps
+  (?<![\p{L}\p{N}_./@-])Devops(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): DevOps
+  (?<![\p{L}\p{N}_./@-])Devsecops(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): DevSecOps
+  (?<![\p{L}\p{N}_./@-])Dynamodb(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): DynamoDB
+  (?<![\p{L}\p{N}_./@-])DynamoDb(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): DynamoDB
+  (?<![\p{L}\p{N}_./@-])ECMA\s+International(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Ecma International
+  (?<![\p{L}\p{N}_./@-])FAISS(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Faiss
+  (?<![\p{L}\p{N}_./@-])Fastapi(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): FastAPI
+  (?<![\p{L}\p{N}_./@-])FastApi(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): FastAPI
+  (?<![\p{L}\p{N}_./@-])FastIfy(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Fastify
+  (?<![\p{L}\p{N}_./@-])Fin\s+Ops(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): FinOps
+  (?<![\p{L}\p{N}_./@-])Finops(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): FinOps
+  (?<![\p{L}\p{N}_./@-])Git\s+Ops(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): GitOps
+  (?<![\p{L}\p{N}_./@-])github(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): GitHub
+  (?<![\p{L}\p{N}_./@-])Github(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): GitHub
+  (?<![\p{L}\p{N}_./@-])gitlab(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): GitLab
+  (?<![\p{L}\p{N}_./@-])Gitlab(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): GitLab
+  (?<![\p{L}\p{N}_./@-])Gitops(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): GitOps
+  (?<![\p{L}\p{N}_./@-])Graphql(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): GraphQL
+  (?<![\p{L}\p{N}_./@-])GraphQl(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): GraphQL
+  (?<![\p{L}\p{N}_./@-])Grpc(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): gRPC
+  (?<![\p{L}\p{N}_./@-])GRPC(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): gRPC
+  (?<![\p{L}\p{N}_./@-])HuggingFace(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Hugging Face
+  (?<![\p{L}\p{N}_./@-])javascript(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): JavaScript
+  (?<![\p{L}\p{N}_./@-])Javascript(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): JavaScript
+  (?<![\p{L}\p{N}_./@-])Kubernete(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Kubernetes
+  (?<![\p{L}\p{N}_./@-])kubernetes(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Kubernetes
+  (?<![\p{L}\p{N}_./@-])Litellm(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): LiteLLM
+  (?<![\p{L}\p{N}_./@-])LiteLlm(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): LiteLLM
+  (?<![\p{L}\p{N}_./@-])LlmOps(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): LLMOps
+  (?<![\p{L}\p{N}_./@-])LLMops(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): LLMOps
+  (?<![\p{L}\p{N}_./@-])Minikube(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): minikube
+  (?<![\p{L}\p{N}_./@-])MlOps(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): MLOps
+  (?<![\p{L}\p{N}_./@-])MLops(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): MLOps
+  (?<![\p{L}\p{N}_./@-])Mongodb(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): MongoDB
+  (?<![\p{L}\p{N}_./@-])MongoDb(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): MongoDB
+  (?<![\p{L}\p{N}_./@-])Mysql(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): MySQL
+  (?<![\p{L}\p{N}_./@-])MySql(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): MySQL
+  (?<![\p{L}\p{N}_./@-])Nest\.js(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): NestJS
+  (?<![\p{L}\p{N}_./@-])NestJs(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): NestJS
+  (?<![\p{L}\p{N}_./@-])Next\s+JS(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Next.js
+  (?<![\p{L}\p{N}_./@-])NextJs(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Next.js
+  (?<![\p{L}\p{N}_./@-])NextJS(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Next.js
+  (?<![\p{L}\p{N}_./@-])Node\s+JS(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Node.js
+  (?<![\p{L}\p{N}_./@-])NodeJs(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Node.js
+  (?<![\p{L}\p{N}_./@-])NodeJS(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Node.js
+  (?<![\p{L}\p{N}_./@-])Oauth(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): OAuth
+  (?<![\p{L}\p{N}_./@-])OAUTH(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): OAuth
+  (?<![\p{L}\p{N}_./@-])Oauth\s+2\.0(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): OAuth 2.0
+  (?<![\p{L}\p{N}_./@-])OAuth2\.0(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): OAuth 2.0
+  (?<![\p{L}\p{N}_./@-])Open\s+AI(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): OpenAI
+  (?<![\p{L}\p{N}_./@-])Open\s+API(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): OpenAPI
+  (?<![\p{L}\p{N}_./@-])Open\s+Telemetry(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): OpenTelemetry
+  (?<![\p{L}\p{N}_./@-])Open\s+Web\s+UI(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Open WebUI
+  (?<![\p{L}\p{N}_./@-])OpenAi(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): OpenAI
+  (?<![\p{L}\p{N}_./@-])OpenApi(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): OpenAPI
+  (?<![\p{L}\p{N}_./@-])Opentelemetry(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): OpenTelemetry
+  (?<![\p{L}\p{N}_./@-])OpenWebUI(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Open WebUI
+  (?<![\p{L}\p{N}_./@-])OWASP\s+ZAP(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): ZAP
+  (?<![\p{L}\p{N}_./@-])Postgresql(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): PostgreSQL
+  (?<![\p{L}\p{N}_./@-])PostGreSQL(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): PostgreSQL
+  (?<![\p{L}\p{N}_./@-])Pytorch(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): PyTorch
+  (?<![\p{L}\p{N}_./@-])PyTOrch(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): PyTorch
+  (?<![\p{L}\p{N}_./@-])Route-53(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Route 53
+  (?<![\p{L}\p{N}_./@-])Route53(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Route 53
+  (?<![\p{L}\p{N}_./@-])SafeTensors(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Safetensors
+  (?<![\p{L}\p{N}_./@-])SaltStack(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Salt
+  (?<![\p{L}\p{N}_./@-])Tensor\s+Flow(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): TensorFlow
+  (?<![\p{L}\p{N}_./@-])Tensorflow(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): TensorFlow
+  (?<![\p{L}\p{N}_./@-])typescript(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): TypeScript
+  (?<![\p{L}\p{N}_./@-])Typescript(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): TypeScript
+  (?<![\p{L}\p{N}_./@-])Web\s+Assembly(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): WebAssembly
+  (?<![\p{L}\p{N}_./@-])Web\s+Socket(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): WebSocket
+  (?<![\p{L}\p{N}_./@-])Webassembly(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): WebAssembly
+  (?<![\p{L}\p{N}_./@-])Websocket(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): WebSocket

@@ -1,0 +1,8 @@
+# House rule 10: a word typed twice ("le le"). "nous nous" and "vous vous" are French.
+extends: repetition
+message: "Mot répété : « %s »."
+level: error
+alpha: true
+ignorecase: true
+tokens:
+  - "\\b(?!(?:[Nn]ous|[Vv]ous)\\b)\\p{L}+"

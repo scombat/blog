@@ -1,0 +1,16 @@
+# House rule 1: the reader is never addressed with "tu".
+extends: existence
+message: "Pas de tutoiement du lecteur : « %s »."
+level: error
+ignorecase: false
+tokens:
+  - "[Tt]u"
+  - "[Tt]oi"
+  - "[Tt]a"
+  - "[Tt]es"
+  - "[Tt]e"
+  - "[Tt]['’](?=\\p{L})"
+  # "ton" is also a noun ("le ton", "un ton", "change de ton"); the possessive
+  # is always followed by a word.
+  - "(?<!\\b(?:[Ll]e|[Uu]n|[Dd]u|[Aa]u|[Dd]e|[Cc]e|[Mm]on|[Ss]on|[Mm]ême|[Bb]on|[Mm]auvais)\\s+)[Tt]on(?=\\s+\\p{L})"
+  - "(?:[Ll]e|[Ll]a|[Ll]es) tien(?:ne)?s?"

@@ -1,0 +1,15 @@
+# House rule 5: filler phrases.
+extends: existence
+message: "Formule de remplissage : « %s »."
+level: error
+ignorecase: true
+tokens:
+  - il est important de noter que
+  - il convient de
+  - il convient d['’]
+  - force est de constater
+  - sans plus attendre
+  - plongeons dans
+  - à l['’]ère d(?:e|u|es)
+  - en conclusion
+  - n['’]hésitez pas à

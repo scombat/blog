@@ -1,0 +1,7 @@
+# House rule 16: more than two em dashes in a paragraph.
+extends: occurrence
+message: "Plus de deux tirets d'incise dans le paragraphe."
+level: warning
+scope: paragraph
+max: 2
+token: "—"

@@ -37,6 +37,31 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+  # Grammar report (LanguageTool) of the content changed by the PR: annotations on
+  # the diff and a table in the job summary. A report only, never a required check.
+  grammar:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@v3
+      - run: pnpm install --frozen-lockfile
+      - id: content
+        run: echo "files=$(pnpm --silent check:grammar --changed --list | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+      # The LanguageTool server comes from Maven Central (Java and Maven are on the runner).
+      - if: steps.content.outputs.files != ''
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: languagetool-${{ hashFiles('packages/writing/languagetool/pom.xml') }}
+      - if: steps.content.outputs.files != ''
+        run: pnpm languagetool:start
+      - if: steps.content.outputs.files != ''
+        run: pnpm check:grammar --changed
+
   # Ephemeral environment of the PR, behind Cloudflare Access. Never for PRs
   # from forks: they get no secrets.
   preview:

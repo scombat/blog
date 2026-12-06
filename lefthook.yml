@@ -28,6 +28,19 @@ pre-commit:
     glossary-tests:
       glob: "packages/glossary/**"
       run: pnpm --filter @blog/glossary test
+    spelling:
+      glob: "apps/site/src/content/**/*.{md,mdx}"
+      run: pnpm check:spelling {staged_files}
+    style:
+      glob: "apps/site/src/content/**/*.{md,mdx}"
+      run: pnpm check:style {staged_files}
+    writing-tests:
+      glob:
+        - "packages/writing/**"
+        - "packages/glossary/data/**"
+        - ".vale.ini"
+        - "cspell.config.yaml"
+      run: pnpm --filter @blog/writing test
 
 commit-msg:
   commands:

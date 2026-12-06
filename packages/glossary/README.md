@@ -5,8 +5,9 @@ term is kept, how products are spelled, how tags map between the two languages.
 
 `data/*.yaml` is the single source of truth. Writing checks (Vale rules), the translation
 checks and the tags of the site are meant to be generated from it or to read it; nothing else
-in the repo keeps its own list of terms. No rule is generated yet: this package holds the data,
-a loader and the checks that keep the data sound.
+in the repo keeps its own list of terms. This package holds the data, a loader and the checks
+that keep the data sound; the Vale rules and the spelling words are generated from it by
+[`packages/writing`](../writing/README.md).
 
 ## Files
 
@@ -64,7 +65,9 @@ is rejected in favour of `requête`, yet `pull request` stays
 
 1. Edit the YAML file. Check a product spelling with its publisher before adding it.
 2. Run `pnpm --filter @blog/glossary test`. The pre-commit hook and the CI run it too.
-3. Open a PR: a glossary change is an editorial decision, approved by Steve.
+3. Run `pnpm writing:generate` to rebuild the Vale rules and spelling words, and commit them
+   (`pnpm --filter @blog/writing test` fails while they are out of date).
+4. Open a PR: a glossary change is an editorial decision, approved by Steve.
 
 ## Usage
 

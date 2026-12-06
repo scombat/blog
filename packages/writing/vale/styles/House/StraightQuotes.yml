@@ -1,0 +1,7 @@
+# House rule 12: French quotation marks in prose.
+extends: existence
+message: "Guillemets droits : utiliser « » dans la prose."
+level: warning
+nonword: true
+tokens:
+  - '"'

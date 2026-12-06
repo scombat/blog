@@ -6,3 +6,7 @@ dist-*
 .astro
 test-results
 playwright-report
+
+# Generated from the glossary by `pnpm writing:generate`
+packages/writing/vale/styles/Glossary
+packages/writing/vale/styles/GlossaryEN

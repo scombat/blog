@@ -159,6 +159,40 @@ shown to readers as "mis à jour le" and in "Ce qui a changé". The rest of the 
 as written; running it twice changes nothing. It refuses drafts (edit them freely) and dossiers.
 Only the given file changes: the English version follows with the translation flow.
 
+## Writing checks
+
+Spelling, house style and grammar of the published prose. The tools, the house rules and their
+tests live in [`packages/writing`](../packages/writing/README.md).
+
+| Task                                     | What it does                                | Blocks                    |
+| ---------------------------------------- | ------------------------------------------- | ------------------------- |
+| `pnpm check:spelling [files...]`         | Spelling (cspell)                           | Commit and CI             |
+| `pnpm check:style [files...]`            | House style and glossary (Vale)             | Rules at level error      |
+| `pnpm check:grammar [--changed] [files]` | Grammar report (LanguageTool, local server) | Never: a report on the PR |
+| `pnpm languagetool:start` / `:stop`      | Local LanguageTool server (Java 17+, Maven) |                           |
+
+The pre-commit hook runs spelling and style on the staged content; `pnpm run ci` runs them on all
+the real content. The grammar report runs in CI on the content a PR changes: annotations on the
+diff and a table in the job summary. `--warn-only` reports spelling or style without failing.
+
+- **Unknown word.** A real word missing from the dictionaries goes to
+  `packages/writing/dictionary/project-words.txt` (one per line, sorted). A term of the glossary
+  (product, kept English term) goes to `packages/glossary/data` instead: its spelling rules
+  follow, after `pnpm writing:generate`.
+- **House style.** The sixteen rules of the editorial line: five errors (addressing the reader as
+  "tu", product case, filler phrases, link text such as "ici", a word typed twice) and eleven
+  warnings. The French prose only; English gets American spelling, product case and the
+  glossary. Code, URLs and math are never read.
+- **A legitimate exception** (a quotation that says "tu", a product named "Ultimate") is
+  wrapped in `<!-- vale House.Tutoiement = NO -->` ... `<!-- vale House.Tutoiement = YES -->`,
+  never by weakening the rule.
+
+### French typography
+
+Write normal spaces before `;`, `:`, `!`, `?` and inside `« »`: the site sets the non-breaking
+spaces at build time (narrow before `; ! ?`, normal before `:` and inside the quotes). A missing
+space ("Attention:") is a style warning.
+
 ## Previewing
 
 | Task                                    | What it does                                       |

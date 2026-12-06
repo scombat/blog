@@ -1,0 +1,9 @@
+# House rule 9: a link text says where the link goes.
+extends: existence
+message: "Texte de lien non descriptif : « %s »."
+level: error
+scope: link
+ignorecase: true
+nonword: true
+tokens:
+  - "^\\s*(?:ici|ce lien|cliquez ici)\\s*$"
