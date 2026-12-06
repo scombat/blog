@@ -1,0 +1,27 @@
+{
+  "reviewed": "2026-12-06",
+  "files": {
+    ".claude/hooks/check-content.mjs": "8e935c6918220386",
+    ".claude/hooks/check-content.test.mjs": "5c4453875d766037",
+    ".claude/hooks/guard-bash.mjs": "61668fe902a09c63",
+    ".claude/hooks/guard-bash.test.mjs": "a32b13572821bc17",
+    ".claude/hooks/guard-draft.mjs": "5e59ec68affcbf9d",
+    ".claude/hooks/guard-draft.test.mjs": "e4971260378d364c",
+    ".claude/hooks/lib.mjs": "69879c0d748939d9",
+    ".claude/hooks/lib.test.mjs": "d04778e140d96f47",
+    ".claude/hooks/method-change.mjs": "197f7435d3df39f4",
+    ".claude/hooks/method-change.test.mjs": "be973cabec858826",
+    ".claude/hooks/turn-reminder.mjs": "8235a40de28f550b",
+    ".claude/hooks/turn-reminder.test.mjs": "a50fea75cacb7f19",
+    ".claude/settings.json": "8f44fd1d7cd8254b",
+    ".claude/skills/content-workflow/SKILL.md": "e15fdeddb9cfb3d5",
+    ".claude/skills/editorial-line/SKILL.md": "a293f0df78446993",
+    ".claude/skills/formats/SKILL.md": "0ae548d34e616ac7",
+    ".claude/skills/method/SKILL.md": "acf1b95bdf051991",
+    ".claude/skills/review-content/SKILL.md": "daba6f727daa18d5",
+    ".claude/skills/translate/SKILL.md": "252dc7afb1d8264f",
+    ".claude/skills/translate/second-reading.md": "191ce223054543e6",
+    ".claude/structure.test.mjs": "174e2c49d37647ef",
+    "CLAUDE.md": "5cba57dd49b3aaeb"
+  }
+}
