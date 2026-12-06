@@ -7,3 +7,8 @@ packages:
 allowBuilds:
   esbuild: true
   workerd: true
+
+# Transitive katex (rehype-katex, mermaid) must not resolve below 0.18.2
+# (prototype pollution advisory, Dependabot alert #1).
+overrides:
+  katex: 0.19.1
