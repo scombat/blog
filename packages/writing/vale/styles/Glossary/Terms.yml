@@ -60,7 +60,6 @@ swap:
   cohesion: cohésion
   compiler: compilateur
   compliance: conformité
-  compromise: compromission
   concept\s+drift: dérive conceptuelle
   concurrency: concurrence
   confidentiality: confidentialité
@@ -269,7 +268,6 @@ swap:
   public\s+network: réseau public
   quantization: quantification
   query: requête
-  queue(?!(?<=Dead\s+Letter\s+queue)): file d'attente
   ransomware(?!(?<=ransomware)-as-a-service): rançongiciel
   rate\s+limiting: limitation du débit
   reasoning(?!(?<=reasoning)\s+effort): raisonnement

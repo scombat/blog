@@ -158,6 +158,8 @@ software:
   - fr: file d'attente
     en: queue
     rejected: [queue]
+    level: reference
+    note: "queue : aussi un mot français courant (faire la queue, la queue d'une liste)"
   - fr: file de messages
     en: message queue
     rejected: [message queue]
@@ -583,6 +585,8 @@ security:
   - fr: compromission
     en: compromise
     rejected: [compromise]
+    level: reference
+    note: "compromise : aussi un adjectif français (une dépendance compromise)"
   - fr: intrusion
     en: intrusion
   - fr: logiciel malveillant

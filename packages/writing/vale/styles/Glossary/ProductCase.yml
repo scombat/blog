@@ -42,6 +42,9 @@ swap:
   (?<![\p{L}\p{N}_./@-])LiteLlm(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): LiteLLM
   (?<![\p{L}\p{N}_./@-])LlmOps(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): LLMOps
   (?<![\p{L}\p{N}_./@-])LLMops(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): LLMOps
+  (?<![\p{L}\p{N}_./@-])Macos(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): macOS
+  (?<![\p{L}\p{N}_./@-])MacOs(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): macOS
+  (?<![\p{L}\p{N}_./@-])MacOS(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): macOS
   (?<![\p{L}\p{N}_./@-])Minikube(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): minikube
   (?<![\p{L}\p{N}_./@-])MlOps(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): MLOps
   (?<![\p{L}\p{N}_./@-])MLops(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): MLOps
@@ -80,6 +83,7 @@ swap:
   (?<![\p{L}\p{N}_./@-])SaltStack(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Salt
   (?<![\p{L}\p{N}_./@-])Tensor\s+Flow(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): TensorFlow
   (?<![\p{L}\p{N}_./@-])Tensorflow(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): TensorFlow
+  (?<![\p{L}\p{N}_./@-])terraform(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): Terraform
   (?<![\p{L}\p{N}_./@-])typescript(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): TypeScript
   (?<![\p{L}\p{N}_./@-])Typescript(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): TypeScript
   (?<![\p{L}\p{N}_./@-])Web\s+Assembly(?![\p{L}\p{N}_-]|[./][\p{L}\p{N}]): WebAssembly
