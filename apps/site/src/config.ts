@@ -33,9 +33,9 @@ export const HOME: Record<
   },
 };
 
-/** Footer links. An empty href hides the icon. TODO(steve): LinkedIn and Malt URLs. */
+/** Footer links. An empty href hides the icon. */
 export const SOCIALS = {
-  linkedin: "",
-  malt: "",
+  linkedin: "https://www.linkedin.com/in/stevecombat/",
+  malt: "https://www.malt.fr/profile/stevecombat",
   github: "https://github.com/scombat",
 };
