@@ -157,9 +157,9 @@ describe("state of the changed pieces", () => {
     );
     const [en] = pieces;
     expect(en?.translation.state).toBe("unstamped");
-    expect(en?.problems.some((m) => m.startsWith("translation: not"))).toBe(
-      false,
-    );
+    expect(
+      en?.problems.some((m: string) => m.startsWith("translation: not")),
+    ).toBe(false);
     expect(en?.problems.join()).toMatch(/translation: \d+ error/);
   });
 
