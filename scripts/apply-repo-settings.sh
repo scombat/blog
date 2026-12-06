@@ -7,11 +7,13 @@ set -euo pipefail
 REPO="${REPO:-scombat/blog}"
 cd "$(git rev-parse --show-toplevel)"
 
+# Squash commits keep only the PR title: PR bodies can carry text that must
+# never reach main (see CLAUDE.md, attribution rule).
 echo "Merge options"
 gh api -X PATCH "repos/$REPO" --silent \
   -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \
   -F allow_auto_merge=true -F delete_branch_on_merge=true -F allow_update_branch=true \
-  -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY
+  -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=BLANK
 
 echo "Secret scanning and push protection"
 gh api -X PATCH "repos/$REPO" --silent --input - <<'JSON'
