@@ -114,7 +114,10 @@ an issue.
    subdomain**.
 3. Zero Trust: open it once and pick a **team name** (free plan is enough).
    One-time PIN login is on by default.
-4. Manage Account → Account API Tokens → **Create token** `blog-terraform`,
+4. R2: open it once and **enable R2** (free tier). The API refuses to
+   create buckets until then ("Please enable R2 through the Cloudflare
+   Dashboard").
+5. Manage Account → Account API Tokens → **Create token** `blog-terraform`,
    no expiry or a long one, with:
    - Account: Account API Tokens Write, Workers Scripts Write, Workers R2
      Storage Write, Access: Apps and Policies Write, Access: Service Tokens
@@ -131,11 +134,15 @@ an issue.
    execution).
 3. Project **`blog-previews`**, empty: CI creates one workspace per PR in
    it (`scripts/deploy/hcp.mjs`).
-4. Variable set `blog-cloudflare`, applied to both projects:
+4. Organization settings → Variable sets → create `blog-cloudflare`,
+   scope "Apply to specific projects and workspaces" → projects `blog` and
+   `blog-previews`, then **Create variable set** at the bottom of the page
+   (nothing is saved without it):
    - environment variable `CLOUDFLARE_API_TOKEN` = the `blog-terraform`
      token, **sensitive**;
    - Terraform variable `account_id` = the account ID.
-5. Workspace `blog-prod`, Terraform variables, both **sensitive**:
+5. Workspace `blog-prod`, category **Terraform variable** (not
+   environment variable), both **sensitive**:
    `access_email` (address that receives the Access one-time PIN) and
    `contact_forward_to` (mailbox that receives `contact@`).
 6. Organization settings → Teams → `owners` → **team API token** (1-year
