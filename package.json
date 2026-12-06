@@ -7,11 +7,11 @@
     "node": ">=26"
   },
   "scripts": {
-    "ci": "pnpm format:check && pnpm test:hooks && pnpm test:deploy && turbo run lint typecheck test build test:e2e && pnpm secrets:scan && pnpm infra:check",
+    "ci": "pnpm format:check && pnpm test:hooks && pnpm test:scripts && turbo run lint typecheck test build test:e2e && pnpm secrets:scan && pnpm infra:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:hooks": "node --test \".claude/hooks/*.test.mjs\"",
-    "test:deploy": "node --test \"scripts/deploy/*.test.mjs\"",
+    "test:scripts": "node --test \"scripts/**/*.test.mjs\"",
     "secrets:scan": "gitleaks git --redact --no-banner",
     "infra:check": "bash scripts/infra-check.sh",
     "browsers:install": "pnpm --filter @blog/site exec playwright install --with-deps chromium",

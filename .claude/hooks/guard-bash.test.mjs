@@ -25,7 +25,7 @@ const blocked = [
 ];
 
 const allowed = [
-  "pnpm ci",
+  "pnpm run ci",
   "terraform plan",
   "terraform -chdir=infra/terraform/prod validate",
   "git push -u origin claude/project-thread-kmextr",
@@ -33,7 +33,7 @@ const allowed = [
   "git log main..HEAD",
   "cat .env.example",
   "wrangler versions list",
-  "pnpm test:deploy",
+  "pnpm test:scripts",
   "SITE_URL=https://stevecombat.fr pnpm deploy:smoke",
 ];
 

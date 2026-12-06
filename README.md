@@ -16,10 +16,10 @@ lefthook install
 
 | Task                    | What it does                                            |
 | ----------------------- | ------------------------------------------------------- |
-| `pnpm ci`               | Runs the whole CI locally                               |
+| `pnpm run ci`           | Runs the whole CI locally                               |
 | `pnpm format`           | Formats the repo with Prettier                          |
 | `pnpm test:hooks`       | Tests the Claude Code hooks                             |
-| `pnpm test:deploy`      | Tests the deployment scripts                            |
+| `pnpm test:scripts`     | Tests the repo scripts (deployment, workflows)          |
 | `pnpm secrets:scan`     | Scans the git history for secrets                       |
 | `pnpm infra:check`      | Checks format and validates every Terraform root        |
 | `pnpm browsers:install` | Installs Chromium (Mermaid rendering, end-to-end tests) |

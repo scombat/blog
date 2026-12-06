@@ -1,4 +1,4 @@
-// Unit tests of the deployment logic: pnpm test:deploy
+// Unit tests of the deployment logic: pnpm test:scripts
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { CANARY, decide } from "./canary.mjs";

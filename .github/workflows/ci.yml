@@ -38,8 +38,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # Chromium renders Mermaid diagrams at build time and runs the end-to-end tests.
       - run: pnpm browsers:install
-      # Same entry point as on a laptop: `pnpm ci` is the CI.
-      - run: pnpm ci
+      # Same entry point as on a laptop: `pnpm run ci` is the CI (`pnpm ci` would be
+      # pnpm's own clean install, which checks nothing).
+      - run: pnpm run ci
       # The build deployed to the PR environment, then to production after
       # the merge (scripts/deploy/find-artifact.mjs): what is tested ships.
       - if: github.event_name == 'pull_request'
