@@ -1,0 +1,269 @@
+# Terms whose rule depends on the meaning.
+# Shape: [{ term, generic, technical }]
+#   generic:   French rendering in generic prose, different from the term
+#   technical: technical uses where the English term is kept
+# Contextual rules win over general rules. Never generate an absolute ban from them.
+- term: token
+  generic: jeton
+  technical: "`max_tokens`, identifiants API"
+- term: policy
+  generic: politique
+  technical: "IAM policy, policy as code"
+- term: role
+  generic: rôle
+  technical: "Kubernetes `Role`"
+- term: deployment
+  generic: déploiement
+  technical: "Kubernetes `Deployment`"
+- term: namespace
+  generic: espace de noms
+  technical: "Kubernetes `Namespace`, namespace"
+- term: ingress
+  generic: trafic entrant
+  technical: "Kubernetes `Ingress`"
+- term: state
+  generic: état
+  technical: Terraform state
+- term: provider
+  generic: fournisseur
+  technical: Terraform provider
+- term: resource
+  generic: ressource
+  technical: "bloc Terraform `resource`"
+- term: data source
+  generic: source de données
+  technical: "bloc Terraform `data`"
+- term: backend
+  generic: serveur applicatif selon le sens
+  technical: "Terraform backend, backend"
+- term: workspace
+  generic: espace de travail
+  technical: Terraform workspace
+- term: apply
+  generic: application des modifications
+  technical: Terraform apply
+- term: output
+  generic: "sortie, valeur de sortie"
+  technical: Terraform output
+- term: lock
+  generic: verrou
+  technical: "lockfile, state lock"
+- term: drift
+  generic: dérive
+  technical: "Terraform drift, configuration drift"
+- term: snapshot
+  generic: instantané
+  technical: "snapshot EBS, snapshot testing"
+- term: branch
+  generic: branche
+  technical: "`git branch`"
+- term: merge
+  generic: fusion générique
+  technical: merge Git
+- term: tag
+  generic: étiquette dans une interface générique
+  technical: "tag Git, tag AWS"
+- term: label
+  generic: "libellé, étiquette"
+  technical: "label Kubernetes, label Prometheus"
+- term: hash
+  generic: empreinte
+  technical: "hash Git, hash map"
+- term: digest
+  generic: empreinte cryptographique
+  technical: image digest
+- term: log
+  generic: "journal, enregistrement"
+  technical: "log, logs"
+- term: logging
+  generic: journalisation
+  technical: nom d'un composant ou service
+- term: monitoring
+  generic: supervision
+  technical: monitoring comme pratique SRE
+- term: metric
+  generic: métrique
+  technical: nom de métrique
+- term: event
+  generic: événement
+  technical: Event Sourcing
+- term: stream
+  generic: flux
+  technical: "stream Node.js, streaming"
+- term: buffer
+  generic: mémoire tampon
+  technical: "`Buffer`, buffer overflow"
+- term: race condition
+  generic: condition de concurrence
+  technical: race condition comme classe de vulnérabilité
+- term: thread
+  generic: fil de discussion
+  technical: thread d'exécution
+- term: package
+  generic: paquet
+  technical: nom ou identifiant de package
+- term: patch
+  generic: correctif
+  technical: "HTTP `PATCH`, JSON Patch"
+- term: build
+  generic: "compilation, construction"
+  technical: build comme processus ou artefact CI/CD
+- term: stage
+  generic: étape
+  technical: stage Docker ou CI/CD
+- term: step
+  generic: étape
+  technical: step d'un workflow
+- term: job
+  generic: tâche
+  technical: "job GitHub Actions, Kubernetes `Job`"
+- term: handler
+  generic: gestionnaire
+  technical: handler Lambda
+- term: callback
+  generic: fonction de rappel
+  technical: callback comme mécanisme logiciel
+- term: middleware
+  generic: intergiciel
+  technical: middleware HTTP ou applicatif
+- term: gateway
+  generic: passerelle
+  technical: "API gateway, nom de produit"
+- term: endpoint
+  generic: point de terminaison
+  technical: endpoint API
+- term: proxy
+  generic: mandataire
+  technical: "proxy, reverse proxy"
+- term: worker
+  generic: processus de traitement
+  technical: "worker Kubernetes, Web Worker"
+- term: scaling
+  generic: mise à l'échelle
+  technical: autoscaling comme fonctionnalité nommée
+- term: health check
+  generic: contrôle de disponibilité ou d'état
+  technical: health check d'infrastructure
+- term: backup
+  generic: sauvegarde
+  technical: AWS Backup
+- term: release
+  generic: "publication, version publiée"
+  technical: release GitHub
+- term: preview
+  generic: aperçu
+  technical: preview environment
+- term: timeout
+  generic: délai d'attente
+  technical: "pattern Timeout, paramètre `timeout`"
+- term: retry
+  generic: nouvelle tentative
+  technical: "pattern Retry, politique Retry"
+- term: cache hit
+  generic: accès servi depuis le cache
+  technical: cache hit comme métrique
+- term: cache miss
+  generic: absence de résultat dans le cache
+  technical: cache miss comme métrique
+- term: guardrail
+  generic: garde-fou
+  technical: Amazon Bedrock Guardrails
+- term: skill
+  generic: compétence
+  technical: skill d'un agent IA
+- term: memory
+  generic: mémoire
+  technical: "composant `memory` d'un framework"
+- term: context
+  generic: contexte
+  technical: "Kubernetes context, context window"
+- term: embedding
+  generic: représentation vectorielle dans une définition
+  technical: embedding comme objet technique
+- term: temperature
+  generic: température
+  technical: "`temperature` comme paramètre d'inférence"
+- term: seed
+  generic: graine aléatoire
+  technical: "`seed` comme paramètre"
+- term: model
+  generic: modèle
+  technical: identifiant de modèle
+- term: weights
+  generic: poids
+  technical: "fichier ou propriété `weights`"
+- term: dataset
+  generic: jeu de données
+  technical: identifiant Hugging Face
+- term: inference
+  generic: inférence
+  technical: nom de produit ou de service
+- term: serving
+  generic: mise à disposition d'un modèle
+  technical: model serving
+- term: pruning
+  generic: élagage
+  technical: "context pruning, méthode nommée"
+- term: evaluation
+  generic: évaluation
+  technical: eval comme artefact de test
+- term: accuracy
+  generic: exactitude
+  technical: "`accuracy` comme identifiant de métrique"
+- term: precision
+  generic: précision
+  technical: "`precision` comme identifiant de métrique"
+- term: benchmark
+  generic: comparaison de performances
+  technical: benchmark comme suite de tests
+- term: threat modeling
+  generic: modélisation des menaces
+  technical: threat modeling comme pratique nommée
+- term: hardening
+  generic: durcissement
+  technical: nom d'un guide ou d'une configuration
+- term: sandbox
+  generic: environnement isolé
+  technical: sandbox comme mécanisme
+- term: malware
+  generic: logiciel malveillant
+  technical: nom ou catégorie officielle d'un outil
+- term: phishing
+  generic: hameçonnage
+  technical: identifiant d'une technique ou catégorie
+- term: pentest
+  generic: test d'intrusion
+  technical: "nom de certification, offre ou outil"
+- term: digital
+  generic: numérique
+  technical: "marque, produit, expression officielle"
+- term: interpreter
+  generic: interpréteur
+  technical: pattern Interpreter
+- term: breakpoint
+  generic: point d'arrêt
+  technical: breakpoint comme outil nommé
+- term: garbage collector
+  generic: ramasse-miettes
+  technical: garbage collection comme mécanisme nommé
+- term: reverse proxy
+  generic: serveur mandataire inverse
+  technical: reverse proxy comme composant nommé
+- term: immutable infrastructure
+  generic: infrastructure immuable
+  technical: immutable infrastructure comme pratique nommée
+- term: defense in depth
+  generic: défense en profondeur
+  technical: defense in depth comme principe nommé
+- term: threat hunting
+  generic: chasse aux menaces
+  technical: threat hunting comme pratique nommée
+- term: on-call
+  generic: astreinte
+  technical: on-call comme organisation nommée
+- term: tool calling
+  generic: appel d'outil
+  technical: tool calling comme capacité nommée d'un modèle
+- term: prompt injection
+  generic: injection de prompt
+  technical: indirect prompt injection comme attaque nommée

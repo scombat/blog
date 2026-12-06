@@ -29,6 +29,10 @@ The site lives in `apps/site` (Astro). Its own tasks run with `pnpm --filter @bl
 See [docs/authoring.md](docs/authoring.md) for writing content and
 [docs/design.md](docs/design.md) for the design decisions.
 
+The editorial glossary (French and English terms, product spellings, tags) lives in
+`packages/glossary` as YAML data (`pnpm --filter @blog/glossary test`): see its
+[README](packages/glossary/README.md).
+
 The Worker in front of the site lives in `workers/site` (`pnpm --filter @blog/worker-site test`).
 Hosting, deployment, rollback and the one-time setup are in
 [docs/infrastructure.md](docs/infrastructure.md). `pnpm deploy:*` tasks run in CI only.

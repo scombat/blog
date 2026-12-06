@@ -1,0 +1,1193 @@
+# French terms imposed in French prose, with the English term imposed in the translation.
+# Shape: <domain>: [{ fr, en, rejected?, note?, level? }]
+#   rejected: variants flagged in generic French prose (never in code or identifiers)
+#   level:    error | warning | reference (default: warning), see README.md
+# Notes are in French: they describe French usage.
+software:
+  - fr: bibliothèque
+    en: library
+    rejected: [librairie]
+    level: error
+  - fr: numérique
+    en: digital
+    rejected: [digital]
+  - fr: dépôt
+    en: repository
+    rejected: [repo, repository]
+  - fr: dépendance
+    en: dependency
+    rejected: [dependency]
+  - fr: paquet
+    en: package
+    rejected: [package]
+  - fr: gestionnaire de paquets
+    en: package manager
+    rejected: [package manager]
+  - fr: module
+    en: module
+  - fr: intergiciel
+    en: middleware
+    rejected: [middleware]
+    note: "middleware : hors contexte technique"
+  - fr: code source
+    en: source code
+    rejected: [source code]
+  - fr: code mort
+    en: dead code
+    rejected: [dead code]
+  - fr: dette technique
+    en: technical debt
+    rejected: [technical debt]
+  - fr: qualité du code
+    en: code quality
+    rejected: [code quality]
+  - fr: couverture de code
+    en: code coverage
+    rejected: [code coverage]
+  - fr: revue de code
+    en: code review
+    rejected: [code review]
+  - fr: analyse statique
+    en: static analysis
+    rejected: [static analysis]
+  - fr: analyse dynamique
+    en: dynamic analysis
+    rejected: [dynamic analysis]
+  - fr: typage statique
+    en: static typing
+    rejected: [static typing]
+  - fr: typage dynamique
+    en: dynamic typing
+    rejected: [dynamic typing]
+  - fr: compilation
+    en: compilation
+  - fr: compilateur
+    en: compiler
+    rejected: [compiler]
+  - fr: interpréteur
+    en: interpreter
+    rejected: [interpreter]
+  - fr: exécution
+    en: execution
+    rejected: [execution]
+  - fr: débogage
+    en: debugging
+    rejected: [debugging]
+  - fr: débogueur
+    en: debugger
+    rejected: [debugger]
+  - fr: point d'arrêt
+    en: breakpoint
+    rejected: [breakpoint]
+  - fr: point d'entrée
+    en: entry point
+    rejected: [entry point]
+  - fr: exception
+    en: exception
+  - fr: gestion des erreurs
+    en: error handling
+    rejected: [error handling]
+  - fr: fonction de rappel
+    en: callback function
+  - fr: valeur de retour
+    en: return value
+    rejected: [return value]
+  - fr: valeur par défaut
+    en: default value
+    rejected: [default value]
+  - fr: surcharge
+    en: overloading
+  - fr: immuabilité
+    en: immutability
+    rejected: [immutability]
+  - fr: idempotence
+    en: idempotency
+  - fr: concurrence
+    en: concurrency
+    rejected: [concurrency]
+  - fr: parallélisme
+    en: parallelism
+    rejected: [parallelism]
+  - fr: interblocage
+    en: deadlock
+    rejected: [deadlock]
+  - fr: condition de concurrence
+    en: race condition
+    rejected: [race condition]
+  - fr: ramasse-miettes
+    en: garbage collector
+    rejected: [garbage collector]
+  - fr: fuite de mémoire
+    en: memory leak
+    rejected: [memory leak]
+  - fr: empreinte mémoire
+    en: memory footprint
+    rejected: [memory footprint]
+  - fr: test unitaire
+    en: unit test
+    rejected: [unit test]
+  - fr: test d'intégration
+    en: integration test
+    rejected: [integration test]
+  - fr: test de bout en bout
+    en: end-to-end test
+    rejected: [end-to-end test]
+  - fr: test de charge
+    en: load test
+    rejected: [load test]
+  - fr: test de performance
+    en: performance test
+    rejected: [performance test]
+  - fr: test de non-régression
+    en: regression test
+    rejected: [regression test, test de régression]
+  - fr: sérialisation
+    en: serialization
+    rejected: [serialization]
+  - fr: désérialisation
+    en: deserialization
+    rejected: [deserialization]
+  - fr: pagination
+    en: pagination
+  - fr: traitement par lots
+    en: batch processing
+    rejected: [batch processing]
+  - fr: traitement asynchrone
+    en: asynchronous processing
+    rejected: [asynchronous processing]
+  - fr: file d'attente
+    en: queue
+    rejected: [queue]
+  - fr: file de messages
+    en: message queue
+    rejected: [message queue]
+  - fr: courtier de messages
+    en: message broker
+    rejected: [message broker]
+  - fr: événement
+    en: event
+    rejected: [event]
+  - fr: gestionnaire d'événements
+    en: event handler
+    rejected: [event handler]
+  - fr: base de données
+    en: database
+    rejected: [database]
+  - fr: schéma de données
+    en: data schema
+    rejected: [data schema]
+  - fr: requête
+    en: [query, request]
+    rejected: [query, request]
+    note: "request : selon le contexte"
+  - fr: donnée
+    en: data
+    rejected: [data]
+  - fr: jeu de données
+    en: dataset
+    rejected: [dataset]
+  - fr: source de données
+    en: data source
+    rejected: [data source]
+  - fr: entrepôt de données
+    en: data warehouse
+    rejected: [data warehouse]
+  - fr: réplication
+    en: replication
+    rejected: [replication]
+  - fr: cohérence à terme
+    en: eventual consistency
+    rejected: [eventual consistency, cohérence éventuelle]
+infrastructure:
+  - fr: conteneur
+    en: container
+    rejected: [container]
+  - fr: conteneurisation
+    en: containerization
+    rejected: [containerization]
+  - fr: infrastructure
+    en: infrastructure
+    rejected: [infra]
+    note: "infra : prose formelle"
+  - fr: approvisionnement de ressources
+    en: provisioning
+    rejected: [provisioning]
+  - fr: orchestration
+    en: orchestration
+  - fr: environnement éphémère
+    en: ephemeral environment
+    rejected: [ephemeral environment]
+  - fr: environnement de production
+    en: production environment
+    rejected: [prod]
+    note: "prod : prose formelle"
+  - fr: environnement de préproduction
+    en: staging environment
+    rejected: [staging environment]
+  - fr: environnement de développement
+    en: development environment
+    rejected: [dev environment]
+  - fr: environnement de test
+    en: test environment
+    rejected: [test environment]
+  - fr: déploiement
+    en: deployment
+    rejected: [deployment]
+  - fr: déploiement progressif
+    en: gradual deployment
+    rejected: [rollout progressif]
+  - fr: mise en production
+    en: release to production
+  - fr: intégration continue
+    en: continuous integration
+    rejected: [continuous integration]
+  - fr: livraison continue
+    en: continuous delivery
+    rejected: [continuous delivery]
+  - fr: déploiement continu
+    en: continuous deployment
+    rejected: [continuous deployment]
+  - fr: infrastructure en tant que code
+    en: infrastructure as code
+    rejected: [infrastructure as code]
+  - fr: infrastructure immuable
+    en: immutable infrastructure
+    rejected: [immutable infrastructure]
+  - fr: configuration déclarative
+    en: declarative configuration
+    rejected: [declarative configuration]
+  - fr: configuration impérative
+    en: imperative configuration
+    rejected: [imperative configuration]
+  - fr: équilibrage de charge
+    en: load balancing
+    rejected: [load balancing]
+  - fr: équilibreur de charge
+    en: load balancer
+    rejected: [load balancer]
+  - fr: répartition du trafic
+    en: traffic distribution
+    rejected: [traffic distribution]
+  - fr: haute disponibilité
+    en: high availability
+    rejected: [high availability]
+  - fr: tolérance aux pannes
+    en: fault tolerance
+    rejected: [fault tolerance]
+  - fr: résilience
+    en: resilience
+    rejected: [resilience]
+  - fr: redondance
+    en: redundancy
+    rejected: [redundancy]
+  - fr: élasticité
+    en: elasticity
+    rejected: [elasticity]
+  - fr: mise à l'échelle
+    en: scaling
+    rejected: [scaling]
+  - fr: mise à l'échelle automatique
+    en: autoscaling
+    rejected: [autoscaling, auto scaling]
+  - fr: mise à l'échelle horizontale
+    en: horizontal scaling
+    rejected: [horizontal scaling]
+  - fr: mise à l'échelle verticale
+    en: vertical scaling
+    rejected: [vertical scaling]
+  - fr: machine virtuelle
+    en: virtual machine
+    rejected: [virtual machine]
+  - fr: réseau virtuel
+    en: virtual network
+    rejected: [virtual network]
+  - fr: sous-réseau
+    en: subnet
+    rejected: [subnet]
+  - fr: passerelle
+    en: gateway
+    rejected: [gateway]
+  - fr: routage
+    en: routing
+    rejected: [routing]
+  - fr: table de routage
+    en: routing table
+    rejected: [routing table]
+  - fr: bande passante
+    en: bandwidth
+    rejected: [bandwidth]
+  - fr: débit
+    en: throughput
+    rejected: [throughput]
+    level: reference
+  - fr: latence
+    en: latency
+    rejected: [latency]
+  - fr: gigue
+    en: jitter
+    rejected: [jitter]
+  - fr: perte de paquets
+    en: packet loss
+    rejected: [packet loss]
+  - fr: résolution de noms
+    en: name resolution
+    rejected: [name resolution]
+  - fr: enregistrement DNS
+    en: DNS record
+    rejected: [DNS record]
+  - fr: nom de domaine
+    en: domain name
+    rejected: [domain name]
+  - fr: adresse IP
+    en: IP address
+    rejected: [IP address]
+  - fr: serveur mandataire inverse
+    en: reverse proxy
+  - fr: trafic entrant
+    en: inbound traffic
+    rejected: [inbound traffic]
+  - fr: trafic sortant
+    en: outbound traffic
+    rejected: [outbound traffic]
+  - fr: réseau privé
+    en: private network
+    rejected: [private network]
+  - fr: réseau public
+    en: public network
+    rejected: [public network]
+  - fr: zone de disponibilité
+    en: availability zone
+    rejected: [availability zone]
+  - fr: région
+    en: region
+    rejected: [region]
+    level: reference
+  - fr: point de présence
+    en: point of presence
+    rejected: [point of presence]
+  - fr: stockage objet
+    en: object storage
+    rejected: [object storage]
+  - fr: stockage par blocs
+    en: block storage
+    rejected: [block storage]
+  - fr: stockage de fichiers
+    en: file storage
+    rejected: [file storage]
+  - fr: système de fichiers
+    en: filesystem
+    rejected: [filesystem]
+  - fr: sauvegarde
+    en: backup
+    rejected: [backup]
+  - fr: restauration
+    en: [restore, restoration]
+    rejected: [restore]
+  - fr: instantané
+    en: snapshot
+  - fr: reprise après sinistre
+    en: disaster recovery
+    rejected: [disaster recovery]
+  - fr: plan de reprise d'activité
+    en: disaster recovery plan
+    rejected: [disaster recovery plan]
+  - fr: plan de continuité d'activité
+    en: business continuity plan
+    rejected: [business continuity plan]
+  - fr: panne
+    en: outage
+    rejected: [outage]
+  - fr: basculement
+    en: failover
+    rejected: [failover]
+  - fr: retour au système principal
+    en: failback
+    rejected: [failback]
+security:
+  - fr: cybersécurité
+    en: cybersecurity
+    rejected: [cyber-sécurité]
+    level: error
+  - fr: sécurité informatique
+    en: IT security
+    rejected: [IT security]
+  - fr: chiffrer
+    en: encrypt
+    rejected: [crypter, encrypter]
+    level: error
+  - fr: chiffrement
+    en: encryption
+    rejected: [cryptage, encryption]
+    level: error
+  - fr: déchiffrer
+    en: decrypt
+    rejected: [décrypter]
+    note: "décrypter : avec la clé"
+  - fr: déchiffrement
+    en: decryption
+    rejected: [décryptage]
+    note: "décryptage : avec la clé"
+  - fr: chiffrement de bout en bout
+    en: end-to-end encryption
+    rejected: [end-to-end encryption]
+  - fr: chiffrement au repos
+    en: encryption at rest
+    rejected: [encryption at rest]
+  - fr: chiffrement en transit
+    en: encryption in transit
+    rejected: [encryption in transit]
+  - fr: chiffrement symétrique
+    en: symmetric encryption
+    rejected: [symmetric encryption]
+  - fr: chiffrement asymétrique
+    en: asymmetric encryption
+    rejected: [asymmetric encryption]
+  - fr: texte en clair
+    en: plaintext
+    rejected: [plaintext]
+  - fr: texte chiffré
+    en: ciphertext
+    rejected: [ciphertext]
+  - fr: stéganographie
+    en: steganography
+    rejected: [steganography]
+  - fr: hachage
+    en: hashing
+    rejected: [hashing]
+  - fr: fonction de hachage
+    en: hash function
+    rejected: [hash function]
+  - fr: empreinte cryptographique
+    en: [cryptographic hash, digest]
+  - fr: signature numérique
+    en: digital signature
+    rejected: [digital signature]
+  - fr: clé publique
+    en: public key
+    rejected: [public key]
+  - fr: clé privée
+    en: private key
+    rejected: [private key]
+  - fr: rotation des clés
+    en: key rotation
+    rejected: [key rotation]
+  - fr: gestion des clés
+    en: key management
+    rejected: [key management]
+  - fr: certificat numérique
+    en: digital certificate
+    rejected: [digital certificate]
+  - fr: autorité de certification
+    en: certificate authority
+    rejected: [certificate authority]
+  - fr: chaîne de confiance
+    en: chain of trust
+    rejected: [chain of trust]
+  - fr: authentification
+    en: authentication
+    rejected: [authentication]
+  - fr: autorisation
+    en: authorization
+    rejected: [authorization]
+  - fr: authentification multifacteur
+    en: multi-factor authentication
+    rejected: [multi-factor authentication]
+  - fr: authentification unique
+    en: single sign-on
+    rejected: [single sign-on]
+  - fr: authentification sans mot de passe
+    en: passwordless authentication
+    rejected: [passwordless authentication]
+  - fr: identifiant
+    en: identifier
+    rejected: [identifier]
+  - fr: jeton
+    en: token
+    rejected: [token]
+  - fr: jeton d'accès
+    en: access token
+    rejected: [access token]
+  - fr: jeton de rafraîchissement
+    en: refresh token
+    rejected: [refresh token]
+  - fr: jeton de session
+    en: session token
+    rejected: [session token]
+  - fr: informations d'identification
+    en: credentials
+    rejected: [credentials]
+  - fr: contrôle d'accès
+    en: access control
+    rejected: [access control]
+  - fr: gestion des identités et des accès
+    en: identity and access management
+    rejected: [identity and access management]
+  - fr: moindre privilège
+    en: least privilege
+    rejected: [least privilege]
+  - fr: élévation de privilèges
+    en: privilege escalation
+    rejected: [privilege escalation]
+  - fr: séparation des tâches
+    en: separation of duties
+    rejected: [separation of duties]
+  - fr: défense en profondeur
+    en: defense in depth
+    rejected: [defense in depth]
+  - fr: surface d'attaque
+    en: attack surface
+    rejected: [attack surface]
+  - fr: vecteur d'attaque
+    en: attack vector
+    rejected: [attack vector]
+  - fr: chaîne d'attaque
+    en: attack chain
+    rejected: [attack chain]
+  - fr: chemin d'attaque
+    en: attack path
+    rejected: [attack path]
+  - fr: modélisation des menaces
+    en: threat modeling
+    rejected: [threat modeling]
+  - fr: acteur de la menace
+    en: threat actor
+    rejected: [threat actor]
+  - fr: renseignement sur les menaces
+    en: threat intelligence
+    rejected: [threat intelligence]
+  - fr: chasse aux menaces
+    en: threat hunting
+    rejected: [threat hunting]
+  - fr: indicateur de compromission
+    en: indicator of compromise
+    rejected: [indicator of compromise]
+  - fr: vulnérabilité
+    en: vulnerability
+    rejected: [vulnerability, faille de sécurité]
+    note: "faille de sécurité : préférence uniquement ; faille de conception, faiblesse et vulnérabilité exploitable ne sont pas synonymes : ne pas interdire globalement « faille de sécurité »"
+  - fr: correctif
+    en: patch
+    rejected: [patch]
+  - fr: gestion des correctifs
+    en: patch management
+    rejected: [patch management]
+  - fr: atténuation
+    en: mitigation
+    rejected: [mitigation]
+  - fr: remédiation
+    en: remediation
+    rejected: [remediation]
+  - fr: durcissement
+    en: hardening
+    rejected: [hardening]
+  - fr: compromission
+    en: compromise
+    rejected: [compromise]
+  - fr: intrusion
+    en: intrusion
+  - fr: logiciel malveillant
+    en: malware
+    rejected: [malware]
+  - fr: rançongiciel
+    en: ransomware
+    rejected: [ransomware]
+  - fr: logiciel espion
+    en: spyware
+    rejected: [spyware]
+  - fr: cheval de Troie
+    en: Trojan horse
+    rejected: [trojan]
+  - fr: porte dérobée
+    en: backdoor
+    rejected: [backdoor]
+  - fr: hameçonnage
+    en: phishing
+    rejected: [phishing]
+  - fr: hameçonnage ciblé
+    en: spear phishing
+    rejected: [spear phishing]
+  - fr: ingénierie sociale
+    en: social engineering
+    rejected: [social engineering]
+  - fr: attaque par force brute
+    en: brute-force attack
+    rejected: [brute force attack]
+  - fr: déni de service
+    en: denial of service
+    rejected: [denial of service]
+  - fr: détournement de session
+    en: session hijacking
+    rejected: [session hijacking]
+  - fr: attaque par rejeu
+    en: replay attack
+    rejected: [replay attack]
+  - fr: attaque de l'intercepteur
+    en: man-in-the-middle attack
+    rejected: [man-in-the-middle attack]
+  - fr: injection SQL
+    en: SQL injection
+    rejected: [SQL injection]
+  - fr: traversée de répertoires
+    en: directory traversal
+    rejected: [directory traversal]
+  - fr: exécution de code à distance
+    en: remote code execution
+    rejected: [remote code execution]
+  - fr: exfiltration de données
+    en: data exfiltration
+    rejected: [data exfiltration]
+  - fr: fuite de données
+    en: data leak
+    rejected: [data leak]
+  - fr: violation de données
+    en: data breach
+    rejected: [data breach]
+  - fr: pare-feu
+    en: firewall
+    rejected: [firewall]
+  - fr: liste d'autorisation
+    en: allowlist
+    rejected: [whitelist, allowlist]
+  - fr: liste de blocage
+    en: blocklist
+    rejected: [blacklist, blocklist]
+  - fr: cloisonnement
+    en: [isolation, compartmentalization]
+  - fr: segmentation réseau
+    en: network segmentation
+    rejected: [network segmentation]
+  - fr: test d'intrusion
+    en: penetration test
+    rejected: [penetration test, pentest]
+  - fr: énumération
+    en: enumeration
+    level: reference
+  - fr: analyse de vulnérabilités
+    en: vulnerability scanning
+    rejected: [vulnerability scanning]
+  - fr: divulgation coordonnée des vulnérabilités
+    en: coordinated vulnerability disclosure
+    rejected: [coordinated vulnerability disclosure]
+  - fr: chaîne d'approvisionnement logicielle
+    en: software supply chain
+    rejected: [software supply chain]
+  - fr: nomenclature logicielle
+    en: software bill of materials
+    rejected: [software bill of materials]
+  - fr: sécurité applicative
+    en: application security
+    rejected: [application security]
+  - fr: réponse à incident
+    en: incident response
+    rejected: [incident response]
+  - fr: gestion des incidents
+    en: incident management
+    rejected: [incident management]
+ai:
+  - fr: intelligence artificielle
+    en: artificial intelligence
+    rejected: [artificial intelligence]
+  - fr: IA générative
+    en: generative AI
+    rejected: [generative AI, GenAI]
+  - fr: IA agentique
+    en: agentic AI
+    rejected: [agentic AI]
+  - fr: apprentissage automatique
+    en: machine learning
+    rejected: [machine learning]
+  - fr: apprentissage profond
+    en: deep learning
+    rejected: [deep learning]
+  - fr: apprentissage supervisé
+    en: supervised learning
+    rejected: [supervised learning]
+  - fr: apprentissage non supervisé
+    en: unsupervised learning
+    rejected: [unsupervised learning]
+  - fr: apprentissage auto-supervisé
+    en: self-supervised learning
+    rejected: [self-supervised learning]
+  - fr: apprentissage par renforcement
+    en: reinforcement learning
+    rejected: [reinforcement learning]
+  - fr: apprentissage par transfert
+    en: transfer learning
+    rejected: [transfer learning]
+  - fr: réseau de neurones
+    en: neural network
+    rejected: [neural network]
+  - fr: réseau de neurones convolutif
+    en: convolutional neural network
+    rejected: [convolutional neural network]
+  - fr: modèle de langage
+    en: language model
+    rejected: [language model]
+  - fr: grand modèle de langage
+    en: large language model
+    rejected: [large language model]
+  - fr: modèle de fondation
+    en: foundation model
+    rejected: [foundation model]
+  - fr: modèle génératif
+    en: generative model
+    rejected: [generative model]
+  - fr: modèle de raisonnement
+    en: reasoning model
+    rejected: [reasoning model]
+  - fr: modèle de classification
+    en: classification model
+    rejected: [classification model]
+  - fr: modèle de régression
+    en: regression model
+    rejected: [regression model]
+  - fr: modèle multimodal
+    en: multimodal model
+    rejected: [multimodal model]
+  - fr: préentraînement
+    en: pretraining
+    rejected: [pretraining]
+  - fr: entraînement
+    en: training
+    rejected: [training]
+  - fr: inférence
+    en: inference
+    rejected: [inference]
+  - fr: quantification
+    en: quantization
+    rejected: [quantization]
+  - fr: distillation
+    en: distillation
+  - fr: élagage
+    en: pruning
+    rejected: [pruning]
+  - fr: poids
+    en: weights
+    rejected: [weights]
+    level: reference
+  - fr: biais
+    en: bias
+    rejected: [bias]
+    level: reference
+  - fr: paramètre
+    en: parameter
+    rejected: [parameter]
+  - fr: hyperparamètre
+    en: hyperparameter
+    rejected: [hyperparameter]
+  - fr: fonction de perte
+    en: loss function
+    rejected: [loss function]
+  - fr: descente de gradient
+    en: gradient descent
+    rejected: [gradient descent]
+  - fr: rétropropagation
+    en: backpropagation
+    rejected: [backpropagation]
+  - fr: surapprentissage
+    en: overfitting
+    rejected: [overfitting]
+  - fr: sous-apprentissage
+    en: underfitting
+    rejected: [underfitting]
+  - fr: régularisation
+    en: regularization
+    rejected: [regularization]
+  - fr: convergence
+    en: convergence
+  - fr: généralisation
+    en: generalization
+    rejected: [generalization]
+  - fr: classification
+    en: classification
+  - fr: régression
+    en: regression
+  - fr: classifieur
+    en: classifier
+    rejected: [classifier]
+  - fr: échantillonnage
+    en: sampling
+    rejected: [sampling]
+  - fr: annotation
+    en: [labeling, annotation]
+    rejected: [labeling]
+  - fr: données d'entraînement
+    en: training data
+    rejected: [training data]
+  - fr: données de validation
+    en: validation data
+    rejected: [validation data]
+  - fr: données synthétiques
+    en: synthetic data
+    rejected: [synthetic data]
+  - fr: augmentation de données
+    en: data augmentation
+    rejected: [data augmentation]
+  - fr: prétraitement
+    en: preprocessing
+    rejected: [preprocessing]
+  - fr: segmentation en jetons
+    en: tokenization
+    rejected: [tokenization]
+  - fr: fenêtre de contexte
+    en: context window
+    rejected: [context window]
+  - fr: longueur de contexte
+    en: context length
+    rejected: [context length]
+  - fr: mécanisme d'attention
+    en: attention mechanism
+    rejected: [attention mechanism]
+  - fr: auto-attention
+    en: self-attention
+    rejected: [self-attention]
+  - fr: attention croisée
+    en: cross-attention
+    rejected: [cross-attention]
+  - fr: similarité cosinus
+    en: cosine similarity
+    rejected: [cosine similarity]
+  - fr: recherche vectorielle
+    en: vector search
+    rejected: [vector search]
+  - fr: recherche sémantique
+    en: semantic search
+    rejected: [semantic search]
+  - fr: recherche hybride
+    en: hybrid search
+    rejected: [hybrid search]
+  - fr: base de données vectorielle
+    en: vector database
+    rejected: [vector database]
+  - fr: espace vectoriel
+    en: vector space
+    rejected: [vector space]
+  - fr: distance euclidienne
+    en: Euclidean distance
+    rejected: [Euclidean distance]
+  - fr: dimensionnalité
+    en: dimensionality
+    rejected: [dimensionality]
+  - fr: réduction de dimensionnalité
+    en: dimensionality reduction
+    rejected: [dimensionality reduction]
+  - fr: hallucination
+    en: hallucination
+  - fr: raisonnement
+    en: reasoning
+    rejected: [reasoning]
+  - fr: chaîne de pensée
+    en: chain of thought
+    rejected: [chain of thought]
+  - fr: appel d'outil
+    en: tool call
+    rejected: [tool call]
+  - fr: appel de fonction
+    en: function call
+    rejected: [function call]
+  - fr: sortie structurée
+    en: structured output
+    rejected: [structured output]
+  - fr: agent autonome
+    en: autonomous agent
+    rejected: [autonomous agent]
+  - fr: système multiagent
+    en: multi-agent system
+    rejected: [multi-agent system]
+  - fr: injection de prompt
+    en: prompt injection
+    rejected: [prompt injection]
+  - fr: fuite de prompt
+    en: prompt leakage
+    rejected: [prompt leakage]
+  - fr: empoisonnement des données
+    en: data poisoning
+    rejected: [data poisoning]
+  - fr: empoisonnement du modèle
+    en: model poisoning
+    rejected: [model poisoning]
+  - fr: extraction de modèle
+    en: model extraction
+    rejected: [model extraction]
+  - fr: alignement
+    en: alignment
+    rejected: [alignment]
+  - fr: garde-fou
+    en: guardrail
+    rejected: [guardrail]
+  - fr: explicabilité
+    en: explainability
+    rejected: [explainability]
+  - fr: interprétabilité
+    en: interpretability
+    rejected: [interpretability]
+  - fr: évaluation
+    en: evaluation
+    rejected: [evaluation]
+  - fr: matrice de confusion
+    en: confusion matrix
+    rejected: [confusion matrix]
+  - fr: exactitude
+    en: accuracy
+    rejected: [accuracy]
+  - fr: précision
+    en: precision
+    rejected: [precision]
+    level: reference
+  - fr: rappel
+    en: recall
+    rejected: [recall]
+    level: reference
+  - fr: score F1
+    en: F1 score
+    rejected: [F1 score]
+  - fr: faux positif
+    en: false positive
+    rejected: [false positive]
+  - fr: faux négatif
+    en: false negative
+    rejected: [false negative]
+  - fr: dérive des données
+    en: data drift
+    rejected: [data drift]
+  - fr: dérive conceptuelle
+    en: concept drift
+    rejected: [concept drift]
+  - fr: dérive du modèle
+    en: model drift
+    rejected: [model drift]
+architecture:
+  - fr: architecture distribuée
+    en: distributed architecture
+    rejected: [distributed architecture]
+  - fr: architecture événementielle
+    en: event-driven architecture
+    rejected: [event-driven architecture]
+  - fr: architecture hexagonale
+    en: hexagonal architecture
+    rejected: [hexagonal architecture]
+  - fr: architecture orientée services
+    en: service-oriented architecture
+    rejected: [service-oriented architecture]
+  - fr: architecture monolithique
+    en: monolithic architecture
+    rejected: [monolithic architecture]
+  - fr: monolithe modulaire
+    en: modular monolith
+    rejected: [modular monolith]
+  - fr: microservice
+    en: microservice
+    rejected: [micro-service]
+    level: error
+  - fr: découplage
+    en: decoupling
+    rejected: [decoupling]
+  - fr: couplage faible
+    en: loose coupling
+    rejected: [loose coupling]
+  - fr: couplage fort
+    en: tight coupling
+    rejected: [tight coupling]
+  - fr: cohésion
+    en: cohesion
+    rejected: [cohesion]
+  - fr: séparation des responsabilités
+    en: separation of concerns
+    rejected: [separation of concerns]
+  - fr: conception pilotée par le domaine
+    en: domain-driven design
+    rejected: [domain-driven design]
+  - fr: contexte délimité
+    en: bounded context
+    rejected: [bounded context]
+  - fr: agrégat
+    en: aggregate
+    rejected: [aggregate]
+  - fr: objet-valeur
+    en: value object
+    rejected: [value object]
+  - fr: événement de domaine
+    en: domain event
+    rejected: [domain event]
+  - fr: patron de conception
+    en: design pattern
+    rejected: [design pattern]
+  - fr: antipatron
+    en: anti-pattern
+    rejected: [anti-pattern]
+  - fr: contrat d'interface
+    en: interface contract
+    rejected: [interface contract]
+  - fr: rétrocompatibilité
+    en: backward compatibility
+    rejected: [backward compatibility]
+    note: "compatibilité ascendante : synonyme accepté, moins clair"
+  - fr: compatibilité descendante
+    en: forward compatibility
+  - fr: état de l'art
+    en: state of the art
+    rejected: [state of the art]
+  - fr: cohérence forte
+    en: strong consistency
+    rejected: [strong consistency]
+  - fr: verrou distribué
+    en: distributed lock
+    rejected: [distributed lock]
+  - fr: transaction distribuée
+    en: distributed transaction
+    rejected: [distributed transaction]
+  - fr: partitionnement
+    en: partitioning
+    rejected: [partitioning]
+  - fr: invalidation du cache
+    en: cache invalidation
+    rejected: [cache invalidation]
+  - fr: clé de cache
+    en: cache key
+    rejected: [cache key]
+  - fr: limitation du débit
+    en: rate limiting
+    rejected: [rate limiting]
+  - fr: délai d'attente
+    en: timeout
+    rejected: [timeout]
+  - fr: nouvelle tentative
+    en: retry
+    rejected: [retry]
+  - fr: temporisation exponentielle
+    en: exponential backoff
+    rejected: [exponential backoff]
+  - fr: point unique de défaillance
+    en: single point of failure
+    rejected: [single point of failure]
+  - fr: dégradation progressive
+    en: graceful degradation
+    rejected: [graceful degradation]
+  - fr: découverte de services
+    en: service discovery
+    rejected: [service discovery]
+operations:
+  - fr: observabilité
+    en: observability
+    rejected: [observability]
+  - fr: supervision
+    en: monitoring
+    rejected: [monitoring]
+  - fr: journalisation
+    en: logging
+    rejected: [logging]
+  - fr: métrique
+    en: metric
+    rejected: [metric]
+  - fr: trace distribuée
+    en: distributed trace
+    rejected: [distributed trace]
+  - fr: corrélation
+    en: correlation
+    rejected: [correlation]
+  - fr: alerte
+    en: alert
+    rejected: [alert]
+  - fr: seuil
+    en: threshold
+    rejected: [threshold]
+    level: reference
+  - fr: tableau de bord
+    en: dashboard
+    rejected: [dashboard]
+  - fr: disponibilité
+    en: availability
+    rejected: [availability]
+  - fr: fiabilité
+    en: reliability
+    rejected: [reliability]
+  - fr: maintenabilité
+    en: maintainability
+    rejected: [maintainability]
+  - fr: capacité
+    en: capacity
+    rejected: [capacity]
+    level: reference
+  - fr: planification de capacité
+    en: capacity planning
+    rejected: [capacity planning]
+  - fr: saturation
+    en: saturation
+  - fr: goulot d'étranglement
+    en: bottleneck
+    rejected: [bottleneck]
+  - fr: temps de réponse
+    en: response time
+    rejected: [response time]
+  - fr: astreinte
+    en: on-call duty
+    rejected: [on-call]
+  - fr: objectif de niveau de service
+    en: service level objective
+    rejected: [service level objective]
+  - fr: indicateur de niveau de service
+    en: service level indicator
+    rejected: [service level indicator]
+  - fr: accord de niveau de service
+    en: service level agreement
+    rejected: [service level agreement]
+  - fr: budget d'erreur
+    en: error budget
+    rejected: [error budget]
+  - fr: analyse des causes racines
+    en: root cause analysis
+    rejected: [root cause analysis]
+  - fr: amélioration continue
+    en: continuous improvement
+    rejected: [continuous improvement]
+  - fr: gouvernance
+    en: governance
+    rejected: [governance]
+  - fr: conformité
+    en: compliance
+    rejected: [compliance]
+  - fr: auditabilité
+    en: auditability
+    rejected: [auditability]
+  - fr: traçabilité
+    en: traceability
+    rejected: [traceability]
+  - fr: piste d'audit
+    en: audit trail
+    rejected: [audit trail]
+  - fr: gestion des risques
+    en: risk management
+    rejected: [risk management]
+  - fr: cartographie des risques
+    en: risk mapping
+    rejected: [risk mapping]
+  - fr: souveraineté numérique
+    en: digital sovereignty
+    rejected: [digital sovereignty]
+  - fr: résidence des données
+    en: data residency
+    rejected: [data residency]
+  - fr: confidentialité
+    en: confidentiality
+    rejected: [confidentiality]
+  - fr: intégrité
+    en: integrity
+    rejected: [integrity]
+  - fr: protection des données
+    en: data protection
+    rejected: [data protection]
+  - fr: minimisation des données
+    en: data minimization
+    rejected: [data minimization]
+  - fr: anonymisation
+    en: anonymization
+    rejected: [anonymization]
+  - fr: pseudonymisation
+    en: pseudonymization
+    rejected: [pseudonymization]
+  - fr: durée de conservation
+    en: retention period
+    rejected: [retention period]
+  - fr: réversibilité
+    en: reversibility
+    rejected: [reversibility]

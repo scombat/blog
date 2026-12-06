@@ -310,6 +310,12 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
+  packages/glossary:
+    dependencies:
+      yaml:
+        specifier: 2.9.1
+        version: 2.9.1
+
   workers/site:
     devDependencies:
       '@cloudflare/vitest-plugin':

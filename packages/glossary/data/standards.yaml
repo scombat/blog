@@ -1,0 +1,35 @@
+# Frameworks, bodies and standards: protected names.
+# Shape: <family>: [name]
+# The official legal title in the writing language stays possible:
+# "règlement sur l'intelligence artificielle" and "AI Act" can coexist.
+# NIS 2 (French) and NIS2 (English) differ: see acronyms.yaml, localized.
+owasp:
+  - OWASP Top 10
+  - OWASP API Security Top 10
+  - OWASP ASVS
+  - OWASP MASVS
+  - OWASP SAMM
+  - OWASP WSTG
+  - OWASP Top 10 for LLM Applications
+mitre: [MITRE ATT&CK, MITRE ATLAS, MITRE D3FEND, MITRE CAPEC]
+nist:
+  - NIST CSF
+  - NIST SSDF
+  - NIST AI RMF
+  - NIST SP 800-53
+  - NIST SP 800-207
+  - NIST SP 800-218
+iso:
+  - ISO/IEC 27001
+  - ISO/IEC 27002
+  - ISO/IEC 27005
+  - ISO/IEC 27701
+  - ISO/IEC 42001
+  - ISO/IEC 23894
+cis: [CIS Controls, CIS Benchmarks]
+supply-chain: [SLSA, SPDX, CycloneDX, OpenSSF Scorecard, OpenSSF]
+cloud: [CNCF, OCI, CSA, Cloud Controls Matrix]
+internet: [IETF, W3C, IEEE, ICANN, WHATWG, Ecma International]
+public-bodies: [ANSSI, CNIL, ENISA, CISA, CERT-FR, BSI]
+regulation: [DORA, Cyber Resilience Act, AI Act, eIDAS, SecNumCloud]
+methods: [EBIOS Risk Manager, STRIDE, DREAD, PASTA, OCTAVE, FAIR]
