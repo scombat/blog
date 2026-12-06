@@ -80,6 +80,40 @@ export async function smoke(env = process.env) {
   return failures;
 }
 
+/**
+ * True when every failure only says another version answered. Right after a
+ * deployment change, the edge can still route by the old split and ignore the
+ * version override until the change has propagated (Cloudflare docs, "When
+ * overrides are ignored").
+ */
+export function onlyStaleVersion(failures) {
+  return (
+    failures.length > 0 &&
+    failures.every((f) => f.includes("served by version"))
+  );
+}
+
+/**
+ * Smoke checks after a deployment change: retried while the only failures are
+ * an old version still answering. Any other failure is returned at once.
+ */
+export async function smokeAfterDeploy(
+  env,
+  {
+    attempts = 12,
+    delayMs = 10_000,
+    run = smoke,
+    sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+  } = {},
+) {
+  let failures = await run(env);
+  for (let i = 1; i < attempts && onlyStaleVersion(failures); i++) {
+    await sleep(delayMs);
+    failures = await run(env);
+  }
+  return failures;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const failures = await smoke();
   if (failures.length > 0) {

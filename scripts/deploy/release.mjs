@@ -12,7 +12,7 @@
 import { CANARY, add, decide } from "./canary.mjs";
 import { requireEnv, setOutput, sleep, warn } from "./lib.mjs";
 import { versionMetrics } from "./metrics.mjs";
-import { checks, requestHeaders, smoke } from "./smoke.mjs";
+import { checks, requestHeaders, smoke, smokeAfterDeploy } from "./smoke.mjs";
 import { currentVersions, deployVersions } from "./wrangler.mjs";
 
 const mode = process.argv[2];
@@ -68,7 +68,10 @@ async function production(env) {
   if (previous.length === 0) {
     // First deployment: nothing to compare with or roll back to.
     deployVersions(name, [{ id: candidate, percentage: 100 }], message);
-    const failures = await smoke({ ...env, EXPECT_VERSION: env.VERSION_TAG });
+    const failures = await smokeAfterDeploy({
+      ...env,
+      EXPECT_VERSION: env.VERSION_TAG,
+    });
     if (failures.length > 0)
       throw new Error(
         `First deployment fails its checks:\n- ${failures.join("\n- ")}`,
@@ -94,7 +97,7 @@ async function production(env) {
     VERSION_ID: candidate,
     EXPECT_VERSION: env.VERSION_TAG,
   };
-  let smokeFailures = await smoke(pinned);
+  let smokeFailures = await smokeAfterDeploy(pinned);
   let synthetic = {
     candidate: { requests: 0, errors: 0 },
     current: { requests: 0, errors: 0 },
@@ -134,7 +137,10 @@ async function production(env) {
   }
 
   deployVersions(name, [{ id: candidate, percentage: 100 }], message);
-  const failures = await smoke({ ...env, EXPECT_VERSION: env.VERSION_TAG });
+  const failures = await smokeAfterDeploy({
+    ...env,
+    EXPECT_VERSION: env.VERSION_TAG,
+  });
   if (failures.length > 0) {
     deployVersions(
       name,
