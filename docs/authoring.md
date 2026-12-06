@@ -16,7 +16,7 @@ dossier: supply-chain-logicielle # optional, with episode
 episode: 3
 featured: false # optional: pins the piece in "À la une"
 related: [canary-cloudflare-workers] # optional: "Voir aussi" (falls back to shared tags)
-updated: 2027-01-03 # set by the update flow
+updated: 2027-01-03 # set by pnpm update:content
 changes:
   - date: 2027-01-03
     note: Ajout de la section sur Renovate.
@@ -65,7 +65,7 @@ Types: `note`, `tip`, `warning`, `danger`.
 
 ## Images, tables, quotes
 
-- `![Alt text](./image.png "Caption")`. The alt text is mandatory (checked by `pnpm lint`).
+- `![Alt text](./image.png "Caption")`. The alt text is mandatory (checked by `pnpm check:content`).
 - Tables are zebra-striped. Wrap one in `<div class="grid">` … `</div>` (blank lines around
   the table) to add a grid.
 - Quote attribution: a last paragraph starting with `— `.
@@ -86,7 +86,7 @@ flowchart LR
 ```
 ````
 
-- `accTitle:` is mandatory (accessible title, checked by `pnpm lint`). `:::key` puts a step in
+- `accTitle:` is mandatory (accessible title, checked by `pnpm check:content`). `:::key` puts a step in
   the accent colour.
 - Formulas: `$inline$` and `$$ display $$` (KaTeX). Display equations are numbered.
 
@@ -96,6 +96,68 @@ Terms, product spellings and tags follow the editorial glossary in
 [`packages/glossary`](../packages/glossary/README.md): which term is written in French, which
 English term is kept, how a product is spelled, which English tag matches a French tag. It is
 data (`data/*.yaml`); a change to it goes through a PR like any other editorial decision.
+
+## Content tools
+
+Run from the repository root (`pnpm -w <task>` from a sub-folder). Claude uses the same
+tasks.
+
+| Task                                      | What it does                                                   |
+| ----------------------------------------- | -------------------------------------------------------------- |
+| `pnpm new <format> <slug>`                | Creates the branch `content/<slug>` and the French file, draft |
+| `pnpm check:content [files...]`           | Checks the content (everything, or only the files given)       |
+| `pnpm update:content <file> --note "..."` | Records an update of a published piece (`updated` + note)      |
+
+### `pnpm new`
+
+```bash
+pnpm new articles durcir-un-pipeline-github-actions --title "Durcir un pipeline GitHub Actions"
+pnpm new labs s1d1-boucle-de-rendu --dossier s1d1   # next free episode of the dossier
+pnpm new dossiers supply-chain-logicielle
+```
+
+- `<format>` is a folder of `src/content`: `articles`, `labs`, `notes`, `dossiers`. The slug is
+  kebab-case and becomes the URL.
+- The file is valid against the schema from the start: `draft: true`, today's date, and
+  `TODO(steve)` placeholders for what is not given (`--title`, `--description`).
+- `--dossier <slug>` attaches the piece to an existing dossier; `--episode <n>` picks the
+  position (default: the next free one).
+- The branch starts from `main` (`--from <ref>` to change it). `--no-branch` only creates the
+  file, on the current branch.
+
+### `pnpm check:content`
+
+The single content check: the pre-commit hook runs it on the staged content files, CI runs it
+on the real content and on the test fixtures (`pnpm --filter @blog/site lint`).
+
+Errors block the commit and CI:
+
+- file location (`<format>/<fr|en>/<kebab-slug>.md`), YAML frontmatter, schema (the same
+  schemas as the build, `apps/site/src/schema.ts`);
+- image or `<img>` without alt text, code fence without a language, Mermaid diagram without
+  `accTitle:`;
+- French and English versions in different dossiers or episodes;
+- internal links of the sources: unknown page or file, missing anchor, link from a published
+  piece to a draft, unknown `dossier` or `related` slug;
+- a `TODO(steve)` placeholder left in a published piece.
+
+Warnings never block: heading structure (the title is the page's `h1`, so the body starts at
+`##`, no skipped level, no final period) and internal links without their trailing slash.
+
+With files, only those files are reported, but their links still resolve against all the
+content.
+
+### `pnpm update:content`
+
+```bash
+pnpm update:content apps/site/src/content/articles/fr/durcir-un-pipeline-github-actions.md \
+  --note "Ajout de la section sur Renovate."
+```
+
+Sets `updated` to today (`--date YYYY-MM-DD` to change it) and appends the note to `changes`,
+shown to readers as "mis à jour le" and in "Ce qui a changé". The rest of the frontmatter stays
+as written; running it twice changes nothing. It refuses drafts (edit them freely) and dossiers.
+Only the given file changes: the English version follows with the translation flow.
 
 ## Previewing
 

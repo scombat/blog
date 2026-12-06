@@ -19,7 +19,7 @@ import rehypeCode, {
 import rehypeFigures from "../../src/markdown/rehype-figures.mjs";
 import rehypeHeadingAnchors from "../../src/markdown/rehype-heading-anchors.mjs";
 import { themeSvgText } from "../../src/markdown/mermaid.mjs";
-import { checkMarkdown } from "../../scripts/check-content.mjs";
+import { checkMarkdown } from "../../scripts/content/check.mjs";
 
 async function md(source: string, path = "src/content/articles/fr/x.md") {
   const file = new VFile({ value: source, path });

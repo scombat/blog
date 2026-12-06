@@ -8,4 +8,22 @@
 - **Planned episodes:** `planned` lists their titles; `showPlanned: true` shows them dimmed
   with a violet `# TODO` (off by default).
 - **Status:** `ongoing` (listed in "Dossiers en cours" on the home page) or `done`.
-- **Fields:** `dossiers` in `apps/site/src/content.config.ts`.
+- **New:** `pnpm new dossiers <slug>` (docs/authoring.md).
+
+## Fields
+
+Frontmatter of `apps/site/src/schema.ts` (`dossier`).
+The site unit tests (`pnpm --filter @blog/site test`) check this table against the
+schema.
+
+| Field         | Required | Default   | Meaning                                                            |
+| ------------- | -------- | --------- | ------------------------------------------------------------------ |
+| `title`       | yes      |           | Title of the dossier page.                                         |
+| `description` | yes      |           | Intro shown in lists, feeds and link previews.                     |
+| `date`        | yes      |           | Start date (YYYY-MM-DD).                                           |
+| `highlight`   | no       |           | Words of the title to highlight; no field, no highlight.           |
+| `status`      | no       | `ongoing` | `ongoing` or `done`.                                               |
+| `showPlanned` | no       | `false`   | Shows the planned episodes, dimmed with a `# TODO`.                |
+| `planned`     | no       | `[]`      | Titles of the planned episodes.                                    |
+| `tags`        | no       | `[]`      | Tags.                                                              |
+| `draft`       | no       | `true`    | Hidden from the site while true. Never set to false automatically. |

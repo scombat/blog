@@ -14,6 +14,17 @@ pre-commit:
     hooks-tests:
       glob: ".claude/hooks/*"
       run: pnpm test:hooks
+    content:
+      glob: "apps/site/src/content/**/*.{md,mdx}"
+      run: pnpm check:content {staged_files}
+    content-tools-tests:
+      glob:
+        - "apps/site/scripts/**/*.mjs"
+        - "apps/site/src/schema.ts"
+        - "apps/site/src/content.config.ts"
+        - "apps/site/src/i18n.ts"
+        - "docs/formats/*.md"
+      run: pnpm --filter @blog/site test
     glossary-tests:
       glob: "packages/glossary/**"
       run: pnpm --filter @blog/glossary test
