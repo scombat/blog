@@ -91,6 +91,12 @@ Le dépôt est hébergé sur Github. <!-- expect: Glossary.ProductCase -->
 
 Le dépôt est hébergé sur GitHub, à l'adresse github.com/scombat/blog.
 
+Le plan est appliqué par terraform sur MacOS. <!-- expect: Glossary.ProductCase, Glossary.ProductCase -->
+
+Terraform tourne sur macOS, et la commande `terraform apply` lit terraform.tfstate.
+
+Une dépendance compromise attend dans la queue de la file.
+
 ## Exclusions
 
 La fonction `ton_pipeline` et le bloc ci-dessous ne sont pas de la prose.
