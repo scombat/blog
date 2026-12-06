@@ -736,6 +736,7 @@ d'erreur
 d'état
 d'étranglement
 d'événements
+d'expérience
 d'identification
 d'intégration
 d'interface
@@ -1646,11 +1647,13 @@ Leader
 leaderboard
 leak
 leakage
+learned
 learning
 least
 left
 length
 les
+lessons
 Letter
 level
 LFI
@@ -2675,6 +2678,7 @@ restoration
 restore
 résultat
 retention
+RETEX
 retour
 rétrocompatibilité
 rétropropagation
@@ -2687,6 +2691,7 @@ reversibility
 review
 revue
 reward
+REX
 RFC
 RFI
 rgpd

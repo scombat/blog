@@ -1126,6 +1126,11 @@ operations:
   - fr: astreinte
     en: on-call duty
     rejected: [on-call]
+  - fr: retour d'expérience
+    en: lessons learned
+    rejected: [REX, RETEX]
+    level: reference
+    note: "retour d'expérience : ce qu'un projet ou un incident a appris ; en anglais, « lessons learned », ou une tournure selon le ton (« field notes »). feedback : un retour (d'un lecteur, d'un outil), pas un retour d'expérience"
   - fr: objectif de niveau de service
     en: service level objective
     rejected: [service level objective]
