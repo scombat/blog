@@ -1,5 +1,8 @@
 # Git hooks, run on every machine (with or without Claude).
 # Each command calls a repo task so that local hooks, Claude hooks and CI stay identical.
+# Test commands start with `env -u GIT_INDEX_FILE`: with `git commit -a` (or a path), git
+# gives hooks the index of the commit in progress, and a test that runs git in a temporary
+# repository would write there (scripts/hooks.test.mjs).
 pre-commit:
   parallel: true
   commands:
@@ -16,14 +19,14 @@ pre-commit:
         - ".claude/**"
         - "package.json"
         - "docs/**"
-      run: pnpm test:claude
+      run: env -u GIT_INDEX_FILE pnpm test:claude
     scripts-tests:
       glob:
         - "scripts/**"
         - "CLAUDE.md"
         - ".claude/**"
         - "package.json"
-      run: pnpm test:scripts
+      run: env -u GIT_INDEX_FILE pnpm test:scripts
     content:
       glob: "apps/site/src/content/**/*.{md,mdx}"
       run: pnpm check:content {staged_files}
@@ -37,10 +40,10 @@ pre-commit:
         - "apps/site/src/content.config.ts"
         - "apps/site/src/i18n.ts"
         - "docs/formats/*.md"
-      run: pnpm --filter @blog/site test
+      run: env -u GIT_INDEX_FILE pnpm --filter @blog/site test
     glossary-tests:
       glob: "packages/glossary/**"
-      run: pnpm --filter @blog/glossary test
+      run: env -u GIT_INDEX_FILE pnpm --filter @blog/glossary test
     spelling:
       glob: "apps/site/src/content/**/*.{md,mdx}"
       run: pnpm check:spelling {staged_files}
@@ -53,12 +56,12 @@ pre-commit:
         - "packages/glossary/data/**"
         - ".vale.ini"
         - "cspell.config.yaml"
-      run: pnpm --filter @blog/writing test
+      run: env -u GIT_INDEX_FILE pnpm --filter @blog/writing test
     translate-tests:
       glob:
         - "packages/translate/**"
         - "packages/glossary/data/**"
-      run: pnpm --filter @blog/translate test
+      run: env -u GIT_INDEX_FILE pnpm --filter @blog/translate test
 
 commit-msg:
   commands:
