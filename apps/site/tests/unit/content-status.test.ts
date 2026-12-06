@@ -190,7 +190,21 @@ test("formatStatus: the human report", () => {
         title: "Titre",
         problems: ["translation: missing"],
       },
-      { rel: "notes/en/b.md", draft: false, title: "B", problems: [] },
+      {
+        rel: "notes/en/b.md",
+        locale: "en",
+        draft: false,
+        title: "B",
+        translation: { state: "up-to-date" },
+        problems: [],
+      },
+      {
+        rel: "notes/en/c.md",
+        locale: "en",
+        draft: true,
+        translation: { state: "unstamped" },
+        problems: [],
+      },
     ],
     writing: { spelling: "run", style: "not run" },
     drafts: ["notes/fr/a.md"],
@@ -202,6 +216,9 @@ test("formatStatus: the human report", () => {
   );
   expect(text).toContain(
     'notes/en/b.md "B"\n    - checks pass, translation up to date',
+  );
+  expect(text).toContain(
+    "notes/en/c.md (draft)\n    - checks pass; translation not stamped",
   );
   expect(text).toContain("(style not run: the tool is not installed)");
   expect(text).toContain("Drafts (1): notes/fr/a.md");

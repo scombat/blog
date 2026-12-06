@@ -286,6 +286,22 @@ export async function collectStatus({
   return status;
 }
 
+const STATE_LABELS = {
+  missing: "missing",
+  unstamped: "not stamped",
+  stale: "stale",
+  "up-to-date": "up to date",
+  orphan: "translates nothing",
+};
+
+/** The line of a piece with no problem. An English file still shows its state. */
+function allClear(p) {
+  const state = p.translation?.state;
+  if (p.locale === "en" && state && state !== "up-to-date")
+    return `checks pass; translation ${STATE_LABELS[state] ?? state}`;
+  return "checks pass, translation up to date";
+}
+
 export function formatStatus(status) {
   const lines = [];
   if (status.branches) {
@@ -313,7 +329,7 @@ export function formatStatus(status) {
       if (p.problems.length) {
         for (const problem of p.problems) lines.push(`    - ${problem}`);
       } else {
-        lines.push("    - checks pass, translation up to date");
+        lines.push(`    - ${allClear(p)}`);
       }
     }
     for (const tool of ["spelling", "style"]) {
