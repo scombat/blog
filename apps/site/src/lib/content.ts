@@ -1,5 +1,10 @@
 // Content queries shared by every page. All filtering of drafts happens here.
 import { getCollection, type CollectionEntry } from "astro:content";
+import { tagMap } from "@blog/glossary";
+// Read at build time: the glossary's own loader reads files next to its sources,
+// which a bundled chunk cannot do.
+import tagsYaml from "@blog/glossary/data/tags.yaml?raw";
+import { parse } from "yaml";
 import { FORMATS, sectionPath, type Format, type Locale } from "../i18n";
 import { computeBacklinks, computeRelated, type LinkNode } from "./links";
 import { readingMinutes } from "./reading";
@@ -24,6 +29,9 @@ export type Dossier = {
   data: CollectionEntry<"dossiers">["data"];
   episodes: Piece[];
 };
+
+/** French tag → English tag (packages/glossary/data/tags.yaml). */
+const frToEnTags: Map<string, string> = tagMap({ tags: parse(tagsYaml) });
 
 /** Splits a glob id "fr/my-slug" into its locale and slug. */
 export function splitId(id: string): { locale: Locale; slug: string } {
@@ -120,13 +128,49 @@ export async function relatedOf(piece: Piece): Promise<Piece[]> {
   );
 }
 
-/** Whether the same piece exists in the other language. */
-export async function hasTranslation(piece: Piece): Promise<boolean> {
-  const other: Locale = piece.locale === "fr" ? "en" : "fr";
-  return (await allPieces()).some(
-    (p) =>
-      p.format === piece.format && p.slug === piece.slug && p.locale === other,
-  );
+/**
+ * Path of the same piece in the other language, if it is visible. The English file
+ * names the French piece it translates in `translationOf`; slugs differ.
+ */
+export async function translationPath(
+  piece: Piece,
+): Promise<string | undefined> {
+  const all = await allPieces();
+  const other =
+    piece.locale === "en"
+      ? all.find(
+          (p) =>
+            p.locale === "fr" &&
+            p.format === piece.format &&
+            p.slug === piece.data.translationOf,
+        )
+      : all.find(
+          (p) =>
+            p.locale === "en" &&
+            p.format === piece.format &&
+            p.data.translationOf === piece.slug,
+        );
+  return other?.path;
+}
+
+/** Path of the same dossier in the other language, if it is visible. */
+export async function dossierTranslationPath(
+  dossier: Dossier,
+): Promise<string | undefined> {
+  const other = dossier.locale === "fr" ? "en" : "fr";
+  const list = await dossiers(other);
+  const match =
+    dossier.locale === "en"
+      ? list.find((d) => d.slug === dossier.data.translationOf)
+      : list.find((d) => d.data.translationOf === dossier.slug);
+  return match?.path;
+}
+
+/** The same tag in the other language, through the editorial glossary. */
+export function translateTag(tag: string, to: Locale): string | undefined {
+  if (to === "en") return frToEnTags.get(tag);
+  for (const [fr, en] of frToEnTags) if (en === tag) return fr;
+  return undefined;
 }
 
 /** Tags with their pieces, most used first, then alphabetical. */

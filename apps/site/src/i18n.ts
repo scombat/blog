@@ -33,7 +33,11 @@ export function sectionPath(
 
 export const homePath = (locale: Locale) => `${prefix(locale)}/`;
 
-/** Path of the same page in the other language (same slugs in both languages). */
+/**
+ * Path of the same page in the other language, for pages whose path does not hold
+ * a slug (home, section indexes, legal notice). Pieces and dossiers have their own
+ * English slug: see translationPath in lib/content.ts.
+ */
 export function switchLocalePath(path: string, to: Locale): string {
   const from: Locale = path === "/en" || path.startsWith("/en/") ? "en" : "fr";
   if (from === to) return path;

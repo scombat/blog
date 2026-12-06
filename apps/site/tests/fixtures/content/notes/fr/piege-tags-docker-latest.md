@@ -2,7 +2,7 @@
 title: Le piège des tags Docker « latest »
 description: Un tag mobile ne dit rien de l'image réellement déployée.
 date: 2026-11-14
-tags: [docker, supply-chain]
+tags: [docker, chaine-approvisionnement]
 dossier: supply-chain-logicielle
 episode: 2
 draft: false

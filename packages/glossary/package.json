@@ -2,7 +2,10 @@
   "name": "@blog/glossary",
   "private": true,
   "type": "module",
-  "exports": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./data/*": "./data/*"
+  },
   "scripts": {
     "test": "node --test"
   },

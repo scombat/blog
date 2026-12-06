@@ -27,6 +27,7 @@ It is a professional showcase: correctness and quality come before speed.
 - Design decisions are frozen in `docs/design.md`: change it first, in a PR approved by Steve.
 - Writing syntax is in `docs/authoring.md`; format contracts in `docs/formats/`.
 - Content tools: `pnpm new`, `pnpm check:content`, `pnpm update:content` (`docs/authoring.md`). Schemas live in `apps/site/src/schema.ts`; a field change updates the contract's Fields table (tested).
+- Translation tools: `pnpm translate:status|check|diff|sync|stamp` (`docs/authoring.md`). An English file has its own slug and names its French piece in `translationOf`. Steve reads the whole English text before `pnpm translate:stamp`, at every translation and update.
 - End-to-end tests run against `tests/fixtures/content`, never against the real content.
 - A Markdown plugin change needs `pnpm --filter @blog/site clean`: Astro caches rendered Markdown.
 - Interface text has no vouvoiement. Placeholders Steve must write are marked `TODO(steve)`.

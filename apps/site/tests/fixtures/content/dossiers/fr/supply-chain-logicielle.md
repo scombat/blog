@@ -8,7 +8,7 @@ showPlanned: true
 planned:
   - Signer ses artefacts avec Sigstore
   - "SBOM : ce qu'on en fait vraiment"
-tags: [securite, supply-chain]
+tags: [securite, chaine-approvisionnement]
 draft: false
 ---
 

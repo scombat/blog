@@ -7,13 +7,14 @@
 //     (the same schemas as the build: src/schema.ts);
 //   - images and <img> without alt text, code fences without a language,
 //     Mermaid diagrams without accTitle;
-//   - a French piece and its English translation in different dossiers or episodes;
 //   - internal links of the sources: unknown page or asset, missing anchor, link to a
 //     draft from a published piece, unknown dossier or `related` slug;
 //   - a `TODO(steve)` placeholder left in a published piece.
 // Warnings (never fail): heading structure (the title is the page's h1, so the body
 // starts at ##, no skipped level, no final period), internal link without its
 // trailing slash.
+// What a translation must keep from its French version (dossier, episode, structure)
+// is checked by pnpm translate:check (scripts/translate/).
 //
 // Usage:
 //   pnpm check:content                 every piece of the real content
@@ -338,16 +339,6 @@ export function checkPieces(pieces, targets = pieces, statics = undefined) {
         );
         if (!match)
           errors.push(`related: "${slug}" not found in ${piece.locale}`);
-      }
-      if (piece.locale === "en") {
-        const fr = find(piece.collection, "fr", piece.slug);
-        if (fr?.raw) {
-          for (const key of ["dossier", "episode"]) {
-            if (fr.raw[key] !== data[key]) {
-              errors.push(`"${key}" differs from the French version`);
-            }
-          }
-        }
       }
       if (!isDraft(piece) && piece.source.includes("TODO(steve)")) {
         errors.push("TODO(steve) placeholder left in a published piece");

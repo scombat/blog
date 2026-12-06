@@ -2,7 +2,7 @@
 title: Cartographier ses dépendances
 description: Avant de sécuriser une chaîne d'approvisionnement, il faut savoir de quoi elle est faite.
 date: 2026-11-04
-tags: [securite, supply-chain, sbom]
+tags: [securite, chaine-approvisionnement, sbom]
 dossier: supply-chain-logicielle
 episode: 1
 draft: false
