@@ -66,11 +66,19 @@ export async function ensurePreviewWorkspace(name) {
   const existing = await findWorkspace(name);
   if (existing) return existing;
   const projects = await api(
-    `/organizations/${org()}/projects?filter%5Bnames%5D=${encodeURIComponent(PREVIEW_PROJECT)}`,
+    `/organizations/${org()}/projects?page%5Bsize%5D=100`,
   );
-  const project = projects?.data?.[0];
-  if (!project)
-    throw new Error(`HCP Terraform project not found: ${PREVIEW_PROJECT}`);
+  const project = projects?.data?.find(
+    (p) => p.attributes.name === PREVIEW_PROJECT,
+  );
+  if (!project) {
+    const names = (projects?.data ?? [])
+      .map((p) => p.attributes.name)
+      .join(", ");
+    throw new Error(
+      `HCP Terraform project not found: ${PREVIEW_PROJECT} (projects visible to the token: ${names || "none"})`,
+    );
+  }
   const created = await api(`/organizations/${org()}/workspaces`, {
     method: "POST",
     body: JSON.stringify({

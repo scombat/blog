@@ -1,6 +1,15 @@
 # Cloudflare Access protects every workers.dev address (decided by Steve).
 # Two reusable policies: Steve signs in with a one-time PIN sent to his
-# address, CI presents a service token.
+# address (decided by Steve, rather than his Cloudflare account login), CI
+# presents a service token.
+
+# Login by a code sent by email. An account has at most one such provider.
+resource "cloudflare_zero_trust_access_identity_provider" "otp" {
+  account_id = var.account_id
+  name       = "One-time PIN"
+  type       = "onetimepin"
+  config     = {}
+}
 
 resource "cloudflare_zero_trust_access_service_token" "ci" {
   account_id = var.account_id
@@ -37,6 +46,10 @@ resource "cloudflare_zero_trust_access_application" "workers_dev" {
   session_duration = "24h"
 
   destinations = [{ type = "all_workers" }]
+
+  # Straight to the one-time PIN page (the CI service token bypasses it).
+  allowed_idps              = [cloudflare_zero_trust_access_identity_provider.otp.id]
+  auto_redirect_to_identity = true
 
   policies = [
     { id = cloudflare_zero_trust_access_policy.ci.id, precedence = 1 },

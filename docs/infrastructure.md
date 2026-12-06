@@ -30,15 +30,15 @@ here were made by Steve; change them in a PR he approves.
 
 ## Decisions
 
-| Decision                                                                                                                | Date       |
-| ----------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Cloudflare Workers + static assets, Terraform for the infrastructure, CI for deployments                                | 2026-12-05 |
-| State in HCP Terraform; ephemeral workspace per PR                                                                      | 2026-12-05 |
-| HCP Terraform free plan to start: owners team token in an organization dedicated to the blog; no auto-destroy           | 2026-12-06 |
-| Canary at 10 % for 10 minutes with synthetic traffic; rollback on failed smoke checks, 5xx > 1 % or > 2× current        | 2026-12-05 |
-| Only one Cloudflare token entered by hand (in HCP). Wrangler's token is created and rotated by Terraform, read from HCP | 2026-12-06 |
-| Every workers.dev address (PR environments, production before the zone) is behind Cloudflare Access                     | 2026-12-06 |
-| Nothing kept from the default OVH zone; mail for `contact@` through Cloudflare Email Routing                            | 2026-12-06 |
+| Decision                                                                                                                    | Date       |
+| --------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Cloudflare Workers + static assets, Terraform for the infrastructure, CI for deployments                                    | 2026-12-05 |
+| State in HCP Terraform; ephemeral workspace per PR                                                                          | 2026-12-05 |
+| HCP Terraform free plan to start: owners team token (the organization also holds other projects: accepted); no auto-destroy | 2026-12-06 |
+| Canary at 10 % for 10 minutes with synthetic traffic; rollback on failed smoke checks, 5xx > 1 % or > 2× current            | 2026-12-05 |
+| Only one Cloudflare token entered by hand (in HCP). Wrangler's token is created and rotated by Terraform, read from HCP     | 2026-12-06 |
+| Every workers.dev address (PR environments, production before the zone) is behind Cloudflare Access                         | 2026-12-06 |
+| Nothing kept from the default OVH zone; mail for `contact@` through Cloudflare Email Routing                                | 2026-12-06 |
 
 ## Terraform roots
 
@@ -113,8 +113,10 @@ an issue.
 2. Workers & Pages: open it once so the account has a **workers.dev
    subdomain**.
 3. Zero Trust: open it once and pick a **team name** (free plan is enough).
-   One-time PIN login is on by default.
-4. Manage Account → Account API Tokens → **Create token** `blog-terraform`,
+4. R2: open it once and **enable R2** (free tier). The API refuses to
+   create buckets until then ("Please enable R2 through the Cloudflare
+   Dashboard").
+5. Manage Account → Account API Tokens → **Create token** `blog-terraform`,
    no expiry or a long one, with:
    - Account: Account API Tokens Write, Workers Scripts Write, Workers R2
      Storage Write, Access: Apps and Policies Write, Access: Service Tokens
@@ -125,17 +127,22 @@ an issue.
 
 ### 2. HCP Terraform
 
-1. An organization **dedicated to the blog** (free plan): the CI token
-   reaches the whole organization, so nothing else should live in it.
+1. An organization on the free plan. The `owners` team token reaches the
+   whole organization (Steve's organization also holds other projects;
+   accepted on 2026-12-06): it only lives in this repo's GitHub secrets.
 2. Project `blog` with the workspace **`blog-prod`** (CLI-driven, remote
    execution).
 3. Project **`blog-previews`**, empty: CI creates one workspace per PR in
    it (`scripts/deploy/hcp.mjs`).
-4. Variable set `blog-cloudflare`, applied to both projects:
+4. Organization settings → Variable sets → create `blog-cloudflare`,
+   scope "Apply to specific projects and workspaces" → projects `blog` and
+   `blog-previews`, then **Create variable set** at the bottom of the page
+   (nothing is saved without it):
    - environment variable `CLOUDFLARE_API_TOKEN` = the `blog-terraform`
      token, **sensitive**;
    - Terraform variable `account_id` = the account ID.
-5. Workspace `blog-prod`, Terraform variables, both **sensitive**:
+5. Workspace `blog-prod`, category **Terraform variable** (not
+   environment variable), both **sensitive**:
    `access_email` (address that receives the Access one-time PIN) and
    `contact_forward_to` (mailbox that receives `contact@`).
 6. Organization settings → Teams → `owners` → **team API token** (1-year
@@ -160,7 +167,7 @@ Until step 3 is done, the deployment jobs are skipped. Then run the
 merge any PR: it creates the zone (pending),
 the Worker, the bucket, Access and the CI tokens, then deploys the site to
 `https://blog.<subdomain>.workers.dev`, behind Access. Open it to check:
-Cloudflare sends a PIN to `access_email`.
+Access sends a one-time PIN to `access_email`.
 
 A pending zone is deleted by Cloudflare after 28 days: delegate within
 that time, or the next apply recreates it with new name servers.
