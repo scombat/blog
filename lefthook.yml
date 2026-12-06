@@ -11,9 +11,12 @@ pre-commit:
     terraform-fmt:
       glob: "*.tf"
       run: terraform fmt -check -diff {staged_files}
-    hooks-tests:
-      glob: ".claude/hooks/*"
-      run: pnpm test:hooks
+    claude-tests:
+      glob:
+        - ".claude/**"
+        - "package.json"
+        - "docs/**"
+      run: pnpm test:claude
     content:
       glob: "apps/site/src/content/**/*.{md,mdx}"
       run: pnpm check:content {staged_files}

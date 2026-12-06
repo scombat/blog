@@ -7,12 +7,13 @@
     "node": ">=26"
   },
   "scripts": {
-    "ci": "pnpm format:check && pnpm test:hooks && pnpm test:scripts && turbo run lint typecheck test build test:e2e && pnpm translate:check && pnpm check:spelling && pnpm check:style && pnpm secrets:scan && pnpm infra:check",
+    "ci": "pnpm format:check && pnpm test:claude && pnpm test:scripts && turbo run lint typecheck test build test:e2e && pnpm translate:check && pnpm check:spelling && pnpm check:style && pnpm secrets:scan && pnpm infra:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "new": "node apps/site/scripts/content/new.mjs",
     "check:content": "node apps/site/scripts/content/check.mjs",
     "update:content": "node apps/site/scripts/content/update.mjs",
+    "content:status": "node apps/site/scripts/content/status.mjs",
     "translate:status": "node apps/site/scripts/translate/cli.mjs status",
     "translate:check": "node apps/site/scripts/translate/cli.mjs check",
     "translate:diff": "node apps/site/scripts/translate/cli.mjs diff",
@@ -24,7 +25,7 @@
     "writing:generate": "node packages/writing/bin/generate.mjs",
     "languagetool:start": "node packages/writing/bin/languagetool.mjs start",
     "languagetool:stop": "node packages/writing/bin/languagetool.mjs stop",
-    "test:hooks": "node --test \".claude/hooks/*.test.mjs\"",
+    "test:claude": "node --test \".claude/**/*.test.mjs\"",
     "test:scripts": "node --test \"scripts/**/*.test.mjs\"",
     "secrets:scan": "gitleaks git --redact --no-banner",
     "infra:check": "bash scripts/infra-check.sh",

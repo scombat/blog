@@ -108,6 +108,7 @@ tasks.
 | `pnpm new <format> <slug>`                | Creates the branch `content/<slug>` and the French file, draft |
 | `pnpm check:content [files...]`           | Checks the content (everything, or only the files given)       |
 | `pnpm update:content <file> --note "..."` | Records an update of a published piece (`updated` + note)      |
+| `pnpm content:status [--changed]`         | Where the work stands: branches, changed content, drafts       |
 
 ### `pnpm new`
 
@@ -159,6 +160,26 @@ shown to readers as "mis à jour le" and in "Ce qui a changé". The rest of the 
 as written; running it twice changes nothing. It refuses drafts (edit them freely) and dossiers.
 Only the given file changes: the English version follows with the translation flow (the note
 is translatable, so the English version becomes stale until it is translated and stamped).
+
+### `pnpm content:status`
+
+Where the writing work stands, at any time: the current branch, the `content/*` branches not
+merged into `main`, the content changed on this branch (since the merge base with
+`origin/main`, committed or not) with the state of its checks and translation, and the drafts.
+
+```text
+Branch: content/durcir-un-pipeline-github-actions (compared with origin/main)
+Content branches not merged: content/durcir-un-pipeline-github-actions (local, origin, 2026-12-06)
+Changed on this branch (1):
+  articles/fr/durcir-un-pipeline-github-actions.md (draft) "Durcir un pipeline GitHub Actions"
+    - translation: missing
+Drafts (1): articles/fr/durcir-un-pipeline-github-actions.md
+```
+
+On the changed content it runs `check:content`, the translation state, spelling and the house
+style rules at level error: what the commit would block, plus a translation still to do. It
+never fails: it reports. `--changed` shows only the changed content; `--json` gives the same
+data to the Claude Code hooks.
 
 ## Translating
 
@@ -284,6 +305,33 @@ diff and a table in the job summary. `--warn-only` reports spelling or style wit
 Write normal spaces before `;`, `:`, `!`, `?` and inside `« »`: the site sets the non-breaking
 spaces at build time (narrow before `; ! ?`, normal before `:` and inside the quotes). A missing
 space ("Attention:") is a style warning.
+
+## With Claude Code
+
+The Claude layer (`.claude/`) only triggers the repo tasks above: everything it does, Steve
+can do by hand with the same result. Claude writes only when Steve asks for it.
+
+| Skill or command   | Who starts it | What it does                                                         |
+| ------------------ | ------------- | -------------------------------------------------------------------- |
+| `content-workflow` | Claude        | The writing flow: resume or frame a piece, open it, write, ready     |
+| `editorial-line`   | Claude        | Audience, tone, technical standard, discretion, house style          |
+| `formats`          | Claude        | The format contracts of `docs/formats/`, adding a new format         |
+| `/review-content`  | Steve         | Cold review in a separate context: findings on ten axes, no rewrite  |
+| `/translate`       | Steve         | English translation, structure check, second reading, Steve's review |
+
+`/review-content [file or slug]` reads the piece without the writing conversation and returns
+findings (Bloquant, À améliorer, Détail) with what it could not verify; the text changes only
+for the findings Steve accepts. `/translate [file or slug]` writes the English version, checks
+it, has it read a second time in a separate context, then hands it to Steve, who reads the
+whole English text; `pnpm translate:stamp` runs only after that reading.
+
+Hooks (`.claude/settings.json`, tested by `pnpm test:claude`):
+
+| When                                     | Hook                | What it does                                                                                                   |
+| ---------------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------- |
+| After Claude changes a content file      | `check-content.mjs` | `check:content` errors come back to fix at once; spelling, style and a change of translation state as warnings |
+| Before a change that sets `draft: false` | `guard-draft.mjs`   | Asks Steve to confirm (refused where no prompt can be shown)                                                   |
+| At the end of each Claude turn           | `turn-reminder.mjs` | Shows Steve what `pnpm content:status --changed` still reports; blocks nothing                                 |
 
 ## Previewing
 
