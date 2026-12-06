@@ -129,3 +129,15 @@ test("feeds, sitemap and Open Graph images exist", async ({ request }) => {
   expect(og.status()).toBe(200);
   expect(og.headers()["content-type"]).toContain("image/png");
 });
+
+test("French titles get their no-break spaces, in the page and its metadata", async ({
+  page,
+  request,
+}) => {
+  const path = "/articles/canary-cloudflare-workers/";
+  await page.goto(path);
+  await expect(page.locator("h1")).toContainText("Workers : rollback");
+  await expect(page).toHaveTitle(/Workers : rollback/);
+  const listing = await (await request.get("/articles/")).text();
+  expect(listing).toContain("Workers : rollback");
+});
