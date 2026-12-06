@@ -46,6 +46,29 @@ function namePattern(name) {
 }
 
 /**
+ * A rule whose patterns are compiled on first use: most French terms never occur in
+ * a given text, and a cheap substring test (`hint`) rules them out first.
+ */
+function rule(hint, caseSensitive, fr, en, message) {
+  let compiled;
+  const patterns = () => (compiled ??= { fr: fr(), en: en() });
+  return {
+    hint: caseSensitive ? hint : hint.toLocaleLowerCase("fr"),
+    caseSensitive,
+    get fr() {
+      return patterns().fr;
+    },
+    get en() {
+      return patterns().en;
+    },
+    message,
+  };
+}
+
+/** The shortest prefix every form of a term starts with (its first word). */
+const hintOf = (term) => term.trim().split(/\s+/)[0];
+
+/**
  * The correspondences a translation must keep, computed once per glossary:
  * imposed terms (French → English), kept English terms, product and standard names.
  */
@@ -56,20 +79,30 @@ export function glossaryRules(glossary) {
       continue;
     }
     const en = [entry.en].flat().map(String);
-    rules.push({
-      fr: termPattern(entry.fr, "fr"),
-      en: anyOf(en.map((t) => termPattern(t, "en"))),
-      message: `"${entry.fr}" is translated "${en.join('" or "')}"`,
-    });
+    rules.push(
+      rule(
+        hintOf(entry.fr),
+        false,
+        () => termPattern(entry.fr, "fr"),
+        () => anyOf(en.map((t) => termPattern(t, "en"))),
+        `"${entry.fr}" is translated "${en.join('" or "')}"`,
+      ),
+    );
   }
   for (const kept of keptTerms(glossary)) {
     if (isContextual(glossary, kept.term)) continue;
     const frForms = [kept.term, kept.fr].filter(Boolean);
-    rules.push({
-      fr: anyOf(frForms.map((f) => termPattern(f, "fr"))),
-      en: termPattern(kept.term, "en"),
-      message: `"${kept.term}" stays "${kept.term}"`,
-    });
+    for (const form of frForms) {
+      rules.push(
+        rule(
+          hintOf(form),
+          false,
+          () => termPattern(form, "fr"),
+          () => termPattern(kept.term, "en"),
+          `"${kept.term}" stays "${kept.term}"`,
+        ),
+      );
+    }
   }
   const names = [
     ...Object.values(glossary.products.names).flat(),
@@ -78,24 +111,30 @@ export function glossaryRules(glossary) {
   for (const name of new Set(names)) {
     // Two-letter names collide with units and words ("5 Go").
     if (typeof name !== "string" || name.length < 3) continue;
-    rules.push({
-      fr: namePattern(name),
-      en: namePattern(name),
-      message: `"${name}" keeps its spelling`,
-    });
+    rules.push(
+      rule(
+        name,
+        true,
+        () => namePattern(name),
+        () => namePattern(name),
+        `"${name}" keeps its spelling`,
+      ),
+    );
   }
   return rules;
 }
 
 /** Warnings for the glossary terms of the French prose missing from the English. */
 export function glossaryWarnings(frProse, enProse, rules) {
-  const warnings = [];
-  for (const rule of rules) {
-    if (rule.fr.test(frProse) && !rule.en.test(enProse)) {
-      warnings.push(`glossary: ${rule.message}, not found in the English text`);
+  const lower = frProse.toLocaleLowerCase("fr");
+  const warnings = new Set();
+  for (const r of rules) {
+    if (!(r.caseSensitive ? frProse : lower).includes(r.hint)) continue;
+    if (r.fr.test(frProse) && !r.en.test(enProse)) {
+      warnings.add(`glossary: ${r.message}, not found in the English text`);
     }
   }
-  return warnings;
+  return [...warnings];
 }
 
 /**
