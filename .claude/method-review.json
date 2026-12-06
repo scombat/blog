@@ -3,7 +3,7 @@
   "files": {
     ".claude/hooks/check-content.mjs": "8e935c6918220386",
     ".claude/hooks/check-content.test.mjs": "5c4453875d766037",
-    ".claude/hooks/guard-bash.mjs": "61668fe902a09c63",
+    ".claude/hooks/guard-bash.mjs": "f011a3435452cf7c",
     ".claude/hooks/guard-bash.test.mjs": "a32b13572821bc17",
     ".claude/hooks/guard-draft.mjs": "5e59ec68affcbf9d",
     ".claude/hooks/guard-draft.test.mjs": "e4971260378d364c",
@@ -22,6 +22,6 @@
     ".claude/skills/translate/SKILL.md": "252dc7afb1d8264f",
     ".claude/skills/translate/second-reading.md": "191ce223054543e6",
     ".claude/structure.test.mjs": "174e2c49d37647ef",
-    "CLAUDE.md": "5cba57dd49b3aaeb"
+    "CLAUDE.md": "bfd589c6ab44bf4f"
   }
 }

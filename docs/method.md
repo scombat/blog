@@ -52,3 +52,13 @@ Both are described for Claude in the skill `method` (`.claude/skills/method/SKIL
   only).
 - The record is committed in the pull request of the review, or of the method change it
   reviews.
+
+## Where the Claude Code hooks run
+
+The hooks of `.claude/settings.json` (session start, command guard, content checks, the
+question before `draft: false`, method change) run in Claude Code sessions on Steve's
+machine, in project threads run on his computer through Remote Control, and in ordinary
+cloud sessions with this repository alone. Cloud threads of a Claude project do not run them,
+nor the permission rules of `settings.json`; they do load `CLAUDE.md` and the skills
+([Claude Code docs](https://code.claude.com/docs/en/claude-projects.md#what-threads-pick-up-from-your-repositories)).
+The repo tasks, the git hooks (Lefthook) and CI hold the same checks everywhere.
