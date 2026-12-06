@@ -15,6 +15,12 @@ gh api -X PATCH "repos/$REPO" --silent \
   -F allow_auto_merge=true -F delete_branch_on_merge=true -F allow_update_branch=true \
   -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=BLANK
 
+actual="$(gh api "repos/$REPO" --jq '.squash_merge_commit_title + " " + .squash_merge_commit_message')"
+if [ "$actual" != "PR_TITLE BLANK" ]; then
+  echo "Squash commit settings not applied (got: $actual). Is this checkout up to date with main?" >&2
+  exit 1
+fi
+
 echo "Secret scanning and push protection"
 gh api -X PATCH "repos/$REPO" --silent --input - <<'JSON'
 {"security_and_analysis":{"secret_scanning":{"status":"enabled"},"secret_scanning_push_protection":{"status":"enabled"}}}

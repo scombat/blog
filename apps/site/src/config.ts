@@ -9,19 +9,13 @@ export const SITE = {
   repo: "https://github.com/scombat/blog",
 };
 
-/**
- * Roles typed in a loop under `steve@combat:~$`.
- * TODO(steve): final wording to write together (placeholder from the validated mock-up).
- */
+/** Roles typed in a loop under `steve@combat:~$` (chosen by Steve on 2026-12-06). */
 export const ROLES: Record<Locale, readonly string[]> = {
-  fr: ["architecte DevSecOps", "cloud", "sécurité", "IA"],
-  en: ["DevSecOps architect", "cloud", "security", "AI"],
+  fr: ["architecte DevSecOps", "cloud & sécurité", "IA appliquée"],
+  en: ["DevSecOps architect", "cloud & security", "applied AI"],
 };
 
-/**
- * Home page title and intro.
- * TODO(steve): final wording to write together (placeholder from the validated mock-up).
- */
+/** Home page title and intro (written by Steve on 2026-12-06). */
 export const HOME: Record<
   Locale,
   { title: string; highlight: string; intro: string }
@@ -30,13 +24,12 @@ export const HOME: Record<
     title: "Infrastructure, sécurité, IA.",
     highlight: "IA",
     intro:
-      "Notes de terrain d'un architecte DevSecOps : infrastructure, sécurité, IA, et tout ce qui se casse entre les trois. Code et infrastructure du site en accès libre.",
+      "Des articles, mes notes et des labs sur le cloud, la sécurité et l'IA.",
   },
   en: {
     title: "Infrastructure, security, AI.",
     highlight: "AI",
-    intro:
-      "Field notes from a DevSecOps architect: infrastructure, security, AI, and everything that breaks in between. The site's code and infrastructure are open.",
+    intro: "Articles, my notes and labs on cloud, security and AI.",
   },
 };
 
