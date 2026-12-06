@@ -30,15 +30,15 @@ here were made by Steve; change them in a PR he approves.
 
 ## Decisions
 
-| Decision                                                                                                                | Date       |
-| ----------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Cloudflare Workers + static assets, Terraform for the infrastructure, CI for deployments                                | 2026-12-05 |
-| State in HCP Terraform; ephemeral workspace per PR                                                                      | 2026-12-05 |
-| HCP Terraform free plan to start: owners team token in an organization dedicated to the blog; no auto-destroy           | 2026-12-06 |
-| Canary at 10 % for 10 minutes with synthetic traffic; rollback on failed smoke checks, 5xx > 1 % or > 2× current        | 2026-12-05 |
-| Only one Cloudflare token entered by hand (in HCP). Wrangler's token is created and rotated by Terraform, read from HCP | 2026-12-06 |
-| Every workers.dev address (PR environments, production before the zone) is behind Cloudflare Access                     | 2026-12-06 |
-| Nothing kept from the default OVH zone; mail for `contact@` through Cloudflare Email Routing                            | 2026-12-06 |
+| Decision                                                                                                                    | Date       |
+| --------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Cloudflare Workers + static assets, Terraform for the infrastructure, CI for deployments                                    | 2026-12-05 |
+| State in HCP Terraform; ephemeral workspace per PR                                                                          | 2026-12-05 |
+| HCP Terraform free plan to start: owners team token (the organization also holds other projects: accepted); no auto-destroy | 2026-12-06 |
+| Canary at 10 % for 10 minutes with synthetic traffic; rollback on failed smoke checks, 5xx > 1 % or > 2× current            | 2026-12-05 |
+| Only one Cloudflare token entered by hand (in HCP). Wrangler's token is created and rotated by Terraform, read from HCP     | 2026-12-06 |
+| Every workers.dev address (PR environments, production before the zone) is behind Cloudflare Access                         | 2026-12-06 |
+| Nothing kept from the default OVH zone; mail for `contact@` through Cloudflare Email Routing                                | 2026-12-06 |
 
 ## Terraform roots
 
@@ -127,8 +127,9 @@ an issue.
 
 ### 2. HCP Terraform
 
-1. An organization **dedicated to the blog** (free plan): the CI token
-   reaches the whole organization, so nothing else should live in it.
+1. An organization on the free plan. The `owners` team token reaches the
+   whole organization (Steve's organization also holds other projects;
+   accepted on 2026-12-06): it only lives in this repo's GitHub secrets.
 2. Project `blog` with the workspace **`blog-prod`** (CLI-driven, remote
    execution).
 3. Project **`blog-previews`**, empty: CI creates one workspace per PR in
