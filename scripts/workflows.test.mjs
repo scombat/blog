@@ -51,3 +51,28 @@ test("pr-title re-runs when a PR title is edited", () => {
   assert.match(text, /types:\s*\[[^\]]*\bedited\b[^\]]*\]/);
   assert.match(text, /^  pr-title:$/m);
 });
+
+// Incident of 2026-12-06: the browser install failed on a package source that was out
+// of reach for a moment. The task retries; a workflow that calls Playwright directly
+// would lose that.
+test("workflows install the browsers through the task that retries", () => {
+  const scripts = JSON.parse(
+    readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+  ).scripts;
+  assert.equal(
+    scripts["browsers:install"],
+    "node scripts/browsers-install.mjs",
+  );
+  for (const file of workflows) {
+    const text = readFileSync(new URL(file, dir), "utf8");
+    assert.doesNotMatch(
+      text,
+      /playwright\s+install/,
+      `${file}: use "pnpm browsers:install"`,
+    );
+  }
+  assert.match(
+    readFileSync(new URL("ci.yml", dir), "utf8"),
+    /run: pnpm browsers:install/,
+  );
+});
