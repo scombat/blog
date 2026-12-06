@@ -7,4 +7,25 @@
 - **Page:** same template as an article. A lab usually belongs to a dossier (`dossier` and
   `episode`), which adds the episode tree at the top and previous/next cards at the bottom.
 - **Feed:** `/labs/rss.xml`, plus the global feed and the tag feeds.
-- **Fields:** the shared fields of `apps/site/src/content.config.ts` (`entry`).
+- **New:** `pnpm new labs <slug>` (docs/authoring.md).
+
+## Fields
+
+Frontmatter of `apps/site/src/schema.ts` (`entry`, shared by articles, labs and notes).
+The site unit tests (`pnpm --filter @blog/site test`) check this table against the
+schema.
+
+| Field         | Required | Default | Meaning                                                            |
+| ------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `title`       | yes      |         | Title of the page.                                                 |
+| `description` | yes      |         | Summary shown in lists, feeds and link previews.                   |
+| `date`        | yes      |         | Publication date (YYYY-MM-DD).                                     |
+| `updated`     | no       |         | Date of the last update, set by `pnpm update:content`.             |
+| `changes`     | no       | `[]`    | Update notes (`date`, `note`), set by `pnpm update:content`.       |
+| `tags`        | no       | `[]`    | Kebab-case tags.                                                   |
+| `dossier`     | no       |         | Slug of the dossier the piece belongs to (with `episode`).         |
+| `episode`     | no       |         | Position in the dossier (with `dossier`).                          |
+| `highlight`   | no       |         | Words of the title to highlight; no field, no highlight.           |
+| `featured`    | no       | `false` | Pins the piece in the home page "À la une" card.                   |
+| `related`     | no       | `[]`    | "Voir aussi" slugs, any format; falls back to shared tags.         |
+| `draft`       | no       | `true`  | Hidden from the site while true. Never set to false automatically. |
