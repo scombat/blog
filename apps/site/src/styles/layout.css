@@ -219,10 +219,16 @@ main {
   padding: 0;
   list-style: none;
 }
+.socials li {
+  display: flex;
+}
+/* Every icon, the "malt" wordmark included, sits in the same 18px box. */
 .socials a {
   color: var(--text-3);
   text-decoration: none;
   display: inline-flex;
+  align-items: center;
+  height: 18px;
 }
 .socials a:hover {
   color: var(--accent);
@@ -231,6 +237,7 @@ main {
   font-weight: 800;
   font-size: 0.95rem;
   letter-spacing: -0.02em;
+  line-height: 1;
 }
 @media (max-width: 560px) {
   .site-footer .wrap {

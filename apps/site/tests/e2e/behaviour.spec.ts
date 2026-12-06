@@ -138,3 +138,20 @@ test("episode cards take at most a third of the width (half on phones) @mobile",
     width < 640 ? 0.5 : 0.34,
   );
 });
+
+test("footer social links share one vertical centre", async ({ page }) => {
+  await page.goto("/");
+  const boxes = await page.locator(".socials a").evaluateAll((links) =>
+    links
+      .map((a) => a.getBoundingClientRect())
+      .map((r) => ({
+        height: r.height,
+        centre: r.top + r.height / 2,
+      })),
+  );
+  expect(boxes.length).toBeGreaterThan(1);
+  for (const box of boxes) {
+    expect(box.height).toBe(18);
+    expect(Math.abs(box.centre - boxes[0]!.centre)).toBeLessThanOrEqual(0.5);
+  }
+});
