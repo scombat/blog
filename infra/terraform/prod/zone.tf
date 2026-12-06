@@ -87,17 +87,12 @@ resource "cloudflare_dns_record" "caa" {
 
 # --- Email: contact@ forwarded by Email Routing -------------------------------
 
+# Enabling Email Routing also adds and locks the MX and SPF records of the
+# apex. cloudflare_email_routing_dns is only for subdomains: the API rejects
+# the apex with "must be a subdomains of" (error 2007).
 resource "cloudflare_email_routing_settings" "site" {
   count   = local.zone_count
   zone_id = local.zone_id
-}
-
-# MX and SPF records required by Email Routing.
-resource "cloudflare_email_routing_dns" "site" {
-  count      = local.zone_count
-  zone_id    = local.zone_id
-  name       = var.domain
-  depends_on = [cloudflare_email_routing_settings.site]
 }
 
 # Cloudflare sends a verification email to this address on creation:
@@ -122,7 +117,7 @@ resource "cloudflare_email_routing_rule" "contact" {
     type  = "forward"
     value = [cloudflare_email_routing_address.owner[0].email]
   }]
-  depends_on = [cloudflare_email_routing_dns.site]
+  depends_on = [cloudflare_email_routing_settings.site]
 }
 
 # Nothing ever sends mail as @stevecombat.fr: receivers must reject spoofs.
