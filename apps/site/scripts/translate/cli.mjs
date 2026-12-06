@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // pnpm translate:<command> — the translation tools (docs/authoring.md).
 //
-//   pnpm translate:status [files...]        state of the English version of each piece
-//   pnpm translate:check [files...]         the same, as a check: run by the pre-commit
+//   pnpm translate:status [pieces...]       state of the English version of each piece
+//   pnpm translate:check [pieces...]        the same, as a check: run by the pre-commit
 //                                           hook and CI; fails on errors
 //   pnpm translate:diff <piece>             what changed in French since the translation
 //   pnpm translate:sync <piece> [--slug s]  creates the English file (with --slug), or
@@ -10,7 +10,9 @@
 //   pnpm translate:stamp <piece>            syncs, checks the structure, then records
 //                                           that the English version matches the French
 //
-// <piece>: a French or English content file, or a slug. Option --root <dir> changes the
+// <piece>: a French or English content file, a slug, or <format>/<slug> as
+// translate:status prints it. A name that matches no piece is an error in every command:
+// a check never passes because it checked nothing. Option --root <dir> changes the
 // content folder (tests).
 //
 // Severity (decision 1 of the writing method): a missing, unstamped or stale English
@@ -18,7 +20,7 @@
 // inconsistent one (pairing, copied fields, structure of an up-to-date translation,
 // English published without French) is always an error. Glossary findings are warnings.
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import {
   compareStructure,
   findSourceVersion,
@@ -54,9 +56,23 @@ export function parseArgs(argv) {
 const display = (file) =>
   relative(process.env["INIT_CWD"] ?? process.cwd(), file);
 
-/** The French piece a command argument names: a French or English file, or a slug. */
-export function findPiece(pairs, target) {
-  const file = userPath(target);
+/**
+ * Where a command argument points as a file: relative to where the command was typed,
+ * or to the content folder (notes/fr/a.md, as the messages print it).
+ */
+function targetFile(target, root) {
+  const typed = userPath(target);
+  if (existsSync(typed) || !root) return typed;
+  const inContent = join(root, target);
+  return existsSync(inContent) ? inContent : typed;
+}
+
+/**
+ * The French piece a command argument names: a French or English file, a slug, or
+ * <format>/<slug> as translate:status prints it.
+ */
+export function findPiece(pairs, target, root) {
+  const file = targetFile(target, root);
   if (existsSync(file)) {
     const fr = pairs.fr.find((p) => p.file === file);
     if (fr) return fr;
@@ -72,13 +88,23 @@ export function findPiece(pairs, target) {
     }
     throw new Error(`${display(file)} is not a piece of content`);
   }
-  const matches = new Set([
-    ...pairs.fr.filter((p) => p.slug === target),
-    ...pairs.en
-      .filter((p) => p.slug === target && pairs.frOf.has(p))
-      .map((p) => pairs.frOf.get(p)),
-  ]);
-  if (matches.size === 0) throw new Error(`no piece with the slug "${target}"`);
+  const named = (is) =>
+    new Set([
+      ...pairs.fr.filter(is),
+      ...pairs.en
+        .filter((p) => is(p) && pairs.frOf.has(p))
+        .map((p) => pairs.frOf.get(p)),
+    ]);
+  let matches = named((p) => p.slug === target);
+  const [, collection, slug] = /^([^/]+)\/([^/]+)$/.exec(target) ?? [];
+  if (matches.size === 0 && slug) {
+    matches = named((p) => p.collection === collection && p.slug === slug);
+  }
+  if (matches.size === 0) {
+    throw new Error(
+      `no piece named "${target}": give a slug, <format>/<slug> or a content file`,
+    );
+  }
   if (matches.size > 1) {
     throw new Error(
       `"${target}" names several pieces, give the file: ${[...matches].map((p) => p.rel).join(", ")}`,
@@ -98,12 +124,25 @@ const STATES = {
   orphan: "translates nothing",
 };
 
-/** Results that concern the given files (French or English), or all of them. */
-function select(results, files) {
-  if (!files.length) return results;
-  return results.filter(
-    (r) => files.includes(r.fr?.file) || files.includes(r.en?.file),
+/**
+ * Results that concern the given pieces, or all of them. A Markdown path in the content
+ * folder selects its piece and is skipped when it is none: Lefthook gives every staged
+ * content file, and a deleted one no longer exists. Anything else is a name or a
+ * mistyped path, and throws when it matches nothing.
+ */
+export function select(results, pairs, targets, root) {
+  if (!targets.length) return results;
+  const files = new Set(
+    targets.map((target) => {
+      if (!/\.mdx?$/.test(target)) return findPiece(pairs, target, root).file;
+      const file = targetFile(target, root);
+      if (!existsSync(file) && !file.startsWith(root + sep)) {
+        throw new Error(`no such file: ${target}`);
+      }
+      return file;
+    }),
   );
+  return results.filter((r) => files.has(r.fr?.file) || files.has(r.en?.file));
 }
 
 function report(results) {
@@ -127,8 +166,7 @@ async function main() {
   const { results, pairs, ctx } = evaluate(pieces, root);
 
   if (command === "status" || command === "check") {
-    const files = options.targets.map(userPath);
-    const chosen = select(results, files);
+    const chosen = select(results, pairs, options.targets, root);
     if (command === "status") {
       for (const r of chosen) {
         const name = r.fr
@@ -151,7 +189,7 @@ async function main() {
   if (options.targets.length !== 1) {
     throw new Error(`usage: pnpm translate:${command} <piece>`);
   }
-  const fr = findPiece(pairs, options.targets[0]);
+  const fr = findPiece(pairs, options.targets[0], root);
   const result = results.find((r) => r.fr === fr);
   const en = result?.en;
 
@@ -202,11 +240,14 @@ async function main() {
       );
       return;
     }
+    // Paths as git gives them: the folder may be reached through a symlink (macOS
+    // /tmp and /var), and the top level git prints is then not a prefix of the file.
     const git = gitIn(dirname(fr.file));
     const top = git(["rev-parse", "--show-toplevel"]).trim();
+    const prefix = git(["rev-parse", "--show-prefix"]).trim();
     const version = findSourceVersion({
       git: gitIn(top),
-      file: relative(top, fr.file),
+      file: `${prefix}${basename(fr.file)}`,
       collection: fr.collection,
       hash: stamped,
       current: fr.source,

@@ -193,6 +193,12 @@ describe("check:content", () => {
       );
     expect(run(join(dir, "notes/fr/ok.md"))).toMatch(/0 error\(s\), 1 warning/);
     expect(() => run()).toThrow(/broken internal link/);
+    // A check never passes because it checked nothing: a slug is not a file.
+    expect(() => run(join(dir, "ok"))).toThrow(/no such file/);
+    // A deleted content file staged in a commit: nothing to check.
+    expect(run(join(dir, "notes/fr/deleted.md"))).toMatch(
+      /0 piece\(s\) checked/,
+    );
   });
 });
 

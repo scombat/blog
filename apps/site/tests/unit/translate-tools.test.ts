@@ -339,4 +339,34 @@ describe("the commands", { timeout: 60_000 }, () => {
     run(dir, "stamp", "a-en");
     expect(run(dir, "check")).toMatch(/0 error\(s\)/);
   });
+
+  test("every command takes the same names, and an unknown name fails", () => {
+    const dir = root({
+      "notes/fr/a.md": piece("draft: false"),
+      "notes/en/a-en.md": english("translationOf: a\ndraft: false"),
+    });
+    // <format>/<slug>, as translate:status prints it.
+    expect(run(dir, "stamp", "notes/a")).toMatch(/stamped against/);
+    const names = [
+      "a",
+      "a-en",
+      "notes/a",
+      "notes/fr/a.md",
+      join(dir, "notes/en/a-en.md"),
+    ];
+    for (const name of names) {
+      expect(run(dir, "status", name)).toMatch(/notes\/a → a-en: up to date/);
+      expect(run(dir, "check", name)).toMatch(/1 piece\(s\): 0 error\(s\)/);
+      expect(run(dir, "stamp", name)).toMatch(/already stamped/);
+    }
+    // A check never passes because it checked nothing.
+    for (const command of ["status", "check", "diff", "stamp"]) {
+      expect(fails(dir, command, "notes/nope")).toMatch(
+        /no piece named "notes\/nope"/,
+      );
+    }
+    expect(fails(dir, "check", "../elsewhere.md")).toMatch(/no such file/);
+    // A deleted content file staged in a commit: nothing to check.
+    expect(run(dir, "check", "notes/fr/deleted.md")).toMatch(/0 piece\(s\)/);
+  });
 });
