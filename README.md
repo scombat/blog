@@ -18,7 +18,7 @@ lefthook install
 | ----------------------- | ------------------------------------------------------- |
 | `pnpm run ci`           | Runs the whole CI locally                               |
 | `pnpm format`           | Formats the repo with Prettier                          |
-| `pnpm test:hooks`       | Tests the Claude Code hooks                             |
+| `pnpm test:claude`      | Tests the Claude Code hooks and skills                  |
 | `pnpm test:scripts`     | Tests the repo scripts (deployment, workflows)          |
 | `pnpm secrets:scan`     | Scans the git history for secrets                       |
 | `pnpm infra:check`      | Checks format and validates every Terraform root        |
