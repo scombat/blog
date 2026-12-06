@@ -1,0 +1,95 @@
+// After a merge on main, finds the site build of the merged PR so that
+// exactly what was tested is deployed (validated flow "merge on main").
+// main only accepts squash merges of PRs rebased on main, so the merge
+// commit and the PR head have the same tree; this is checked, and the build
+// is never reused when they differ.
+//
+//   GITHUB_TOKEN=... GITHUB_REPOSITORY=scombat/blog GITHUB_SHA=<sha> \
+//     node scripts/deploy/find-artifact.mjs
+import { requireEnv, setOutput } from "./lib.mjs";
+
+export const ARTIFACT = "site-dist";
+
+async function github(path) {
+  const { GITHUB_TOKEN, GITHUB_REPOSITORY } = requireEnv(
+    "GITHUB_TOKEN",
+    "GITHUB_REPOSITORY",
+  );
+  const response = await fetch(
+    `https://api.github.com/repos/${GITHUB_REPOSITORY}${path}`,
+    {
+      headers: {
+        Authorization: `Bearer ${GITHUB_TOKEN}`,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+    },
+  );
+  if (!response.ok) throw new Error(`GitHub ${path}: ${response.status}`);
+  return response.json();
+}
+
+/** Picks the merged PR whose squash produced this commit. */
+export function mergedPull(pulls, sha) {
+  return pulls.find((p) => p.merged_at && p.merge_commit_sha === sha) ?? null;
+}
+
+/** Latest successful CI run of the PR head that still has the build. */
+export function pickRun(runs, headSha) {
+  return (
+    runs
+      .filter(
+        (r) =>
+          r.head_sha === headSha &&
+          r.conclusion === "success" &&
+          r.event === "pull_request",
+      )
+      .sort((a, b) => b.run_number - a.run_number)[0] ?? null
+  );
+}
+
+async function main() {
+  const { GITHUB_SHA } = requireEnv("GITHUB_SHA");
+  const pull = mergedPull(
+    await github(`/commits/${GITHUB_SHA}/pulls`),
+    GITHUB_SHA,
+  );
+  if (!pull) throw new Error(`No merged PR produced ${GITHUB_SHA}.`);
+
+  const [merge, head] = await Promise.all([
+    github(`/git/commits/${GITHUB_SHA}`),
+    github(`/git/commits/${pull.head.sha}`),
+  ]);
+  if (merge.tree.sha !== head.tree.sha) {
+    throw new Error(
+      `PR #${pull.number} head ${pull.head.sha} and ${GITHUB_SHA} differ: refusing to reuse its build.`,
+    );
+  }
+
+  const { workflow_runs: runs } = await github(
+    `/actions/workflows/ci.yml/runs?head_sha=${pull.head.sha}&status=success&per_page=100`,
+  );
+  const run = pickRun(runs, pull.head.sha);
+  if (!run)
+    throw new Error(
+      `No successful CI run for PR #${pull.number} at ${pull.head.sha}.`,
+    );
+
+  const { artifacts } = await github(
+    `/actions/runs/${run.id}/artifacts?name=${ARTIFACT}`,
+  );
+  if (!artifacts.some((a) => a.name === ARTIFACT && !a.expired)) {
+    throw new Error(`CI run ${run.id} has no ${ARTIFACT} artifact.`);
+  }
+
+  setOutput("run_id", String(run.id));
+  setOutput("pr_number", String(pull.number));
+  setOutput("pr_title", pull.title.replace(/[\r\n]/g, " "));
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((error) => {
+    console.error(error.message);
+    process.exit(1);
+  });
+}

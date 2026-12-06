@@ -20,7 +20,7 @@ It is a professional showcase: correctness and quality come before speed.
 
 - pnpm workspaces + Turborepo: `apps/` (the Astro site), `workers/` (Cloudflare Workers), `packages/` (shared code), `infra/terraform/` (infrastructure).
 - Tool versions are pinned in `.mise.toml`, shared by laptops, cloud sessions and CI.
-- `pnpm ci` runs the whole CI locally. Workflows only call repo tasks, so `pnpm ci` locally is the CI.
+- `pnpm run ci` runs the whole CI locally. Workflows only call repo tasks, so `pnpm run ci` locally is the CI. Always `pnpm run <task>` for a task whose name is also a pnpm command (`ci`, `install`, ...): `pnpm ci` is pnpm's clean install and runs no check.
 
 ## Site (`apps/site`)
 
@@ -40,7 +40,7 @@ It is a professional showcase: correctness and quality come before speed.
 
 ## Infrastructure and secrets
 
-- Terraform owns the infrastructure (state in HCP Terraform). Wrangler, from CI only, owns Worker versions and gradual deployment.
+- Terraform owns the infrastructure (state in HCP Terraform). Wrangler, from CI only, owns Worker versions and gradual deployment. Details and decisions: `docs/infrastructure.md`.
 - No deployment, `terraform apply` or secret from a Claude session: everything is deployed by CI. `.claude/hooks/guard-bash.mjs` enforces it.
 - Secrets never enter the repo. Gitleaks runs on every commit and in CI.
 

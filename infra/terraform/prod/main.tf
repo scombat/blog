@@ -15,6 +15,14 @@ resource "cloudflare_worker" "site" {
   observability = {
     enabled = true
   }
+
+  # Before the zone is active, the site is reached on workers.dev, behind
+  # Cloudflare Access. Once stevecombat.fr serves it, workers.dev is closed
+  # so the site has a single public address.
+  subdomain = {
+    enabled          = !var.zone_active
+    previews_enabled = false
+  }
 }
 
 resource "cloudflare_r2_bucket" "media" {

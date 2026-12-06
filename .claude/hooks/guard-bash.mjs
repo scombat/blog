@@ -19,6 +19,12 @@ export const rules = [
     reason: "Worker secrets are managed by Terraform.",
   },
   {
+    // The deployment scripts wrap Terraform and Wrangler: same rule.
+    pattern:
+      /\bdeploy:(infra|credentials|upload|release)\b|scripts\/deploy\/(infra|credentials|upload|release)\.mjs/,
+    reason: "Deployments only run in CI.",
+  },
+  {
     pattern: /\bterraform\b.*\b(apply|destroy|import)\b/,
     reason: "Infrastructure changes only run in CI.",
   },
