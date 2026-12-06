@@ -15,6 +15,7 @@ import {
   type SearchDoc,
 } from "../../src/lib/search";
 import { sectionPath, switchLocalePath } from "../../src/i18n";
+import { withTypography } from "../../src/lib/typography";
 
 describe("treeLines", () => {
   it("gives └── to the last visible item, even when later items are hidden", () => {
@@ -179,5 +180,29 @@ describe("i18n paths", () => {
     expect(switchLocalePath("/mentions-legales/", "en")).toBe(
       "/en/legal-notice/",
     );
+  });
+});
+
+describe("withTypography", () => {
+  const data = {
+    title: "Pourquoi ? La réponse : oui",
+    description: "« Court » et précis !",
+    highlight: "Pourquoi ?",
+    changes: [{ date: new Date(0), note: "Ajout : une section" }],
+    planned: ["Épisode 2 : le son"],
+    tags: ["securite"],
+  };
+  it("sets the French no-break spaces in every prose field", () => {
+    const fr = withTypography(data, "fr");
+    expect(fr.title).toBe("Pourquoi\u202f? La réponse\u00a0: oui");
+    expect(fr.description).toBe("«\u00a0Court\u00a0» et précis\u202f!");
+    expect(fr.title).toContain(fr.highlight);
+    expect(fr.changes[0]?.note).toBe("Ajout\u00a0: une section");
+    expect(fr.planned[0]).toBe("Épisode 2\u00a0: le son");
+    expect(fr.tags).toEqual(["securite"]);
+    expect(data.title).toBe("Pourquoi ? La réponse : oui");
+  });
+  it("leaves English untouched", () => {
+    expect(withTypography(data, "en")).toBe(data);
   });
 });

@@ -8,6 +8,7 @@ import { parse } from "yaml";
 import { FORMATS, sectionPath, type Format, type Locale } from "../i18n";
 import { computeBacklinks, computeRelated, type LinkNode } from "./links";
 import { readingMinutes } from "./reading";
+import { withTypography } from "./typography";
 
 /** Drafts are visible only in `astro dev` and in the `build:drafts` preview. */
 export const SHOW_DRAFTS =
@@ -66,7 +67,7 @@ export function allPieces(): Promise<Piece[]> {
             date: entry.data.date,
             body,
             entry,
-            data: entry.data,
+            data: withTypography(entry.data, locale),
             minutes: readingMinutes(body),
           };
         });
@@ -98,7 +99,7 @@ export async function dossiers(locale: Locale): Promise<Dossier[]> {
       locale: d.locale,
       path: sectionPath("dossiers", d.locale, d.slug),
       entry: d.entry,
-      data: d.entry.data,
+      data: withTypography(d.entry.data, d.locale),
       episodes: all
         .filter((p) => p.data.dossier === d.slug)
         .sort((a, b) => (a.data.episode ?? 0) - (b.data.episode ?? 0)),

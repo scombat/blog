@@ -74,7 +74,13 @@ function titleNodes(
   size: number,
 ): Node[] {
   const parts = splitHighlight(title, highlight);
-  const words = (s: string) => s.split(/(\s+)/).filter((w) => w.trim());
+  // Words split on normal spaces only: a no-break space keeps "Pourquoi ?" together.
+  // Inter has no narrow no-break space glyph (U+202F): a no-break space stands in.
+  const words = (s: string) =>
+    s
+      .replace(/\u202f/g, "\u00a0")
+      .split(/([ \t\r\n]+)/)
+      .filter((w) => w.trim());
   const plain = (w: string) => el("span", { marginRight: size * 0.26 }, w);
   const marked = (w: string) =>
     el(
