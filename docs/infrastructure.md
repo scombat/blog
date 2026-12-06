@@ -33,7 +33,8 @@ here were made by Steve; change them in a PR he approves.
 | Decision                                                                                                                | Date       |
 | ----------------------------------------------------------------------------------------------------------------------- | ---------- |
 | Cloudflare Workers + static assets, Terraform for the infrastructure, CI for deployments                                | 2026-12-05 |
-| State in HCP Terraform; ephemeral workspace per PR (Standard plan, auto-destroy)                                        | 2026-12-05 |
+| State in HCP Terraform; ephemeral workspace per PR                                                                      | 2026-12-05 |
+| HCP Terraform free plan to start: owners team token in an organization dedicated to the blog; no auto-destroy           | 2026-12-06 |
 | Canary at 10 % for 10 minutes with synthetic traffic; rollback on failed smoke checks, 5xx > 1 % or > 2× current        | 2026-12-05 |
 | Only one Cloudflare token entered by hand (in HCP). Wrangler's token is created and rotated by Terraform, read from HCP | 2026-12-06 |
 | Every workers.dev address (PR environments, production before the zone) is behind Cloudflare Access                     | 2026-12-06 |
@@ -64,8 +65,9 @@ locally with `pnpm infra:check` (format, init without backend, validate).
    and runs the smoke checks through Access. The URL is on the PR
    ("View deployment"), behind Access.
 3. When the PR closes, `preview-cleanup.yml` destroys the environment and
-   deletes the workspace. Each PR workspace is created with auto-destroy
-   after 3 days of inactivity, which catches anything left behind.
+   deletes the workspace. On HCP Terraform Standard, each PR workspace also
+   gets auto-destroy after 3 days of inactivity; on the free plan this is
+   skipped with a warning and the CI cleanup is the only one.
 
 PR environments read the CI credentials from `blog-prod`: they work once
 production has been deployed once.
@@ -95,7 +97,7 @@ after a rollback; both are done by hand through a normal PR.
 | Credential                           | Created by                                 | Lives in                                  | Used by                   |
 | ------------------------------------ | ------------------------------------------ | ----------------------------------------- | ------------------------- |
 | Cloudflare token `blog-terraform`    | Steve, by hand                             | HCP variable set (sensitive env variable) | Terraform runs            |
-| HCP team token `blog-ci`             | Steve, by hand                             | GitHub secret `TF_API_TOKEN`              | CI                        |
+| HCP team token (`owners`)            | Steve, by hand                             | GitHub secret `TF_API_TOKEN`              | CI                        |
 | Cloudflare token `blog-ci-wrangler`  | Terraform (60-day rotation, 90-day expiry) | `blog-prod` sensitive output              | Wrangler, analytics in CI |
 | Access service token `blog-ci`       | Terraform                                  | `blog-prod` sensitive outputs             | CI checks behind Access   |
 | `access_email`, `contact_forward_to` | Steve, by hand                             | `blog-prod` sensitive variables           | Access, Email Routing     |
@@ -123,12 +125,12 @@ an issue.
 
 ### 2. HCP Terraform
 
-1. Organization on the **Standard** plan (ephemeral workspaces).
+1. An organization **dedicated to the blog** (free plan): the CI token
+   reaches the whole organization, so nothing else should live in it.
 2. Project `blog` with the workspace **`blog-prod`** (CLI-driven, remote
    execution).
 3. Project **`blog-previews`**, empty: CI creates one workspace per PR in
-   it, with auto-destroy after 3 days of inactivity
-   (`scripts/deploy/hcp.mjs`).
+   it (`scripts/deploy/hcp.mjs`).
 4. Variable set `blog-cloudflare`, applied to both projects:
    - environment variable `CLOUDFLARE_API_TOKEN` = the `blog-terraform`
      token, **sensitive**;
@@ -136,11 +138,9 @@ an issue.
 5. Workspace `blog-prod`, Terraform variables, both **sensitive**:
    `access_email` (address that receives the Access one-time PIN) and
    `contact_forward_to` (mailbox that receives `contact@`).
-6. Team `blog-ci`, with no members: it only exists for its token, limited
-   to the blog's projects. Organization settings → Teams → create it; project
-   `blog` → Team access → **Write**; project `blog-previews` → Team access →
-   **Maintain** (creates and deletes the PR workspaces). Then create its
-   **team API token** (1-year expiry recommended).
+6. Organization settings → Teams → `owners` → **team API token** (1-year
+   expiry recommended). On a paid plan, prefer a dedicated `blog-ci` team
+   with Write on `blog` and Maintain on `blog-previews`.
 
 ### 3. GitHub
 

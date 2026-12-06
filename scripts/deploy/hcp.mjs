@@ -2,7 +2,7 @@
 // TF_API_TOKEN, the organization from TF_CLOUD_ORGANIZATION.
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { repoRoot, requireEnv, run } from "./lib.mjs";
+import { repoRoot, requireEnv, run, warn } from "./lib.mjs";
 
 const API = "https://app.terraform.io/api/v2";
 
@@ -53,8 +53,9 @@ export async function findWorkspace(name) {
   return body?.data ?? null;
 }
 
-// A forgotten PR environment destroys itself after this much inactivity
-// (HCP Terraform Standard or above). CI normally destroys it when the PR closes.
+// A forgotten PR environment destroys itself after this much inactivity.
+// Needs HCP Terraform Standard or above: on the free plan the setting is
+// refused and only the CI cleanup (preview-cleanup.yml) remains.
 export const PREVIEW_AUTO_DESTROY = "3d";
 
 /**
@@ -79,7 +80,6 @@ export async function ensurePreviewWorkspace(name) {
           name,
           "execution-mode": "remote",
           "auto-apply": false,
-          "auto-destroy-activity-duration": PREVIEW_AUTO_DESTROY,
         },
         relationships: {
           project: { data: { type: "projects", id: project.id } },
@@ -87,6 +87,23 @@ export async function ensurePreviewWorkspace(name) {
       },
     }),
   });
+  try {
+    await api(`/workspaces/${created.data.id}`, {
+      method: "PATCH",
+      body: JSON.stringify({
+        data: {
+          type: "workspaces",
+          attributes: {
+            "auto-destroy-activity-duration": PREVIEW_AUTO_DESTROY,
+          },
+        },
+      }),
+    });
+  } catch (error) {
+    warn(
+      `Auto-destroy not set on ${name} (needs HCP Terraform Standard): ${error.message}`,
+    );
+  }
   return created.data;
 }
 
