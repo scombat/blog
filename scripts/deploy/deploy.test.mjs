@@ -5,7 +5,12 @@ import { CANARY, decide } from "./canary.mjs";
 import { buildPassed, candidateRuns, mergedPull } from "./find-artifact.mjs";
 import { previewWorkspace, retryOnConflict } from "./hcp.mjs";
 import { byVersion } from "./metrics.mjs";
-import { evaluate, requestHeaders } from "./smoke.mjs";
+import {
+  evaluate,
+  onlyStaleVersion,
+  requestHeaders,
+  smokeAfterDeploy,
+} from "./smoke.mjs";
 import {
   latestDeployment,
   parseOutputFile,
@@ -255,5 +260,46 @@ describe("preview workspaces", () => {
   it("rejects anything that is not a PR number", () => {
     for (const bad of ["0", "-1", "12; rm", "", "1.5"])
       assert.throws(() => previewWorkspace(bad));
+  });
+});
+
+describe("smoke checks after a deployment change", () => {
+  const stale = "https://x/: served by version old, expected new";
+  const noSleep = { sleep: async () => {} };
+
+  it("recognises failures that only show an old version answering", () => {
+    assert.equal(onlyStaleVersion([stale]), true);
+    assert.equal(
+      onlyStaleVersion([stale, "https://x/: status 500, expected 200"]),
+      false,
+    );
+    assert.equal(onlyStaleVersion([]), false);
+  });
+
+  // Incident of 2026-12-06 (PR 17): the first canary on stevecombat.fr was
+  // rolled back because the smoke check ran before the new split had
+  // propagated and the old version answered the pinned request.
+  it("retries while the old version still answers, then passes", async () => {
+    let calls = 0;
+    const run = async () => (++calls < 3 ? [stale] : []);
+    assert.deepEqual(await smokeAfterDeploy({}, { ...noSleep, run }), []);
+    assert.equal(calls, 3);
+  });
+
+  it("returns other failures at once and gives up after the last attempt", async () => {
+    let calls = 0;
+    const broken = async () => (
+      calls++,
+      ["https://x/: status 500, expected 200"]
+    );
+    assert.equal(
+      (await smokeAfterDeploy({}, { ...noSleep, run: broken })).length,
+      1,
+    );
+    assert.equal(calls, 1);
+    calls = 0;
+    const stuck = async () => (calls++, [stale]);
+    await smokeAfterDeploy({}, { ...noSleep, run: stuck, attempts: 4 });
+    assert.equal(calls, 4);
   });
 });
