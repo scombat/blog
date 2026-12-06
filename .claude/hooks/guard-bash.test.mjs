@@ -18,6 +18,10 @@ const blocked = [
   "cat .env",
   "source .env.local",
   "cat apps/site/.dev.vars",
+  "pnpm deploy:release production",
+  "pnpm run deploy:infra apply prod",
+  "PR_NUMBER=3 node scripts/deploy/infra.mjs destroy preview",
+  "node scripts/deploy/credentials.mjs",
 ];
 
 const allowed = [
@@ -29,6 +33,8 @@ const allowed = [
   "git log main..HEAD",
   "cat .env.example",
   "wrangler versions list",
+  "pnpm test:deploy",
+  "SITE_URL=https://stevecombat.fr pnpm deploy:smoke",
 ];
 
 for (const command of blocked) {

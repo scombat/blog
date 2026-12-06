@@ -1,0 +1,90 @@
+// Presence checks run against a deployed site: the French and English home
+// pages, feeds, sitemap and the 404. Used on PR environments, on the canary
+// (pinned to the new version) and on production after promotion.
+//
+//   SITE_URL=https://stevecombat.fr node scripts/deploy/smoke.mjs
+//   (optional) EXPECT_VERSION=<tag>  WORKER_NAME=blog  VERSION_ID=<id>
+//   (optional) ACCESS_CLIENT_ID / ACCESS_CLIENT_SECRET behind Cloudflare Access
+
+export const checks = [
+  { path: "/", status: 200, contains: '<html lang="fr"' },
+  { path: "/en/", status: 200, contains: '<html lang="en"' },
+  { path: "/rss.xml", status: 200, contains: "<rss" },
+  { path: "/en/rss.xml", status: 200, contains: "<rss" },
+  { path: "/sitemap-index.xml", status: 200, contains: "<sitemapindex" },
+  { path: "/robots.txt", status: 200 },
+  {
+    path: "/__smoke-check-missing-page__/",
+    status: 404,
+    contains: '<html lang="fr"',
+  },
+  {
+    path: "/en/__smoke-check-missing-page__/",
+    status: 404,
+    contains: '<html lang="en"',
+  },
+];
+
+/** Headers for Cloudflare Access and for pinning one Worker version. */
+export function requestHeaders(env) {
+  const headers = { "User-Agent": "stevecombat-smoke/1" };
+  if (env.ACCESS_CLIENT_ID && env.ACCESS_CLIENT_SECRET) {
+    headers["CF-Access-Client-Id"] = env.ACCESS_CLIENT_ID;
+    headers["CF-Access-Client-Secret"] = env.ACCESS_CLIENT_SECRET;
+  }
+  if (env.WORKER_NAME && env.VERSION_ID) {
+    headers["Cloudflare-Workers-Version-Overrides"] =
+      `${env.WORKER_NAME}="${env.VERSION_ID}"`;
+  }
+  return headers;
+}
+
+/** Returns the list of failures for one response (empty when it passes). */
+export function evaluate(check, { status, body, version }, expectVersion) {
+  const failures = [];
+  if (status !== check.status)
+    failures.push(`status ${status}, expected ${check.status}`);
+  if (check.contains && !body.includes(check.contains))
+    failures.push(`missing ${check.contains}`);
+  if (expectVersion && version !== expectVersion) {
+    failures.push(
+      `served by version ${version ?? "unknown"}, expected ${expectVersion}`,
+    );
+  }
+  return failures;
+}
+
+export async function smoke(env = process.env) {
+  const base = env.SITE_URL;
+  if (!base) throw new Error("SITE_URL is required.");
+  const headers = requestHeaders(env);
+  const failures = [];
+  for (const check of checks) {
+    const url = new URL(check.path, base);
+    let result;
+    try {
+      const response = await fetch(url, { headers, redirect: "manual" });
+      result = {
+        status: response.status,
+        body: await response.text(),
+        version: response.headers.get("X-Site-Version") ?? undefined,
+      };
+    } catch (error) {
+      failures.push(`${url}: ${error.message}`);
+      continue;
+    }
+    for (const failure of evaluate(check, result, env.EXPECT_VERSION)) {
+      failures.push(`${url}: ${failure}`);
+    }
+  }
+  return failures;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const failures = await smoke();
+  if (failures.length > 0) {
+    console.error(`Smoke checks failed:\n- ${failures.join("\n- ")}`);
+    process.exit(1);
+  }
+  console.log(`Smoke checks passed on ${process.env.SITE_URL}.`);
+}

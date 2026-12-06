@@ -1,0 +1,84 @@
+name: deploy
+
+# Validated flow "merge on main": infrastructure apply, upload of the PR's
+# build at 0 %, canary at 10 % for 10 minutes, promotion, presence check;
+# otherwise rollback and an alert issue. See docs/infrastructure.md.
+on:
+  push:
+    branches: [main]
+  # Redeploys the latest commit of main (first deployment after the setup).
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Deployments run one after the other and are never cancelled mid-canary.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Skipped until the HCP Terraform setup exists (docs/infrastructure.md).
+    if: vars.TF_CLOUD_ORGANIZATION != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    environment:
+      name: production
+      url: ${{ steps.infra.outputs.site_url }}
+    env:
+      TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
+      TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      VERSION_TAG: ${{ github.sha }}
+    outputs:
+      rolled_back: ${{ steps.release.outputs.rolled_back }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v3
+      - run: pnpm install --frozen-lockfile
+      - id: artifact
+        run: pnpm deploy:find-artifact
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: apps/site/dist
+          run-id: ${{ steps.artifact.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - id: infra
+        run: pnpm deploy:infra apply prod
+      - run: pnpm deploy:credentials
+      - id: upload
+        run: pnpm deploy:upload
+        env:
+          WORKER_NAME: ${{ steps.infra.outputs.worker_name }}
+          RELEASE_MESSAGE: PR ${{ steps.artifact.outputs.pr_number }}
+      - id: release
+        run: pnpm deploy:release production
+        env:
+          WORKER_NAME: ${{ steps.infra.outputs.worker_name }}
+          VERSION_ID: ${{ steps.upload.outputs.version_id }}
+          SITE_URL: ${{ steps.infra.outputs.site_url }}
+          RELEASE_MESSAGE: PR ${{ steps.artifact.outputs.pr_number }}
+
+  alert:
+    needs: deploy
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v3
+      - run: pnpm deploy:alert
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ROLLED_BACK: ${{ needs.deploy.outputs.rolled_back }}

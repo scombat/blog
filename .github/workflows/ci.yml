@@ -40,3 +40,52 @@ jobs:
       - run: pnpm browsers:install
       # Same entry point as on a laptop: `pnpm ci` is the CI.
       - run: pnpm ci
+      # The build deployed to the PR environment, then to production after
+      # the merge (scripts/deploy/find-artifact.mjs): what is tested ships.
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: apps/site/dist
+          if-no-files-found: error
+          retention-days: 90
+
+  # Ephemeral environment of the PR, behind Cloudflare Access. Never for PRs
+  # from forks: they get no secrets.
+  preview:
+    needs: ci
+    # Skipped until the HCP Terraform setup exists (docs/infrastructure.md).
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && vars.TF_CLOUD_ORGANIZATION != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: preview
+      url: ${{ steps.infra.outputs.site_url }}
+    env:
+      TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
+      TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      VERSION_TAG: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v3
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: apps/site/dist
+      - id: infra
+        run: pnpm deploy:infra apply preview
+      - run: pnpm deploy:credentials
+      - id: upload
+        run: pnpm deploy:upload
+        env:
+          WORKER_NAME: ${{ steps.infra.outputs.worker_name }}
+          RELEASE_MESSAGE: PR ${{ github.event.pull_request.number }}
+      - run: pnpm deploy:release preview
+        env:
+          WORKER_NAME: ${{ steps.infra.outputs.worker_name }}
+          VERSION_ID: ${{ steps.upload.outputs.version_id }}
+          SITE_URL: ${{ steps.infra.outputs.site_url }}

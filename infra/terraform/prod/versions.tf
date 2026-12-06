@@ -11,5 +11,9 @@ terraform {
       source  = "cloudflare/cloudflare"
       version = "~> 5.20"
     }
+    time = {
+      source  = "hashicorp/time"
+      version = "~> 0.13"
+    }
   }
 }

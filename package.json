@@ -7,13 +7,21 @@
     "node": ">=26"
   },
   "scripts": {
-    "ci": "pnpm format:check && pnpm test:hooks && turbo run lint typecheck test build test:e2e && pnpm secrets:scan && pnpm infra:check",
+    "ci": "pnpm format:check && pnpm test:hooks && pnpm test:deploy && turbo run lint typecheck test build test:e2e && pnpm secrets:scan && pnpm infra:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:hooks": "node --test \".claude/hooks/*.test.mjs\"",
+    "test:deploy": "node --test \"scripts/deploy/*.test.mjs\"",
     "secrets:scan": "gitleaks git --redact --no-banner",
-    "infra:check": "terraform -chdir=infra/terraform/prod fmt -check -recursive && terraform -chdir=infra/terraform/prod init -backend=false -input=false && terraform -chdir=infra/terraform/prod validate",
-    "browsers:install": "pnpm --filter @blog/site exec playwright install --with-deps chromium"
+    "infra:check": "bash scripts/infra-check.sh",
+    "browsers:install": "pnpm --filter @blog/site exec playwright install --with-deps chromium",
+    "deploy:find-artifact": "node scripts/deploy/find-artifact.mjs",
+    "deploy:infra": "node scripts/deploy/infra.mjs",
+    "deploy:credentials": "node scripts/deploy/credentials.mjs",
+    "deploy:upload": "node scripts/deploy/upload.mjs",
+    "deploy:release": "node scripts/deploy/release.mjs",
+    "deploy:smoke": "node scripts/deploy/smoke.mjs",
+    "deploy:alert": "node scripts/deploy/alert.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",

@@ -46,4 +46,15 @@ else
   gh api -X POST "repos/$REPO/rulesets" --silent --input .github/rulesets/main.json
 fi
 
+echo "Deployment environments: production deploys from main only"
+gh api -X PUT "repos/$REPO/environments/production" --silent --input - <<'JSON'
+{"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}
+JSON
+if ! gh api "repos/$REPO/environments/production/deployment-branch-policies" \
+  --jq '.branch_policies[].name' | grep -qx main; then
+  gh api -X POST "repos/$REPO/environments/production/deployment-branch-policies" --silent \
+    -f name=main -f type=branch
+fi
+gh api -X PUT "repos/$REPO/environments/preview" --silent
+
 echo "Done."
