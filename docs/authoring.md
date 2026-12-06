@@ -353,3 +353,10 @@ Hooks (`.claude/settings.json`, tested by `pnpm test:claude`):
 
 Astro caches rendered Markdown. After changing a Markdown plugin in `src/markdown/`, run
 `clean` before building.
+
+In a Claude Code thread on the Mac, commands run in a sandbox that cannot write Astro's
+telemetry settings (outside the repo) nor read the system certificates: start the preview with
+`ASTRO_TELEMETRY_DISABLED=1 pnpm --filter @blog/site dev`, as a command Steve allows to run
+outside the sandbox, and stop it with `pnpm --filter @blog/site exec astro dev stop`. The
+same variable lets `pnpm run ci` and the other Turborepo tasks run inside the sandbox
+(`turbo.json` passes it to the tasks).
