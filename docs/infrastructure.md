@@ -136,8 +136,11 @@ an issue.
 5. Workspace `blog-prod`, Terraform variables, both **sensitive**:
    `access_email` (address that receives the Access one-time PIN) and
    `contact_forward_to` (mailbox that receives `contact@`).
-6. Team `blog-ci`: write access on `blog-prod` (runs, state outputs) and
-   "manage workspaces" on `blog-previews`. Create its **team token**.
+6. Team `blog-ci`, with no members: it only exists for its token, limited
+   to the blog's projects. Organization settings → Teams → create it; project
+   `blog` → Team access → **Write**; project `blog-previews` → Team access →
+   **Maintain** (creates and deletes the PR workspaces). Then create its
+   **team API token** (1-year expiry recommended).
 
 ### 3. GitHub
 
