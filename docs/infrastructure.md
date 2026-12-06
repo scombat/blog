@@ -121,8 +121,9 @@ an issue.
    - Account: Account API Tokens Write, Workers Scripts Write, Workers R2
      Storage Write, Access: Apps and Policies Write, Access: Service Tokens
      Write, Access: Identity Providers Write (the one-time PIN login),
-     Email Routing Addresses Write, Account Settings Write, Account
-     Analytics Read.
+     Email Routing Addresses Write, Account Settings Write **and** Account
+     Settings Read (Web Analytics reads refuse a token with Write only),
+     Account Analytics Read.
    - Zone (all zones of the account): Zone Write, Zone Settings Write, DNS
      Write, Email Routing Rules Write, Workers Routes Write.
 
