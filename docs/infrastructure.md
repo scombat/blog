@@ -121,8 +121,9 @@ an issue.
    - Account: Account API Tokens Write, Workers Scripts Write, Workers R2
      Storage Write, Access: Apps and Policies Write, Access: Service Tokens
      Write, Access: Identity Providers Write (the one-time PIN login),
-     Email Routing Addresses Write, Account Settings Write, Account
-     Analytics Read.
+     Email Routing Addresses Write, Account Settings Write **and** Account
+     Settings Read (Web Analytics reads refuse a token with Write only),
+     Account Analytics Read.
    - Zone (all zones of the account): Zone Write, Zone Settings Write, DNS
      Write, Email Routing Rules Write, Workers Routes Write.
 
@@ -192,6 +193,8 @@ that time, or the next apply recreates it with new name servers.
    Routing, the media subdomain and Web Analytics, and closes workers.dev
    for production. The plan refuses to run while the zone is still pending.
 5. Click the link in Cloudflare's verification email sent to
-   `contact_forward_to`: `contact@` forwards only after that.
+   `contact_forward_to`. Until then the API refuses the `contact@` rule
+   ("Destination address is not verified", error 2054), so the first apply
+   stops there: click the link, then run the deploy workflow again.
 6. OVH, DNSSEC tab: publish the key from the **`dnssec`** output (key tag,
    flags, algorithm, public key).
