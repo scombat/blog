@@ -177,11 +177,13 @@ that time, or the next apply recreates it with new name servers.
 
 1. HCP Terraform, workspace `blog-prod`, outputs: read **`name_servers`**.
 2. OVH, Web Cloud → Domains → stevecombat.fr:
-   - DNSSEC tab: if it is on, **turn it off first** and wait for OVH to
-     confirm (an old DS record would break the domain once Cloudflare
-     answers);
+   - DNSSEC tab: if it is on, **turn it off first**, wait for OVH to show
+     it disabled, then until `dig DS stevecombat.fr +short` returns nothing,
+     then one more hour for resolver caches (an old DS record would break
+     the domain once Cloudflare answers);
    - DNS servers tab → Modify → replace `dns17.ovh.net` and `ns17.ovh.net`
-     with the two Cloudflare name servers.
+     with the two Cloudflare name servers ("Use my own DNS", no IP
+     address).
 3. Wait for Cloudflare's "zone active" email (minutes to 24 hours); the
    `zone_status` output turns `active`.
 4. PR setting `zone_active` to `true` (default in
