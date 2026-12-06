@@ -7,6 +7,7 @@ software:
   - fr: bibliothèque
     en: library
     rejected: [librairie]
+    level: error
   - fr: numérique
     en: digital
     rejected: [digital]
@@ -96,7 +97,7 @@ software:
     rejected: [default value]
   - fr: surcharge
     en: overloading
-  - fr: immutabilité
+  - fr: immuabilité
     en: immutability
     rejected: [immutability]
   - fr: idempotence
@@ -131,9 +132,6 @@ software:
   - fr: test de bout en bout
     en: end-to-end test
     rejected: [end-to-end test]
-  - fr: test de régression
-    en: regression test
-    rejected: [regression test]
   - fr: test de charge
     en: load test
     rejected: [load test]
@@ -142,6 +140,7 @@ software:
     rejected: [performance test]
   - fr: test de non-régression
     en: regression test
+    rejected: [regression test, test de régression]
   - fr: sérialisation
     en: serialization
     rejected: [serialization]
@@ -196,9 +195,9 @@ software:
   - fr: réplication
     en: replication
     rejected: [replication]
-  - fr: cohérence éventuelle
+  - fr: cohérence à terme
     en: eventual consistency
-    rejected: [eventual consistency]
+    rejected: [eventual consistency, cohérence éventuelle]
 infrastructure:
   - fr: conteneur
     en: container
@@ -320,6 +319,7 @@ infrastructure:
   - fr: débit
     en: throughput
     rejected: [throughput]
+    level: reference
   - fr: latence
     en: latency
     rejected: [latency]
@@ -361,6 +361,7 @@ infrastructure:
   - fr: région
     en: region
     rejected: [region]
+    level: reference
   - fr: point de présence
     en: point of presence
     rejected: [point of presence]
@@ -406,15 +407,18 @@ security:
   - fr: cybersécurité
     en: cybersecurity
     rejected: [cyber-sécurité]
+    level: error
   - fr: sécurité informatique
     en: IT security
     rejected: [IT security]
   - fr: chiffrer
     en: encrypt
     rejected: [crypter, encrypter]
+    level: error
   - fr: chiffrement
     en: encryption
     rejected: [cryptage, encryption]
+    level: error
   - fr: déchiffrer
     en: decrypt
     rejected: [décrypter]
@@ -444,6 +448,9 @@ security:
   - fr: texte chiffré
     en: ciphertext
     rejected: [ciphertext]
+  - fr: stéganographie
+    en: steganography
+    rejected: [steganography]
   - fr: hachage
     en: hashing
     rejected: [hashing]
@@ -652,6 +659,9 @@ security:
   - fr: test d'intrusion
     en: penetration test
     rejected: [penetration test, pentest]
+  - fr: énumération
+    en: enumeration
+    level: reference
   - fr: analyse de vulnérabilités
     en: vulnerability scanning
     rejected: [vulnerability scanning]
@@ -680,6 +690,9 @@ ai:
   - fr: IA générative
     en: generative AI
     rejected: [generative AI, GenAI]
+  - fr: IA agentique
+    en: agentic AI
+    rejected: [agentic AI]
   - fr: apprentissage automatique
     en: machine learning
     rejected: [machine learning]
@@ -751,9 +764,11 @@ ai:
   - fr: poids
     en: weights
     rejected: [weights]
+    level: reference
   - fr: biais
     en: bias
     rejected: [bias]
+    level: reference
   - fr: paramètre
     en: parameter
     rejected: [parameter]
@@ -811,9 +826,6 @@ ai:
   - fr: prétraitement
     en: preprocessing
     rejected: [preprocessing]
-  - fr: jeton
-    en: token
-    rejected: [token]
   - fr: segmentation en jetons
     en: tokenization
     rejected: [tokenization]
@@ -921,9 +933,11 @@ ai:
   - fr: précision
     en: precision
     rejected: [precision]
+    level: reference
   - fr: rappel
     en: recall
     rejected: [recall]
+    level: reference
   - fr: score F1
     en: F1 score
     rejected: [F1 score]
@@ -964,6 +978,7 @@ architecture:
   - fr: microservice
     en: microservice
     rejected: [micro-service]
+    level: error
   - fr: découplage
     en: decoupling
     rejected: [decoupling]
@@ -979,7 +994,7 @@ architecture:
   - fr: séparation des responsabilités
     en: separation of concerns
     rejected: [separation of concerns]
-  - fr: conception orientée domaine
+  - fr: conception pilotée par le domaine
     en: domain-driven design
     rejected: [domain-driven design]
   - fr: contexte délimité
@@ -994,19 +1009,24 @@ architecture:
   - fr: événement de domaine
     en: domain event
     rejected: [domain event]
-  - fr: modèle de conception
+  - fr: patron de conception
     en: design pattern
     rejected: [design pattern]
-  - fr: anti-modèle
+  - fr: antipatron
     en: anti-pattern
     rejected: [anti-pattern]
   - fr: contrat d'interface
     en: interface contract
     rejected: [interface contract]
-  - fr: compatibilité ascendante
+  - fr: rétrocompatibilité
     en: backward compatibility
+    rejected: [backward compatibility]
+    note: "compatibilité ascendante : synonyme accepté, moins clair"
   - fr: compatibilité descendante
     en: forward compatibility
+  - fr: état de l'art
+    en: state of the art
+    rejected: [state of the art]
   - fr: cohérence forte
     en: strong consistency
     rejected: [strong consistency]
@@ -1062,9 +1082,6 @@ operations:
   - fr: trace distribuée
     en: distributed trace
     rejected: [distributed trace]
-  - fr: échantillonnage
-    en: sampling
-    rejected: [sampling]
   - fr: corrélation
     en: correlation
     rejected: [correlation]
@@ -1074,6 +1091,7 @@ operations:
   - fr: seuil
     en: threshold
     rejected: [threshold]
+    level: reference
   - fr: tableau de bord
     en: dashboard
     rejected: [dashboard]
@@ -1089,6 +1107,7 @@ operations:
   - fr: capacité
     en: capacity
     rejected: [capacity]
+    level: reference
   - fr: planification de capacité
     en: capacity planning
     rejected: [capacity planning]

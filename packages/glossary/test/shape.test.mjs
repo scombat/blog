@@ -22,13 +22,17 @@ test("the structure check reports what is wrong", () => {
   };
   broken.terminology.software[1].level = "blocking";
   broken.tags.pairs.domains["Sécurité"] = "security";
+  broken.contextualTerms[0].generic = null;
   broken.verbs[0].forms = [];
+  broken.verbs[1].homonym = "yes";
   assert.deepEqual(checkShape(broken), [
     'terminology.software[0] (bibliothèque): unknown field "rejcted"',
     'terminology.software[0] (bibliothèque): missing field "en"',
     'terminology.software[1] (numérique): invalid value for "level"',
+    'contextualTerms[0] (token): invalid value for "generic"',
     'tags.pairs.domains: "Sécurité" is not a valid tag slug',
     'verbs[0]: invalid value for "forms"',
+    'verbs[1] (commiter): invalid value for "homonym"',
   ]);
 });
 

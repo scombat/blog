@@ -1,11 +1,16 @@
 # French verbs derived from English terms, flagged in French prose.
-# Shape: [{ forms, prefer, note? }]
+# Shape: [{ forms, prefer, note?, homonym? }]
+#   homonym: the infinitive is also an allowed English noun (logger, parser):
+#            only the conjugated forms are flagged
 # Level "warning" rather than "error": some of them are settled in professional usage.
 # English homonym nouns that are allowed are never flagged.
 - forms: [merger]
   prefer: effectuer un merge
-- forms: [commiter, committer]
+- forms: [commiter]
   prefer: créer un commit
+- forms: [committer]
+  prefer: créer un commit
+  homonym: true
 - forms: [pusher]
   prefer: pousser les modifications
 - forms: [puller]
@@ -18,6 +23,7 @@
   prefer: créer un fork
 - forms: [builder]
   prefer: lancer un build
+  homonym: true
 - forms: [runner un job]
   prefer: exécuter un job
 - forms: [rollbacker]
@@ -29,9 +35,6 @@
   note: sans accent
 - forms: [provisionner]
   prefer: allouer ou configurer les ressources
-- forms: [instancier]
-  prefer: "créer, lancer, selon le contexte"
-  note: emploi abusif
 - forms: [scaler]
   prefer: mettre à l'échelle
 - forms: [autoscaler]
@@ -40,19 +43,21 @@
   prefer: superviser
 - forms: [logger]
   prefer: journaliser
+  homonym: true
 - forms: [patcher]
   prefer: appliquer un correctif
-- forms: [scanner]
-  prefer: analyser
-  note: si imprécis
+  homonym: true
 - forms: [mocker]
   prefer: créer un mock
 - forms: [wrapper]
   prefer: encapsuler
+  homonym: true
 - forms: [parser]
   prefer: analyser syntaxiquement
+  homonym: true
 - forms: [mapper]
   prefer: établir une correspondance
+  homonym: true
 - forms: [caster]
   prefer: convertir le type
 - forms: [fine-tuner]
@@ -61,32 +66,41 @@
   prefer: soumettre un prompt
 - forms: [embedder]
   prefer: générer des embeddings
+  homonym: true
 - forms: [tokenizer]
   prefer: segmenter en jetons
   note: verbe
+  homonym: true
 - forms: [pruner]
   prefer: élaguer
+  homonym: true
 - forms: [train un modèle]
   prefer: entraîner un modèle
 - forms: [benchmarker]
   prefer: réaliser un benchmark
 - forms: [scorer]
   prefer: attribuer un score
+  homonym: true
 - forms: [flagger]
   prefer: signaler
 - forms: [triggerer]
   prefer: déclencher
 - forms: [checker]
   prefer: vérifier
+  homonym: true
 - forms: [tracker]
   prefer: suivre
+  homonym: true
 - forms: [scheduler]
   prefer: planifier
   note: verbe
+  homonym: true
 - forms: [cleaner]
   prefer: nettoyer
+  homonym: true
 - forms: [updater]
   prefer: mettre à jour
+  homonym: true
 - forms: [upgrader]
   prefer: mettre à niveau
 - forms: [downgrader]
@@ -102,15 +116,17 @@
   prefer: contourner
 - forms: [forwarder]
   prefer: transférer
+  homonym: true
 - forms: [linker]
   prefer: relier
+  homonym: true
 - forms: [fetcher]
   prefer: récupérer
+  homonym: true
 - forms: [loader]
   prefer: charger
   note: verbe
+  homonym: true
 - forms: [dumper]
   prefer: "exporter, extraire"
-- forms: [randomiser]
-  prefer: rendre aléatoire
-  note: emploi abusif
+  homonym: true

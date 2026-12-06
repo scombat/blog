@@ -95,7 +95,7 @@ export function checkShape(glossary) {
       glossary.contextualTerms,
       {
         term: required(isText),
-        generic: required((v) => v === null || isText(v)),
+        generic: required(isText),
         technical: required(isText),
       },
       named("term"),
@@ -209,5 +209,151 @@ export function checkShape(glossary) {
           : "",
     ),
   );
+  return problems;
+}
+
+const fold = (text) => text.toLocaleLowerCase("fr");
+const asList = (value) => (Array.isArray(value) ? value : [value]);
+
+/** Values seen more than once, compared without case. */
+function duplicates(values) {
+  const seen = new Set();
+  const twice = new Set();
+  for (const value of values) {
+    const key = fold(value);
+    if (seen.has(key)) twice.add(key);
+    seen.add(key);
+  }
+  return [...twice];
+}
+
+/**
+ * Coherence between entries and between files: no duplicate, no term both
+ * rejected and kept, tags in a one-to-one correspondence. Expects data that
+ * passes checkShape.
+ */
+export function checkConsistency(glossary) {
+  const problems = [];
+  const terminology = Object.values(glossary.terminology).flat();
+  const kept = Object.values(glossary.anglicisms).flat();
+  const contextual = new Set(glossary.contextualTerms.map((c) => fold(c.term)));
+
+  // Terminology: one entry per French term, one French term per English term.
+  for (const fr of duplicates(terminology.map((t) => t.fr)))
+    problems.push(`terminology: "${fr}" has several entries`);
+  const frenchByEnglish = new Map();
+  for (const term of terminology) {
+    for (const en of asList(term.en)) {
+      const list = frenchByEnglish.get(fold(en)) ?? [];
+      frenchByEnglish.set(fold(en), [...list, term.fr]);
+    }
+  }
+  for (const [en, french] of frenchByEnglish) {
+    if (french.length > 1)
+      problems.push(
+        `terminology: "${en}" is the translation of several French terms (${french.join(", ")})`,
+      );
+  }
+  for (const term of terminology) {
+    if (term.level === "error" && !term.rejected)
+      problems.push(
+        `terminology (${term.fr}): level "error" needs rejected variants`,
+      );
+    if ((term.rejected ?? []).some((r) => fold(r) === fold(term.fr)))
+      problems.push(`terminology (${term.fr}): rejects its own French term`);
+  }
+
+  // A term cannot be rejected in one file and kept in another, unless a
+  // contextual entry says when each rule applies.
+  const keptNames = new Set(kept.map((k) => fold(k.term)));
+  for (const term of duplicates(kept.map((k) => k.term)))
+    problems.push(`anglicisms: "${term}" has several entries`);
+  for (const term of terminology) {
+    const english = asList(term.en).map(fold);
+    for (const en of asList(term.en)) {
+      if (keptNames.has(fold(en)) && !contextual.has(fold(en)))
+        problems.push(
+          `"${en}" is translated by terminology (${term.fr}) and kept by anglicisms, without a contextual entry`,
+        );
+    }
+    for (const rejected of term.rejected ?? []) {
+      if (english.includes(fold(rejected))) continue; // reported above
+      if (keptNames.has(fold(rejected)) && !contextual.has(fold(rejected)))
+        problems.push(
+          `"${rejected}" is rejected by terminology (${term.fr}) and kept by anglicisms, without a contextual entry`,
+        );
+    }
+  }
+
+  // Contextual terms: one entry per term, and a real distinction.
+  for (const term of duplicates(glossary.contextualTerms.map((c) => c.term)))
+    problems.push(`contextualTerms: "${term}" has several entries`);
+  for (const { term, generic } of glossary.contextualTerms) {
+    if (fold(generic) === fold(term))
+      problems.push(
+        `contextualTerms (${term}): the generic rendering is the term itself`,
+      );
+  }
+
+  // Tags: one-to-one between French and English.
+  const pairs = Object.values(glossary.tags.pairs).flatMap(Object.entries);
+  for (const tag of duplicates(pairs.map(([fr]) => fr)))
+    problems.push(`tags: French tag "${tag}" is defined several times`);
+  for (const tag of duplicates(pairs.map(([, en]) => en)))
+    problems.push(`tags: English tag "${tag}" matches several French tags`);
+  for (const tag of duplicates(glossary.tags.same))
+    problems.push(`tags.same: "${tag}" is listed several times`);
+  const paired = new Set(pairs.flat());
+  for (const tag of glossary.tags.same) {
+    if (paired.has(tag))
+      problems.push(`tags.same: "${tag}" is also in tags.pairs`);
+  }
+
+  // Products: one canonical spelling, never listed as a wrong one.
+  const names = Object.values(glossary.products.names).flat();
+  const exactNames = new Set(names);
+  for (const name of names.filter((n, i) => names.indexOf(n) !== i))
+    problems.push(`products.names: "${name}" is listed several times`);
+  for (const name of duplicates(
+    glossary.products.misspellings.map((m) => m.name),
+  ))
+    problems.push(`products.misspellings: "${name}" has several entries`);
+  for (const { name, wrong } of glossary.products.misspellings) {
+    for (const spelling of wrong) {
+      if (spelling === name)
+        problems.push(
+          `products.misspellings (${name}): "${spelling}" is the right spelling`,
+        );
+      else if (exactNames.has(spelling))
+        problems.push(
+          `products.misspellings (${name}): "${spelling}" is a product name`,
+        );
+    }
+  }
+
+  // Acronyms: a polysemous acronym is a known acronym.
+  const acronyms = new Set([
+    ...Object.values(glossary.acronyms.kept).flat(),
+    ...glossary.acronyms.localized.flatMap((a) => [...asList(a.fr), a.en]),
+  ]);
+  for (const acronym of glossary.acronyms.polysemous) {
+    if (!acronyms.has(acronym))
+      problems.push(`acronyms.polysemous: "${acronym}" is not a known acronym`);
+  }
+
+  // Verbs and spellings: a verb is listed once, a spelling is never both
+  // preferred and rejected (two preferred forms may share a rejected one:
+  // "full stack" the noun and "full-stack" the adjective both replace "fullstack").
+  for (const form of duplicates(glossary.verbs.flatMap((v) => v.forms)))
+    problems.push(`verbs: "${form}" is listed several times`);
+  for (const [family, list] of Object.entries(glossary.spelling)) {
+    const preferred = new Set(list.map((s) => fold(s.prefer)));
+    for (const form of list.flatMap((s) => s.reject)) {
+      if (preferred.has(fold(form)))
+        problems.push(
+          `spelling.${family}: "${form}" is both preferred and rejected`,
+        );
+    }
+  }
   return problems;
 }

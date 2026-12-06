@@ -48,7 +48,7 @@ names:
     - Crossplane
     - Packer
     - Ansible
-    - SaltStack
+    - Salt
     - Puppet
     - Chef
   containers:
@@ -57,7 +57,7 @@ names:
     - K3s
     - k3d
     - kind
-    - Minikube
+    - minikube
     - Podman
     - containerd
     - runc
@@ -96,7 +96,7 @@ names:
     - Falco
     - Wazuh
     - CrowdSec
-    - OWASP ZAP
+    - ZAP
     - Burp Suite
     - Nmap
     - Metasploit
@@ -156,7 +156,7 @@ names:
     - Weaviate
     - Milvus
     - Chroma
-    - FAISS
+    - Faiss
     - pgvector
     - Pinecone
     - Typesense
@@ -245,7 +245,7 @@ names:
     - Swagger
     - Protocol Buffers
     - Apache Parquet
-    - SafeTensors
+    - Safetensors
 misspellings:
   - name: GitHub
     wrong: [Github, github]
@@ -310,9 +310,6 @@ misspellings:
   - name: Argo CD
     wrong: [ArgoCD]
     note: "ArgoCD : prose"
-  - name: Kustomize
-    wrong: [Customize]
-    note: "Customize : uniquement si le produit est visé"
   - name: Kubernetes
     wrong: [Kubernete, kubernetes]
     note: "kubernetes : nom du produit"
@@ -328,3 +325,18 @@ misspellings:
     wrong: [LLMops, LlmOps]
   - name: FinOps
     wrong: [Finops, Fin Ops]
+  - name: Faiss
+    wrong: [FAISS]
+  - name: Safetensors
+    wrong: [SafeTensors]
+  - name: ZAP
+    wrong: [OWASP ZAP]
+    note: "OWASP ZAP : le projet a quitté l'OWASP en 2023"
+  - name: minikube
+    wrong: [Minikube]
+    note: "Minikube : minuscule, même en début de phrase"
+  - name: Ecma International
+    wrong: [ECMA International]
+  - name: Salt
+    wrong: [SaltStack]
+    note: "SaltStack : nom de l'ancien éditeur"

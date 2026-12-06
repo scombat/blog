@@ -60,7 +60,6 @@ software:
   - term: full stack
   - term: full-stack
   - term: runtime
-  - term: sandbox
   - term: boilerplate
   - term: scaffolding
   - term: callback
@@ -79,7 +78,6 @@ software:
   - term: trait
   - term: getter
   - term: setter
-  - term: decorator
   - term: bundler
   - term: transpiler
   - term: linter
@@ -157,7 +155,6 @@ devops:
     avoid: [drapeau de fonctionnalité]
   - term: feature toggling
     avoid: [basculement de fonctionnalité]
-  - term: feature flipping
   - term: feature freeze
     avoid: [gel des fonctionnalités]
     note: "gel des fonctionnalités : nom de pratique"
@@ -334,8 +331,6 @@ security:
   - term: botnet
     avoid: [réseau de robots]
   - term: ransomware-as-a-service
-  - term: steganography
-    note: technique citée
   - term: fuzzing
     avoid: [test à données aléatoires]
     note: "test à données aléatoires : nom de pratique"
@@ -352,8 +347,6 @@ security:
   - term: jailbreak
   - term: pivoting
   - term: fingerprinting
-  - term: enumeration
-    note: phase nommée
   - term: spoofing
   - term: sniffing
     avoid: [reniflage]
@@ -484,9 +477,6 @@ ai:
   - term: human-in-the-loop
     avoid: [humain dans la boucle]
   - term: human-on-the-loop
-  - term: agentic AI
-    avoid: [IA agentique]
-    note: "IA agentique : catégorie anglaise nommée"
   - term: agent harness
   - term: tool calling
   - term: function calling
@@ -512,9 +502,7 @@ ai:
   - term: model router
   - term: shadow AI
     avoid: [IA fantôme]
-  - term: jailbreak
   - term: indirect prompt injection
-  - term: prompt leaking
   - term: adversarial prompting
   - term: backdoor attack
   - term: membership inference
@@ -616,8 +604,6 @@ patterns:
     group: architecture
   - term: API First
     group: architecture
-  - term: API Gateway
-    group: architecture
   - term: Shared Kernel
     group: architecture
   - term: Anti-Corruption Layer
@@ -640,8 +626,6 @@ patterns:
     group: development-practices
   - term: Twelve-Factor App
     group: development-practices
-  - term: Contract Testing
-    group: integration
   - term: Consumer-Driven Contract
     group: integration
   - term: Event Storming
@@ -671,7 +655,9 @@ operations:
   - term: playbook
   - term: postmortem
     avoid: [autopsie]
+    fr: post-mortem
   - term: blameless postmortem
+    fr: blameless post-mortem
   - term: on-call
     note: organisation
   - term: toil
@@ -750,10 +736,6 @@ practices:
     group: engineering
   - term: MVP
     group: engineering
-  - term: greenfield
-    group: engineering
-  - term: brownfield
-    group: engineering
   - term: best effort
     group: engineering
   - term: make or buy
@@ -761,8 +743,6 @@ practices:
   - term: build vs. buy
     group: technical-strategy
   - term: trade-off
-    group: technical-strategy
-  - term: state of the art
     group: technical-strategy
   - term: security first
     group: security

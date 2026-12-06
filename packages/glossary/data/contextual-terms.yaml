@@ -1,23 +1,17 @@
 # Terms whose rule depends on the meaning.
 # Shape: [{ term, generic, technical }]
-#   generic:   French rendering in generic prose (null: none)
+#   generic:   French rendering in generic prose, different from the term
 #   technical: technical uses where the English term is kept
 # Contextual rules win over general rules. Never generate an absolute ban from them.
 - term: token
   generic: jeton
   technical: "`max_tokens`, identifiants API"
-- term: secret
-  generic: secret
-  technical: "Kubernetes `Secret`"
 - term: policy
   generic: politique
   technical: "IAM policy, policy as code"
 - term: role
   generic: rôle
   technical: "Kubernetes `Role`"
-- term: service
-  generic: service
-  technical: "Kubernetes `Service`"
 - term: deployment
   generic: déploiement
   technical: "Kubernetes `Deployment`"
@@ -27,9 +21,6 @@
 - term: ingress
   generic: trafic entrant
   technical: "Kubernetes `Ingress`"
-- term: volume
-  generic: volume
-  technical: "Kubernetes `Volume`, Docker volume"
 - term: state
   generic: état
   technical: Terraform state
@@ -42,18 +33,12 @@
 - term: data source
   generic: source de données
   technical: "bloc Terraform `data`"
-- term: module
-  generic: module
-  technical: Terraform module
 - term: backend
   generic: serveur applicatif selon le sens
   technical: "Terraform backend, backend"
 - term: workspace
   generic: espace de travail
   technical: Terraform workspace
-- term: plan
-  generic: plan
-  technical: Terraform plan
 - term: apply
   generic: application des modifications
   technical: Terraform apply
@@ -72,9 +57,6 @@
 - term: branch
   generic: branche
   technical: "`git branch`"
-- term: commit
-  generic: opération Git
-  technical: "commit, transaction commit"
 - term: merge
   generic: fusion générique
   technical: merge Git
@@ -99,9 +81,6 @@
 - term: monitoring
   generic: supervision
   technical: monitoring comme pratique SRE
-- term: trace
-  generic: trace
-  technical: tracing comme mécanisme
 - term: metric
   generic: métrique
   technical: nom de métrique
@@ -174,11 +153,8 @@
 - term: preview
   generic: aperçu
   technical: preview environment
-- term: canary
-  generic: null
-  technical: "canary deployment, canary release"
 - term: timeout
-  generic: délai maximal d'attente
+  generic: délai d'attente
   technical: "pattern Timeout, paramètre `timeout`"
 - term: retry
   generic: nouvelle tentative
@@ -192,9 +168,6 @@
 - term: guardrail
   generic: garde-fou
   technical: Amazon Bedrock Guardrails
-- term: agent
-  generic: agent
-  technical: "agent IA, agent logiciel"
 - term: skill
   generic: compétence
   technical: skill d'un agent IA
@@ -207,9 +180,6 @@
 - term: embedding
   generic: représentation vectorielle dans une définition
   technical: embedding comme objet technique
-- term: attention
-  generic: attention
-  technical: self-attention comme mécanisme nommé
 - term: temperature
   generic: température
   technical: "`temperature` comme paramètre d'inférence"
@@ -231,9 +201,6 @@
 - term: serving
   generic: mise à disposition d'un modèle
   technical: model serving
-- term: fine-tuning
-  generic: null
-  technical: fine-tuning
 - term: pruning
   generic: élagage
   technical: "context pruning, méthode nommée"
@@ -249,9 +216,6 @@
 - term: benchmark
   generic: comparaison de performances
   technical: benchmark comme suite de tests
-- term: red teaming
-  generic: null
-  technical: red teaming
 - term: threat modeling
   generic: modélisation des menaces
   technical: threat modeling comme pratique nommée
@@ -261,9 +225,6 @@
 - term: sandbox
   generic: environnement isolé
   technical: sandbox comme mécanisme
-- term: exploit
-  generic: exploit
-  technical: exploit
 - term: malware
   generic: logiciel malveillant
   technical: nom ou catégorie officielle d'un outil
@@ -273,12 +234,36 @@
 - term: pentest
   generic: test d'intrusion
   technical: "nom de certification, offre ou outil"
-- term: zero trust
-  generic: null
-  technical: zero trust
-- term: open source
-  generic: open source
-  technical: open source
 - term: digital
   generic: numérique
   technical: "marque, produit, expression officielle"
+- term: interpreter
+  generic: interpréteur
+  technical: pattern Interpreter
+- term: breakpoint
+  generic: point d'arrêt
+  technical: breakpoint comme outil nommé
+- term: garbage collector
+  generic: ramasse-miettes
+  technical: garbage collection comme mécanisme nommé
+- term: reverse proxy
+  generic: serveur mandataire inverse
+  technical: reverse proxy comme composant nommé
+- term: immutable infrastructure
+  generic: infrastructure immuable
+  technical: immutable infrastructure comme pratique nommée
+- term: defense in depth
+  generic: défense en profondeur
+  technical: defense in depth comme principe nommé
+- term: threat hunting
+  generic: chasse aux menaces
+  technical: threat hunting comme pratique nommée
+- term: on-call
+  generic: astreinte
+  technical: on-call comme organisation nommée
+- term: tool calling
+  generic: appel d'outil
+  technical: tool calling comme capacité nommée d'un modèle
+- term: prompt injection
+  generic: injection de prompt
+  technical: indirect prompt injection comme attaque nommée

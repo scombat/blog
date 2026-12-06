@@ -61,3 +61,40 @@ export function tagMap(glossary) {
   for (const tag of glossary.tags.same) map.set(tag, tag);
   return map;
 }
+
+/**
+ * Kept terms and product names that contain a word. A rule generated for a
+ * rejected word must leave them alone: "request" is rejected in French prose,
+ * "pull request" is kept.
+ * @param {string} word
+ * @returns {string[]}
+ */
+export function protectedPhrasesContaining(glossary, word) {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(
+    `(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`,
+    "iu",
+  );
+  const phrases = [
+    ...keptTerms(glossary).map((kept) => kept.term),
+    ...Object.values(glossary.products.names).flat(),
+    ...Object.values(glossary.standards).flat(),
+  ];
+  return phrases.filter(
+    (phrase) =>
+      phrase.toLowerCase() !== word.toLowerCase() && pattern.test(phrase),
+  );
+}
+
+/** True when a contextual entry exists for the term: no absolute rule applies to it. */
+export function isContextual(glossary, term) {
+  const key = term.toLocaleLowerCase("fr");
+  return glossary.contextualTerms.some(
+    (entry) => entry.term.toLocaleLowerCase("fr") === key,
+  );
+}
+
+/** Level of a terminology entry. */
+export function levelOf(entry) {
+  return entry.level ?? DEFAULT_LEVEL;
+}

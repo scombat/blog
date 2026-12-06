@@ -39,7 +39,7 @@ pairs:
     gouvernance: governance
     conformite: compliance
     souverainete-numerique: digital-sovereignty
-    confidentialite: privacy
+    vie-privee: privacy
   infrastructure:
     conteneurs: containers
     conteneurisation: containerization
@@ -168,6 +168,7 @@ pairs:
     optimisation-inference: inference-optimization
     ai-act: ai-act
 same:
+  - ci-cd
   - aws
   - azure
   - gcp

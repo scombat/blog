@@ -42,6 +42,7 @@
     - Service
     - ConfigMap
     - Secret
+    - Volume
     - Ingress
     - PersistentVolumeClaim
     - HorizontalPodAutoscaler

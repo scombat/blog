@@ -151,7 +151,7 @@ kept:
     - DoS
     - DDoS
     - MITM
-    - AITM
+    - AiTM
     - C2
   devsecops:
     - SAST
@@ -307,16 +307,13 @@ kept:
     - NVMe
     - PCIe
   formats: [UTF-8, ASCII, JSON, YAML, XML, TOML, HTML, SVG, CSV, BSON, CBOR]
-  governance: [GRC, ISO, SOC 2, PCI DSS, NIS2, DORA, HIPAA, FedRAMP]
+  governance: [GRC, ISO, SOC 2, PCI DSS, DORA, HIPAA, FedRAMP]
   project-management: [MVP, OKR, KPI, PoC, TDD, BDD, ATDD]
 polysemous: [MCP, CSP, OCI, CD, SP, ML, IDP, DPO]
 localized:
   - fr: IA
     en: AI
     meaning: Intelligence artificielle
-  - fr: IAG
-    en: GenAI
-    meaning: Intelligence artificielle générative
   - fr: SI
     en: IS
     meaning: Système d'information
@@ -335,6 +332,9 @@ localized:
   - fr: RGPD
     en: GDPR
     meaning: Règlement général sur la protection des données
+  - fr: NIS 2
+    en: NIS2
+    meaning: Directive sur la sécurité des réseaux et des systèmes d'information
   - fr: [DPD, DPO]
     en: DPO
     meaning: Délégué à la protection des données
