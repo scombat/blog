@@ -76,3 +76,32 @@ test("workflows install the browsers through the task that retries", () => {
     /run: pnpm browsers:install/,
   );
 });
+
+for (const file of workflows) {
+  // A tag can be moved to other code; a commit cannot. The comment keeps the version
+  // readable, and Renovate (helpers:pinGitHubActionDigests) updates both.
+  test(`${file}: actions are pinned to a commit`, () => {
+    const text = readFileSync(new URL(file, dir), "utf8");
+    for (const [, use] of text.matchAll(/^\s*-?\s*uses:\s*(.+)$/gm)) {
+      assert.match(
+        use,
+        /^[\w.-]+\/[\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$/,
+        `${file}: "${use}" must be <action>@<commit> # vX.Y.Z`,
+      );
+    }
+  });
+
+  // A secret in the env of a job is given to every step of the job, third-party
+  // actions and package install scripts included. It belongs to the steps that use it.
+  test(`${file}: secrets are given to steps, not to whole jobs`, () => {
+    const text = readFileSync(new URL(file, dir), "utf8");
+    for (const line of text.split("\n")) {
+      if (!/\$\{\{\s*secrets\./.test(line)) continue;
+      const indent = line.length - line.trimStart().length;
+      assert.ok(
+        indent >= 10,
+        `${file}: "${line.trim()}" is set above the step level`,
+      );
+    }
+  });
+}

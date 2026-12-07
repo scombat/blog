@@ -16,11 +16,11 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: jdx/mise-action@v3
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
       - run: pnpm install --frozen-lockfile
       # Chromium renders Mermaid diagrams at build time and runs the end-to-end tests.
       - run: pnpm browsers:install
@@ -30,7 +30,7 @@ jobs:
       # The build deployed to the PR environment, then to production after
       # the merge (scripts/deploy/find-artifact.mjs): what is tested ships.
       - if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site-dist
           path: apps/site/dist
@@ -43,17 +43,17 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: jdx/mise-action@v3
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
       - run: pnpm install --frozen-lockfile
       - id: content
         run: echo "files=$(pnpm --silent check:grammar --changed --list | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
       # The LanguageTool server comes from Maven Central (Java and Maven are on the runner).
       - if: steps.content.outputs.files != ''
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.m2/repository
           key: languagetool-${{ hashFiles('packages/writing/languagetool/pom.xml') }}
@@ -73,24 +73,28 @@ jobs:
       name: preview
       url: ${{ steps.infra.outputs.site_url }}
     env:
-      TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
       TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
       VERSION_TAG: ${{ github.event.pull_request.head.sha }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@v3
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
       - run: pnpm install --frozen-lockfile
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: site-dist
           path: apps/site/dist
+      # The HCP Terraform token only goes to the two steps that talk to HCP.
       - id: infra
         run: pnpm deploy:infra apply preview
+        env:
+          TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
       - run: pnpm deploy:credentials
+        env:
+          TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
       - id: upload
         run: pnpm deploy:upload
         env:
