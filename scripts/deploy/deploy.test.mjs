@@ -1,5 +1,6 @@
 // Unit tests of the deployment logic: pnpm test:scripts
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { CANARY, decide } from "./canary.mjs";
 import { buildPassed, candidateRuns, mergedPull } from "./find-artifact.mjs";
@@ -7,7 +8,9 @@ import { previewWorkspace, retryOnConflict } from "./hcp.mjs";
 import { byVersion } from "./metrics.mjs";
 import {
   evaluate,
+  isPublicSite,
   onlyStaleVersion,
+  publicSmoke,
   requestHeaders,
   smokeAfterDeploy,
 } from "./smoke.mjs";
@@ -129,6 +132,74 @@ describe("smoke checks", () => {
     });
     assert.equal(headers["CF-Access-Client-Id"], "id");
     assert.equal(headers["Cloudflare-Workers-Version-Overrides"], 'blog="v1"');
+  });
+});
+
+// Incident of 2026-12-07: every deployment was green while stevecombat.fr sent
+// visitors to the Cloudflare Access login. The checks all went through the CI
+// service token.
+describe("public checks", () => {
+  const env = {
+    SITE_URL: "https://stevecombat.fr",
+    ACCESS_CLIENT_ID: "id",
+    ACCESS_CLIENT_SECRET: "secret",
+    WORKER_NAME: "blog",
+    VERSION_ID: "v1",
+    EXPECT_VERSION: "abc",
+  };
+  const noWait = { sleep: async () => {} };
+
+  it("only the site's own domain is public", () => {
+    assert.equal(isPublicSite("https://stevecombat.fr"), true);
+    assert.equal(isPublicSite("https://blog.steve.workers.dev"), false);
+    assert.equal(isPublicSite("https://blog-pr-12.steve.workers.dev/"), false);
+  });
+
+  it("asks as a visitor: no Access credentials, no version override", async () => {
+    const seen = [];
+    const failures = await publicSmoke(env, {
+      ...noWait,
+      run: async (e) => {
+        seen.push(requestHeaders(e));
+        return [];
+      },
+    });
+    assert.deepEqual(failures, []);
+    assert.deepEqual(seen.map(Object.keys), [["User-Agent"]]);
+  });
+
+  it("fails when the site sends visitors to a login page", async () => {
+    let runs = 0;
+    const failures = await publicSmoke(env, {
+      ...noWait,
+      attempts: 3,
+      run: async () => {
+        runs++;
+        return ["https://stevecombat.fr/: status 302, expected 200"];
+      },
+    });
+    assert.equal(runs, 3);
+    assert.match(failures[0], /status 302/);
+  });
+
+  it("waits for an Access change to reach the edge", async () => {
+    const answers = [["/: status 302, expected 200"], []];
+    const failures = await publicSmoke(env, {
+      ...noWait,
+      run: async () => answers.shift(),
+    });
+    assert.deepEqual(failures, []);
+  });
+
+  it("the production release runs them after the deployment", () => {
+    const release = readFileSync(
+      new URL("release.mjs", import.meta.url),
+      "utf8",
+    );
+    assert.match(
+      release,
+      /await production\(env\);\s+await requirePublic\(env\);/,
+    );
   });
 });
 
