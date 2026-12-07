@@ -7,7 +7,7 @@
       "outputs": ["dist/**"]
     },
     "build:fixtures": {
-      "dependsOn": ["^build"],
+      "dependsOn": ["^build", "build", "typecheck"],
       "outputs": ["dist-fixtures/**"]
     },
     "lint": {},
