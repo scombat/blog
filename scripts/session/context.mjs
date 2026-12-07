@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // pnpm session:context [--json] — what a work session starts from (flow 13 of the
-// framing): the current branch, the open pull requests, the open alerts and the state
-// of the method review. The Claude Code session start hook prints it for Claude;
+// framing): the current branch and how far it is behind main, the open pull requests,
+// the open alerts and the state of the method review. The Claude Code session start hook prints it for Claude;
 // Steve gets the same picture by hand.
 //
 // Alerts are the open issues labelled `deploy-failure` (opened by the deploy workflow
@@ -115,24 +115,46 @@ export async function github(slug, api = ghApi) {
   };
 }
 
-/** The local part: branch and number of uncommitted changes. */
+/** The branch every change is merged into, as the clone knows it. */
+export const MAIN = "origin/main";
+
+/**
+ * The local part: branch, number of uncommitted changes, and how many commits of
+ * `origin/main` the checkout does not have. A clone behind main runs older hooks,
+ * skills and tools than the ones the method describes.
+ *
+ * `origin/main` is refreshed first, without waiting more than a few seconds and
+ * without ever asking for a password; when the fetch fails (no network), the count
+ * uses what the last fetch knew.
+ */
 export function local(root = ROOT) {
-  const git = (args) => {
+  const git = (args, options = {}) => {
     try {
       return execFileSync("git", args, {
         cwd: root,
         encoding: "utf8",
         stdio: ["ignore", "pipe", "ignore"],
+        ...options,
       }).trim();
     } catch {
       return undefined;
     }
   };
   const status = git(["status", "--porcelain"]) ?? "";
+  const slug = repoSlug(git(["remote", "get-url", "origin"]));
+  git(["fetch", "--quiet", "origin", "main"], {
+    timeout: TIMEOUT,
+    env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
+  });
+  const behind = Number.parseInt(
+    git(["rev-list", "--count", `HEAD..${MAIN}`]) ?? "",
+    10,
+  );
   return {
     branch: git(["branch", "--show-current"]) || "(detached HEAD)",
     uncommitted: status ? status.split("\n").length : 0,
-    slug: repoSlug(git(["remote", "get-url", "origin"])),
+    behind: Number.isNaN(behind) ? undefined : behind,
+    slug,
   };
 }
 
@@ -155,6 +177,13 @@ export function format({ local: l, github: g, method: m }) {
   const lines = [
     `Branch: ${l.branch}${l.uncommitted ? ` (${l.uncommitted} uncommitted change(s))` : ""}`,
   ];
+  if (l.behind) {
+    lines.push(
+      `Behind ${MAIN} by ${l.behind} commit(s): the hooks, skills and tools of this checkout may be outdated. ${
+        l.branch === "main" ? "Pull main" : `Rebase on ${MAIN}`
+      } before working.`,
+    );
+  }
   const section = (title, part, line) => {
     if (part.error) return lines.push(`${title}: not read (${part.error}).`);
     if (!part.value.length) return lines.push(`${title}: none.`);

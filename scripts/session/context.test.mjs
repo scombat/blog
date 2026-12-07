@@ -1,7 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { ALERT_LABEL, format, github, repoSlug } from "./context.mjs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, realpathSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { ALERT_LABEL, format, github, local, repoSlug } from "./context.mjs";
 
 test("repo slug from the usual remote URLs", () => {
   assert.equal(repoSlug("https://github.com/scombat/blog"), "scombat/blog");
@@ -99,6 +102,69 @@ const base = {
   },
   method: { due: false, reviewed: "2026-12-06", reasons: [], broken: [] },
 };
+
+test("local: a checkout behind origin/main says by how many commits", (t) => {
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "session-context-")));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const git = (cwd, ...args) =>
+    execFileSync(
+      "git",
+      [
+        "-c",
+        "user.name=Test",
+        "-c",
+        "user.email=test@example.com",
+        "-c",
+        "commit.gpgsign=false",
+        ...args,
+      ],
+      { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+    );
+  const origin = join(dir, "origin");
+  const clone = join(dir, "clone");
+  git(dir, "init", "--quiet", "--initial-branch=main", origin);
+  git(origin, "commit", "--quiet", "--allow-empty", "-m", "first");
+  git(dir, "clone", "--quiet", origin, clone);
+  assert.equal(local(clone).behind, 0);
+
+  // Two commits land on main after the clone: the fetch is part of the reading.
+  git(origin, "commit", "--quiet", "--allow-empty", "-m", "second");
+  git(origin, "commit", "--quiet", "--allow-empty", "-m", "third");
+  assert.equal(local(clone).behind, 2);
+
+  // A work branch cut from the old main is behind as well.
+  git(clone, "switch", "--quiet", "-c", "feat/x");
+  git(clone, "commit", "--quiet", "--allow-empty", "-m", "work");
+  assert.deepEqual(
+    { branch: local(clone).branch, behind: local(clone).behind },
+    { branch: "feat/x", behind: 2 },
+  );
+
+  // The origin is gone (no network): the count uses the last fetch, no failure.
+  rmSync(origin, { recursive: true, force: true });
+  assert.equal(local(clone).behind, 2);
+});
+
+test("local: no origin, no count", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "session-context-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  execFileSync("git", ["init", "--quiet", "--initial-branch=main", dir]);
+  assert.equal(local(dir).behind, undefined);
+});
+
+test("format: a checkout behind main says what to do", () => {
+  const on = (branch) =>
+    format({ ...base, local: { branch, uncommitted: 0, behind: 3 } });
+  assert.match(
+    on("main"),
+    /^Behind origin\/main by 3 commit\(s\): the hooks, skills and tools of this checkout may be outdated\. Pull main before working\.$/m,
+  );
+  assert.match(on("feat/x"), /Rebase on origin\/main before working\.$/m);
+  assert.doesNotMatch(
+    format({ ...base, local: { branch: "main", uncommitted: 0, behind: 0 } }),
+    /Behind/,
+  );
+});
 
 test("format: a quiet start", () => {
   assert.equal(
