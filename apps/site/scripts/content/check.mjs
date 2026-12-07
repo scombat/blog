@@ -390,7 +390,14 @@ async function main() {
   for (const f of files) {
     if (claimed.has(f)) continue;
     if (!existsSync(f)) {
-      // A deleted file staged in a commit: nothing to check.
+      // A deleted content file staged in a commit: nothing to check. Anything else
+      // is a mistyped name: say so, a check never passes because it checked nothing.
+      if (/\.mdx?$/.test(f) && roots.some((r) => f.startsWith(r + sep)))
+        continue;
+      console.error(
+        `${display(f)}: error: no such file (check:content takes content files)`,
+      );
+      errors++;
       continue;
     }
     if (/\.mdx?$/.test(f) && roots.some((r) => f.startsWith(r + sep))) {

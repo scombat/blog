@@ -189,14 +189,17 @@ Claude; the translation itself is written by hand or by Claude, then read in ful
 
 | Task                                        | What it does                                                         |
 | ------------------------------------------- | -------------------------------------------------------------------- |
-| `pnpm translate:status [files...]`          | State of the English version of each piece                           |
-| `pnpm translate:check [files...]`           | The same as a check: pre-commit hook and CI, fails on errors         |
+| `pnpm translate:status [pieces...]`         | State of the English version of each piece                           |
+| `pnpm translate:check [pieces...]`          | The same as a check: pre-commit hook and CI, fails on errors         |
 | `pnpm translate:sync <piece> --slug <slug>` | Creates the English file as a draft copy of the French one           |
 | `pnpm translate:sync <piece>`               | Copies the copied fields from the French file again                  |
 | `pnpm translate:diff <piece>`               | What changed in French since the translation was stamped             |
 | `pnpm translate:stamp <piece>`              | Syncs, checks the structure, records that the English matches French |
 
-`<piece>` is a French or English file, or a slug (French or English).
+`<piece>` is a French or English file, a slug (French or English), or `<format>/<slug>` as
+`translate:status` prints it (`notes/hello-world`). A name that matches no piece is an error in
+every command, `translate:check` and `check:content` included: a check never passes because it
+checked nothing.
 
 ### The English file
 

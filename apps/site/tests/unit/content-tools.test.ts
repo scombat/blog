@@ -177,23 +177,36 @@ describe("check:content", () => {
     ]);
   });
 
-  test("the CLI fails on errors and passes on warnings", () => {
-    const dir = root({
-      "notes/fr/ok.md": piece("draft: false", "#### Saut\n"),
-      "notes/fr/ko.md": piece("draft: false", "[x](/nulle-part/)\n"),
-    });
-    const run = (...files: string[]) =>
-      execFileSync(
-        "node",
-        [join(scripts, "check.mjs"), "--root", dir, ...files],
-        {
-          encoding: "utf8",
-          stdio: "pipe",
-        },
+  // Four node processes: more than the default 5 seconds on a busy CI runner.
+  test(
+    "the CLI fails on errors and passes on warnings",
+    { timeout: 60_000 },
+    () => {
+      const dir = root({
+        "notes/fr/ok.md": piece("draft: false", "#### Saut\n"),
+        "notes/fr/ko.md": piece("draft: false", "[x](/nulle-part/)\n"),
+      });
+      const run = (...files: string[]) =>
+        execFileSync(
+          "node",
+          [join(scripts, "check.mjs"), "--root", dir, ...files],
+          {
+            encoding: "utf8",
+            stdio: "pipe",
+          },
+        );
+      expect(run(join(dir, "notes/fr/ok.md"))).toMatch(
+        /0 error\(s\), 1 warning/,
       );
-    expect(run(join(dir, "notes/fr/ok.md"))).toMatch(/0 error\(s\), 1 warning/);
-    expect(() => run()).toThrow(/broken internal link/);
-  });
+      expect(() => run()).toThrow(/broken internal link/);
+      // A check never passes because it checked nothing: a slug is not a file.
+      expect(() => run(join(dir, "ok"))).toThrow(/no such file/);
+      // A deleted content file staged in a commit: nothing to check.
+      expect(run(join(dir, "notes/fr/deleted.md"))).toMatch(
+        /0 piece\(s\) checked/,
+      );
+    },
+  );
 });
 
 describe("pnpm new", () => {
