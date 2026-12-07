@@ -114,6 +114,48 @@ export async function smokeAfterDeploy(
   return failures;
 }
 
+/**
+ * True when the address is meant for everyone: the site's own domain. Every
+ * workers.dev address (PR environments, production before the zone) is behind
+ * Cloudflare Access.
+ */
+export function isPublicSite(siteUrl) {
+  return !new URL(siteUrl).hostname.endsWith(".workers.dev");
+}
+
+/**
+ * The smoke checks as a visitor sends them: no Access credentials, no version
+ * override. The other checks go through the CI service token, so they pass on
+ * a site nobody else can open (incident of 2026-12-07: stevecombat.fr sent
+ * every visitor to the Access login while each deployment was green).
+ *
+ * Retried for a short while: an Access change made by the same deployment can
+ * take a moment to reach the edge.
+ */
+export async function publicSmoke(
+  env,
+  {
+    attempts = 6,
+    delayMs = 10_000,
+    run = smoke,
+    sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+  } = {},
+) {
+  const visitor = {
+    ...env,
+    ACCESS_CLIENT_ID: "",
+    ACCESS_CLIENT_SECRET: "",
+    VERSION_ID: "",
+    EXPECT_VERSION: "",
+  };
+  let failures = await run(visitor);
+  for (let i = 1; i < attempts && failures.length > 0; i++) {
+    await sleep(delayMs);
+    failures = await run(visitor);
+  }
+  return failures;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const failures = await smoke();
   if (failures.length > 0) {

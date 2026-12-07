@@ -12,10 +12,33 @@
 import { CANARY, add, decide } from "./canary.mjs";
 import { requireEnv, setOutput, sleep, warn } from "./lib.mjs";
 import { versionMetrics } from "./metrics.mjs";
-import { checks, requestHeaders, smoke, smokeAfterDeploy } from "./smoke.mjs";
+import {
+  checks,
+  isPublicSite,
+  publicSmoke,
+  requestHeaders,
+  smoke,
+  smokeAfterDeploy,
+} from "./smoke.mjs";
 import { currentVersions, deployVersions } from "./wrangler.mjs";
 
 const mode = process.argv[2];
+
+/**
+ * After a production deployment on the site's own domain: the site must answer
+ * a visitor, without credentials. A failure here is not the fault of the
+ * version (no rollback): the deployment fails and the alert issue is opened.
+ */
+async function requirePublic(env) {
+  if (!isPublicSite(env.SITE_URL)) return;
+  const failures = await publicSmoke(env);
+  if (failures.length > 0) {
+    throw new Error(
+      `The version is deployed, but the site does not answer a visitor without credentials (Cloudflare Access?):\n- ${failures.join("\n- ")}`,
+    );
+  }
+  console.log(`Public checks passed on ${env.SITE_URL}.`);
+}
 
 /** One round of synthetic traffic, pinned to a version: counts 5xx. */
 async function syntheticRound(env, versionId) {
@@ -180,8 +203,10 @@ try {
       "CLOUDFLARE_ACCOUNT_ID",
     ),
   };
-  if (mode === "production") await production(env);
-  else if (mode === "preview") await preview(env);
+  if (mode === "production") {
+    await production(env);
+    await requirePublic(env);
+  } else if (mode === "preview") await preview(env);
   else throw new Error("Usage: release.mjs <production|preview>");
 } catch (error) {
   console.error(error.message);

@@ -51,6 +51,17 @@ here were made by Steve; change them in a PR he approves.
 Runs are remote in HCP Terraform: the Cloudflare token stays in HCP. Check
 locally with `pnpm infra:check` (format, init without backend, validate).
 
+Cloudflare Access (`infra/terraform/prod/access.tf`) has two applications:
+
+- `blog: workers.dev` covers every Worker of the account (`all_workers`):
+  the PR environments as soon as they exist, and production before the
+  zone. Access is attached to the Workers themselves, so it applies on every
+  address they answer on, custom domains included.
+- `blog: stevecombat.fr (public)`, once the zone is active, lets everyone
+  reach the production Worker (bypass policy), as Cloudflare documents for a
+  public Worker in a protected account. That Worker has no workers.dev
+  address any more, so only stevecombat.fr and www are public.
+
 ## Flows
 
 ### Pull request (`.github/workflows/ci.yml`, job `preview`)
@@ -85,7 +96,10 @@ production has been deployed once.
    the new version (`Cloudflare-Workers-Version-Overrides`), 10 minutes of
    synthetic traffic on both versions plus real-traffic errors per version
    (GraphQL Analytics), then promotion to 100 % and a presence check. Any
-   failure rolls back to the previous version.
+   failure rolls back to the previous version. Last, on the site's own
+   domain, the same checks run as a visitor sends them, without the Access
+   service token: if the site does not answer the public, the deployment
+   fails (no rollback: the version is not the cause).
 5. On failure, `pnpm deploy:alert` opens (or comments on) a
    `deploy-failure` issue.
 
