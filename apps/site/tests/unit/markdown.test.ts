@@ -8,6 +8,11 @@ import { VFile } from "vfile";
 import remarkCallouts, {
   parseCalloutMarker,
 } from "../../src/markdown/remark-callouts.mjs";
+import remarkTimeline, {
+  displayUrl,
+  parseHead,
+  splitLines,
+} from "../../src/markdown/remark-timeline.mjs";
 import rehypeCode, {
   blockKind,
   localeOf,
@@ -31,6 +36,7 @@ async function md(source: string, path = "src/content/articles/fr/x.md") {
   const out = await unified()
     .use(remarkParse)
     .use(remarkGfm)
+    .use(remarkTimeline)
     .use(remarkCallouts)
     .use(remarkRehype)
     .use(rehypeCode)
@@ -69,6 +75,80 @@ describe("callouts", () => {
   });
   it("leaves plain quotes alone", async () => {
     expect(await md("> Une citation.")).toContain("<blockquote>");
+  });
+});
+
+describe("timeline", () => {
+  const source = [
+    "> [!timeline] git log --reverse vllm",
+    "> - juin 2023 · Naissance de vLLM (UC Berkeley)",
+    ">   Lancement public par le *Sky Computing Lab*.",
+    ">   [blog](https://vllm.ai/blog/vllm) [article](https://arxiv.org/abs/2309.06180)",
+    "> - `o` juil. 2024 · Linux Foundation",
+    ">   Le projet rejoint la fondation.",
+  ].join("\n");
+
+  it("parses the first line of a milestone", () => {
+    expect(parseHead("juin 2023 · Naissance de vLLM (UC Berkeley)")).toEqual({
+      date: "juin 2023",
+      title: "Naissance de vLLM",
+      ref: "(UC Berkeley)",
+    });
+    expect(parseHead("mai 2025 · PyTorch Foundation")).toEqual({
+      date: "mai 2025",
+      title: "PyTorch Foundation",
+      ref: undefined,
+    });
+    expect(() => parseHead("juin 2023 Naissance")).toThrow(/date · title/);
+  });
+  it("splits lines and shortens URLs", () => {
+    const lines = splitLines([
+      { type: "text", value: "a\nb" },
+      { type: "break" },
+      { type: "text", value: "c" },
+    ]);
+    expect(lines.map((l) => l.map((n) => n.value).join(""))).toEqual([
+      "a",
+      "b",
+      "c",
+    ]);
+    expect(displayUrl("https://www.vllm.ai/blog/")).toBe("vllm.ai/blog");
+  });
+  it("renders the git log timeline", async () => {
+    const html = await md(source);
+    expect(html).toContain(
+      '<figure class="tl" role="group" aria-label="git log --reverse vllm">',
+    );
+    expect(html).toContain("<code>git log --reverse vllm</code>");
+    expect(html).toContain('<span class="tl-date">juin 2023</span>');
+    expect(html).toContain('<span class="tl-g" aria-hidden="true">*</span>');
+    expect(html).toContain(
+      '<p class="tl-title">Naissance de vLLM <span class="tl-ref">(UC Berkeley)</span></p>',
+    );
+    expect(html).toContain(
+      '<p class="tl-text">Lancement public par le <em>Sky Computing Lab</em>.</p>',
+    );
+    expect(html).toContain(
+      '<a href="https://arxiv.org/abs/2309.06180" class="tl-link"><span class="tl-chip">article</span><span class="tl-url">arxiv.org/abs/2309.06180</span></a>',
+    );
+    expect(html).toContain('<li class="tl-item minor">');
+    expect(html).toContain('<span class="tl-g" aria-hidden="true">o</span>');
+    expect(html).not.toContain("blockquote");
+  });
+  it("labels a timeline without a command by locale", async () => {
+    const body = "> [!timeline]\n> - 2023 · Un jalon";
+    expect(await md(body)).toContain('aria-label="Frise chronologique"');
+    expect(await md(body, "src/content/articles/en/x.md")).toContain(
+      'aria-label="Timeline"',
+    );
+  });
+  it("rejects malformed timelines", async () => {
+    await expect(md("> [!timeline]\n> Pas de liste.")).rejects.toThrow(
+      /needs a list/,
+    );
+    await expect(md("> [!timeline]\n> - `x` 2023 · Jalon")).rejects.toThrow(
+      /Unknown timeline marker/,
+    );
   });
 });
 
