@@ -71,6 +71,18 @@ test("article page: highlight, meta, episodes, end of article", async ({
   ).toBeVisible();
 });
 
+test("a timeline renders as a git log", async ({ page }) => {
+  await page.goto("/articles/canary-cloudflare-workers/");
+  const tl = page.locator("figure.tl");
+  await expect(tl.locator(".tl-cmd")).toHaveText("$ git log --reverse canary");
+  await expect(tl.locator(".tl-item")).toHaveCount(3);
+  await expect(tl.locator(".tl-item.minor .tl-g")).toHaveText("o");
+  await expect(tl.locator(".tl-link")).toHaveAttribute(
+    "href",
+    "https://developers.cloudflare.com/workers/",
+  );
+});
+
 test("dossier page shows planned episodes as TODO, last line with └──", async ({
   page,
 }) => {

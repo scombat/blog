@@ -20,6 +20,16 @@ flowchart LR
   C -->|5xx > 1 %| E[Rollback]:::key
 ```
 
+> [!timeline] git log --reverse canary
+>
+> - janv. 2025 · Premier déploiement (v1)
+>   Tout le trafic bascule d'un coup.
+>   [doc](https://developers.cloudflare.com/workers/)
+> - `o` mars 2025 · Nouvelle équipe
+>   L'équipe plateforme reprend le service.
+> - juin 2025 · Déploiement progressif (HEAD)
+>   Canary à 10 % avec rollback automatique.
+
 ## Les seuils
 
 Le taux d'erreur de la nouvelle version est comparé à celui de la version en place.

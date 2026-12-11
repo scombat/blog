@@ -148,3 +148,152 @@ html[data-theme="dark"] .cb .ln span {
 .cp.done {
   color: var(--ok);
 }
+
+/* Timeline ("git log"), rendered by src/markdown/remark-timeline.mjs (docs/design.md). */
+.tl {
+  margin: 0 0 1.5em;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--code-bg);
+}
+.tl-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  font: 500 0.8rem var(--font-mono);
+  color: var(--text-3);
+  border-bottom: 1px solid var(--line);
+}
+.tl-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+.tl-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--chip-line);
+}
+.tl-body {
+  padding: 14px 18px 16px;
+  font: 0.86rem/1.65 var(--font-mono);
+}
+.tl-cmd {
+  margin: 0 0 12px;
+}
+.prose .tl-cmd code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: var(--text);
+}
+.tl-prompt {
+  color: var(--text-3);
+  user-select: none;
+}
+.prose .tl-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.prose .tl-item {
+  display: grid;
+  grid-template-columns: 7em 1.4em 1fr;
+  column-gap: 0.6em;
+  margin: 0;
+  padding: 0 0 14px;
+}
+.prose .tl-item:last-child {
+  padding-bottom: 0;
+}
+.tl-date {
+  color: var(--text-3);
+  text-align: right;
+  white-space: nowrap;
+}
+/* The graph: a glyph per milestone, a thin accent line down to the next one. */
+.tl-g {
+  position: relative;
+  color: var(--accent);
+  text-align: center;
+  user-select: none;
+}
+.tl-g::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 1.6em;
+  bottom: -14px;
+  width: 1px;
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.tl-item:last-child .tl-g::after {
+  display: none;
+}
+.tl-item.minor .tl-g {
+  color: var(--text-3);
+}
+.tl-item.minor .tl-title {
+  color: var(--text-2);
+}
+.tl-main {
+  min-width: 0;
+}
+.prose .tl-main p {
+  margin: 0;
+}
+.tl-ref {
+  color: var(--accent);
+}
+.prose .tl-text {
+  margin-top: 2px;
+  font: 0.95rem/1.55 var(--font-sans);
+  color: var(--text-2);
+}
+.prose .tl-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 6px;
+  font-size: 0.76rem;
+}
+.prose .tl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  flex-wrap: wrap;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+.tl-chip {
+  border: 0.25px solid var(--chip-line);
+  border-radius: 99px;
+  padding: 0 8px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.prose .tl-link:hover .tl-chip {
+  border-color: var(--accent);
+}
+.prose .tl-link:hover .tl-url {
+  text-decoration: underline;
+}
+/* Narrow screens: the date goes above the title, the graph stays on the left. */
+@media (max-width: 560px) {
+  .prose .tl-item {
+    grid-template-columns: 1.4em 1fr;
+  }
+  .tl-date {
+    grid-column: 2;
+    text-align: left;
+  }
+  .tl-g {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+  .tl-main {
+    grid-column: 2;
+  }
+}
