@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-06",
+  "reviewed": "2026-12-12",
   "files": {
     ".claude/hooks/check-content.mjs": "8e935c6918220386",
     ".claude/hooks/check-content.test.mjs": "5c4453875d766037",
@@ -22,6 +22,6 @@
     ".claude/skills/translate/SKILL.md": "252dc7afb1d8264f",
     ".claude/skills/translate/second-reading.md": "191ce223054543e6",
     ".claude/structure.test.mjs": "174e2c49d37647ef",
-    "CLAUDE.md": "bfd589c6ab44bf4f"
+    "CLAUDE.md": "10362bea45bb61e0"
   }
 }

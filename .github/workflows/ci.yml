@@ -66,14 +66,13 @@ jobs:
   # from forks: they get no secrets.
   preview:
     needs: ci
-    # Skipped until the HCP Terraform setup exists (docs/infrastructure.md).
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && vars.TF_CLOUD_ORGANIZATION != ''
+    # Skipped until the setup exists (docs/infrastructure.md).
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && vars.CLOUDFLARE_ACCOUNT_ID != ''
     runs-on: ubuntu-latest
     environment:
       name: preview
       url: ${{ steps.infra.outputs.site_url }}
     env:
-      TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
       VERSION_TAG: ${{ github.event.pull_request.head.sha }}
@@ -87,14 +86,26 @@ jobs:
         with:
           name: site-dist
           path: apps/site/dist
-      # The HCP Terraform token only goes to the two steps that talk to HCP.
+      # The Terraform secrets only go to the steps that run Terraform.
+      # What the merge will change in production, read before approving.
+      - run: pnpm deploy:infra plan prod
+        env:
+          CLOUDFLARE_TERRAFORM_TOKEN: ${{ secrets.CLOUDFLARE_TERRAFORM_TOKEN }}
+          TF_STATE_ACCESS_KEY_ID: ${{ secrets.TF_STATE_ACCESS_KEY_ID }}
+          TF_STATE_SECRET_ACCESS_KEY: ${{ secrets.TF_STATE_SECRET_ACCESS_KEY }}
+          TF_VAR_ACCESS_EMAIL: ${{ secrets.TF_VAR_ACCESS_EMAIL }}
+          TF_VAR_CONTACT_FORWARD_TO: ${{ secrets.TF_VAR_CONTACT_FORWARD_TO }}
       - id: infra
         run: pnpm deploy:infra apply preview
         env:
-          TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
+          CLOUDFLARE_TERRAFORM_TOKEN: ${{ secrets.CLOUDFLARE_TERRAFORM_TOKEN }}
+          TF_STATE_ACCESS_KEY_ID: ${{ secrets.TF_STATE_ACCESS_KEY_ID }}
+          TF_STATE_SECRET_ACCESS_KEY: ${{ secrets.TF_STATE_SECRET_ACCESS_KEY }}
       - run: pnpm deploy:credentials
         env:
-          TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
+          CLOUDFLARE_TERRAFORM_TOKEN: ${{ secrets.CLOUDFLARE_TERRAFORM_TOKEN }}
+          TF_STATE_ACCESS_KEY_ID: ${{ secrets.TF_STATE_ACCESS_KEY_ID }}
+          TF_STATE_SECRET_ACCESS_KEY: ${{ secrets.TF_STATE_SECRET_ACCESS_KEY }}
       - id: upload
         run: pnpm deploy:upload
         env:

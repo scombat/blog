@@ -1,78 +1,71 @@
-// Applies or destroys the infrastructure through HCP Terraform (remote runs:
-// the Cloudflare token never leaves HCP). CI only: Claude sessions are
-// blocked from apply/destroy by .claude/hooks/guard-bash.mjs.
+// Plans, applies or destroys the infrastructure. CI only: Claude sessions
+// are blocked from it by .claude/hooks/guard-bash.mjs and lib.mjs.
 //
+//   node scripts/deploy/infra.mjs plan prod
 //   node scripts/deploy/infra.mjs apply prod
 //   PR_NUMBER=12 node scripts/deploy/infra.mjs apply preview
 //   PR_NUMBER=12 node scripts/deploy/infra.mjs destroy preview
+import { requireEnv, setOutput } from "./lib.mjs";
 import {
-  PROD_WORKSPACE,
-  ensurePreviewWorkspace,
-  findWorkspace,
+  PROD_STATE,
   init,
   output,
-  previewWorkspace,
-  safeDeleteWorkspace,
+  previewState,
   terraform,
-  writePreviewVars,
-} from "./hcp.mjs";
-import { requireEnv, setOutput } from "./lib.mjs";
+} from "./terraform.mjs";
 
 const [action, root] = process.argv.slice(2);
 
-async function main() {
-  if (root === "prod" && action === "apply") {
-    init("prod", PROD_WORKSPACE);
-    terraform("prod", PROD_WORKSPACE, [
-      "apply",
-      "-input=false",
-      "-auto-approve",
-    ]);
-    setOutput("site_url", output("prod", PROD_WORKSPACE, "site_url"));
-    setOutput("worker_name", output("prod", PROD_WORKSPACE, "worker_name"));
+// A run waits for the lock of another one (a PR plan during a deployment)
+// instead of failing at once.
+const LOCK = "-lock-timeout=10m";
+
+function main() {
+  if (root === "prod" && action === "plan") {
+    init("prod", PROD_STATE);
+    terraform("prod", ["plan", "-input=false", LOCK]);
     return;
   }
 
-  if (root === "preview") {
-    const { PR_NUMBER } = requireEnv("PR_NUMBER");
-    const workspace = previewWorkspace(PR_NUMBER);
-    writePreviewVars(PR_NUMBER);
-
-    if (action === "apply") {
-      await ensurePreviewWorkspace(workspace);
-      init("preview", workspace);
-      terraform("preview", workspace, [
-        "apply",
-        "-input=false",
-        "-auto-approve",
-      ]);
-      setOutput("site_url", output("preview", workspace, "site_url"));
-      setOutput("worker_name", output("preview", workspace, "worker_name"));
-      return;
-    }
-
-    if (action === "destroy") {
-      if (!(await findWorkspace(workspace))) {
-        console.log(`No workspace ${workspace}: nothing to destroy.`);
-        return;
-      }
-      init("preview", workspace);
-      terraform("preview", workspace, [
-        "apply",
-        "-destroy",
-        "-input=false",
-        "-auto-approve",
-      ]);
-      await safeDeleteWorkspace(workspace);
-      console.log(`Workspace ${workspace} destroyed and deleted.`);
-      return;
-    }
+  if (root === "prod" && action === "apply") {
+    init("prod", PROD_STATE);
+    terraform("prod", ["apply", "-input=false", "-auto-approve", LOCK]);
+    setOutput("site_url", output("prod", "site_url"));
+    setOutput("worker_name", output("prod", "worker_name"));
+    return;
   }
 
-  throw new Error("Usage: infra.mjs <apply|destroy> <prod|preview>");
+  if (root === "preview" && (action === "apply" || action === "destroy")) {
+    const { PR_NUMBER } = requireEnv("PR_NUMBER");
+    const state = previewState(PR_NUMBER);
+    process.env.TF_VAR_pr_number = String(Number(PR_NUMBER));
+    init("preview", state);
+
+    if (action === "apply") {
+      terraform("preview", ["apply", "-input=false", "-auto-approve", LOCK]);
+      setOutput("site_url", output("preview", "site_url"));
+      setOutput("worker_name", output("preview", "worker_name"));
+      return;
+    }
+
+    // An empty state (no environment was ever created) destroys nothing.
+    terraform("preview", [
+      "apply",
+      "-destroy",
+      "-input=false",
+      "-auto-approve",
+      LOCK,
+    ]);
+    console.log(`Environment of PR ${PR_NUMBER} destroyed (${state}).`);
+    return;
+  }
+
+  throw new Error("Usage: infra.mjs <plan|apply|destroy> <prod|preview>");
 }
 
-main().catch((error) => {
+try {
+  main();
+} catch (error) {
   console.error(error.message);
   process.exit(1);
-});
+}
