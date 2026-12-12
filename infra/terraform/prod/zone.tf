@@ -68,6 +68,12 @@ resource "cloudflare_zone_dnssec" "site" {
   count   = local.zone_count
   zone_id = local.zone_id
   status  = "active"
+
+  # OVH publishes this key: a new one breaks the domain until the DS record
+  # is replaced there.
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 # Only Let's Encrypt and Google Trust Services (Cloudflare's CAs) may issue

@@ -46,3 +46,37 @@ test("email routing DNS is never declared for the apex", () => {
     assert.doesNotMatch(block, /name\s*=\s*var\.domain\b/);
   }
 });
+
+// Incident of 2026-12-11 (HCP Terraform breach): the state was rebuilt with
+// import blocks. A mistake there must never delete what cannot be recreated
+// as it was: the zone (its name servers are delegated at OVH), DNSSEC (OVH
+// publishes its key) and the media bucket.
+test("the zone, DNSSEC and the media bucket refuse to be destroyed", () => {
+  const main = readFileSync(
+    new URL("../infra/terraform/prod/main.tf", import.meta.url),
+    "utf8",
+  );
+  for (const [text, resource] of [
+    [main, 'resource "cloudflare_zone" "site"'],
+    [main, 'resource "cloudflare_r2_bucket" "media"'],
+    [zone, 'resource "cloudflare_zone_dnssec" "site"'],
+  ]) {
+    const block = text.slice(text.indexOf(resource)).match(/^[^]*?\n}/)?.[0];
+    assert.ok(block, resource);
+    assert.match(block, /prevent_destroy\s*=\s*true/, resource);
+  }
+});
+
+// The state lives in the private R2 bucket, locked by a lock file.
+test("both roots keep their state in the R2 bucket, locked", () => {
+  for (const root of ["prod", "preview"]) {
+    const versions = readFileSync(
+      new URL(`../infra/terraform/${root}/versions.tf`, import.meta.url),
+      "utf8",
+    );
+    assert.match(versions, /backend "s3"/, root);
+    assert.match(versions, /bucket\s*=\s*"blog-tfstate"/, root);
+    assert.match(versions, /use_lockfile\s*=\s*true/, root);
+    assert.doesNotMatch(versions, /cloud\s*\{/, root);
+  }
+});

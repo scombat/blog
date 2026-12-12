@@ -1,7 +1,6 @@
 # API token used by Wrangler in CI to upload Worker versions, run the gradual
 # deployment and read the canary metrics. Terraform creates and rotates it;
-# CI reads it from this workspace's outputs, so GitHub only holds the HCP
-# Terraform token (decided by Steve, see docs/infrastructure.md).
+# CI reads it from the state outputs (docs/infrastructure.md).
 
 data "cloudflare_account_api_token_permission_groups_list" "workers_scripts_write" {
   account_id = var.account_id

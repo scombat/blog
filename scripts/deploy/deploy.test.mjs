@@ -4,7 +4,6 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { CANARY, decide } from "./canary.mjs";
 import { buildPassed, candidateRuns, mergedPull } from "./find-artifact.mjs";
-import { previewWorkspace, retryOnConflict } from "./hcp.mjs";
 import { byVersion } from "./metrics.mjs";
 import {
   evaluate,
@@ -14,6 +13,7 @@ import {
   requestHeaders,
   smokeAfterDeploy,
 } from "./smoke.mjs";
+import { previewState, terraformEnv } from "./terraform.mjs";
 import {
   latestDeployment,
   parseOutputFile,
@@ -293,44 +293,50 @@ describe("artifact lookup", () => {
   });
 });
 
-describe("preview workspaces", () => {
-  // Incident of 2026-12-06 (PR 14): safe-delete answered 409 right after the
-  // destroy and the empty workspace was left behind.
-  it("retries a workspace action while HCP Terraform answers 409", async () => {
-    let calls = 0;
-    const result = await retryOnConflict(
-      async () => {
-        calls++;
-        if (calls < 3) throw Object.assign(new Error("busy"), { status: 409 });
-        return "deleted";
-      },
-      { sleep: async () => {} },
-    );
-    assert.equal(result, "deleted");
-    assert.equal(calls, 3);
-  });
+describe("terraform runs", () => {
+  const secrets = {
+    CLOUDFLARE_ACCOUNT_ID: "acc",
+    CLOUDFLARE_TERRAFORM_TOKEN: "cf",
+    TF_STATE_ACCESS_KEY_ID: "key",
+    TF_STATE_SECRET_ACCESS_KEY: "secret",
+  };
 
-  it("does not retry other errors, and gives up after the last attempt", async () => {
-    let calls = 0;
-    const fail = (status) => async () => {
-      calls++;
-      throw Object.assign(new Error("x"), { status });
-    };
-    await assert.rejects(retryOnConflict(fail(500), { sleep: async () => {} }));
-    assert.equal(calls, 1);
-    calls = 0;
-    await assert.rejects(
-      retryOnConflict(fail(409), { attempts: 3, sleep: async () => {} }),
-    );
-    assert.equal(calls, 3);
-  });
-
-  it("names the workspace after the PR", () => {
-    assert.equal(previewWorkspace(12), "blog-pr-12");
+  it("keeps each PR environment in its own state", () => {
+    assert.equal(previewState(12), "preview/pr-12/terraform.tfstate");
   });
   it("rejects anything that is not a PR number", () => {
-    for (const bad of ["0", "-1", "12; rm", "", "1.5"])
-      assert.throws(() => previewWorkspace(bad));
+    for (const bad of ["0", "-1", "12; rm", "", "1.5", "../prod"])
+      assert.throws(() => previewState(bad));
+  });
+
+  it("points the s3 backend at the account's R2 and hands over the secrets", () => {
+    const env = terraformEnv(secrets);
+    assert.equal(
+      env.AWS_ENDPOINT_URL_S3,
+      "https://acc.r2.cloudflarestorage.com",
+    );
+    assert.equal(env.AWS_ACCESS_KEY_ID, "key");
+    assert.equal(env.AWS_SECRET_ACCESS_KEY, "secret");
+    assert.equal(env.CLOUDFLARE_API_TOKEN, "cf");
+    assert.equal(env.TF_VAR_account_id, "acc");
+    assert.equal(env.TF_VAR_access_email, undefined);
+  });
+
+  it("passes the personal addresses as Terraform variables when given", () => {
+    const env = terraformEnv({
+      ...secrets,
+      TF_VAR_ACCESS_EMAIL: "a",
+      TF_VAR_CONTACT_FORWARD_TO: "b",
+    });
+    assert.equal(env.TF_VAR_access_email, "a");
+    assert.equal(env.TF_VAR_contact_forward_to, "b");
+  });
+
+  it("refuses to run without every secret", () => {
+    assert.throws(
+      () => terraformEnv({ ...secrets, TF_STATE_SECRET_ACCESS_KEY: "" }),
+      /TF_STATE_SECRET_ACCESS_KEY/,
+    );
   });
 });
 

@@ -6,6 +6,11 @@ resource "cloudflare_zone" "site" {
     id = var.account_id
   }
   name = var.domain
+
+  # Deleting it would change the name servers delegated at OVH.
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "cloudflare_worker" "site" {
@@ -28,4 +33,8 @@ resource "cloudflare_worker" "site" {
 resource "cloudflare_r2_bucket" "media" {
   account_id = var.account_id
   name       = var.media_bucket_name
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }

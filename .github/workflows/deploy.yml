@@ -19,8 +19,8 @@ concurrency:
 
 jobs:
   deploy:
-    # Skipped until the HCP Terraform setup exists (docs/infrastructure.md).
-    if: vars.TF_CLOUD_ORGANIZATION != '' && github.ref == 'refs/heads/main'
+    # Skipped until the setup exists (docs/infrastructure.md).
+    if: vars.CLOUDFLARE_ACCOUNT_ID != '' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -29,7 +29,6 @@ jobs:
       name: production
       url: ${{ steps.infra.outputs.site_url }}
     env:
-      TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       VERSION_TAG: ${{ github.sha }}
     outputs:
@@ -50,14 +49,20 @@ jobs:
           path: apps/site/dist
           run-id: ${{ steps.artifact.outputs.run_id }}
           github-token: ${{ github.token }}
-      # The HCP Terraform token only goes to the two steps that talk to HCP.
+      # The Terraform secrets only go to the steps that run Terraform.
       - id: infra
         run: pnpm deploy:infra apply prod
         env:
-          TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
+          CLOUDFLARE_TERRAFORM_TOKEN: ${{ secrets.CLOUDFLARE_TERRAFORM_TOKEN }}
+          TF_STATE_ACCESS_KEY_ID: ${{ secrets.TF_STATE_ACCESS_KEY_ID }}
+          TF_STATE_SECRET_ACCESS_KEY: ${{ secrets.TF_STATE_SECRET_ACCESS_KEY }}
+          TF_VAR_ACCESS_EMAIL: ${{ secrets.TF_VAR_ACCESS_EMAIL }}
+          TF_VAR_CONTACT_FORWARD_TO: ${{ secrets.TF_VAR_CONTACT_FORWARD_TO }}
       - run: pnpm deploy:credentials
         env:
-          TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
+          CLOUDFLARE_TERRAFORM_TOKEN: ${{ secrets.CLOUDFLARE_TERRAFORM_TOKEN }}
+          TF_STATE_ACCESS_KEY_ID: ${{ secrets.TF_STATE_ACCESS_KEY_ID }}
+          TF_STATE_SECRET_ACCESS_KEY: ${{ secrets.TF_STATE_SECRET_ACCESS_KEY }}
       - id: upload
         run: pnpm deploy:upload
         env:

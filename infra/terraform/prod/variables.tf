@@ -33,7 +33,7 @@ variable "media_subdomain" {
   default     = "media"
 }
 
-# Personal addresses live in the HCP Terraform workspace, never in the repo.
+# Personal addresses live in GitHub secrets (TF_VAR_*), never in the repo.
 
 variable "access_email" {
   description = "Address allowed through Cloudflare Access (receives the one-time PIN)."

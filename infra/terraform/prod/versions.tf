@@ -1,10 +1,24 @@
 terraform {
   required_version = "~> 1.17"
 
-  # State lives in HCP Terraform. Organization and workspace come from the
-  # TF_CLOUD_ORGANIZATION and TF_WORKSPACE environment variables, so nothing
-  # account-specific is committed.
-  cloud {}
+  # State in the private R2 bucket blog-tfstate (docs/infrastructure.md).
+  # The endpoint (AWS_ENDPOINT_URL_S3) and the bucket's R2 key
+  # (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY) come from the environment,
+  # set by scripts/deploy/terraform.mjs.
+  backend "s3" {
+    bucket       = "blog-tfstate"
+    key          = "prod/terraform.tfstate"
+    region       = "auto"
+    use_lockfile = true
+
+    # R2 speaks the S3 API but is not AWS.
+    use_path_style              = true
+    skip_credentials_validation = true
+    skip_metadata_api_check     = true
+    skip_region_validation      = true
+    skip_requesting_account_id  = true
+    skip_s3_checksum            = true
+  }
 
   required_providers {
     cloudflare = {

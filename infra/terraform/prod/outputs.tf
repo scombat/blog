@@ -32,7 +32,7 @@ output "site_url" {
   value       = var.zone_active ? "https://${var.domain}" : trimsuffix(cloudflare_worker.site.subdomain.url, "/")
 }
 
-# Read by CI (scripts/deploy) with the HCP Terraform token.
+# Read by CI from the state (scripts/deploy, credentials step).
 
 output "wrangler_api_token" {
   value     = cloudflare_account_token.wrangler.value
