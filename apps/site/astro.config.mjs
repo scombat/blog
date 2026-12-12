@@ -7,6 +7,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import rehypeMermaid from "rehype-mermaid";
 import remarkCallouts from "./src/markdown/remark-callouts.mjs";
+import remarkTimeline from "./src/markdown/remark-timeline.mjs";
 import rehypeCode from "./src/markdown/rehype-code.mjs";
 import rehypeHeadingAnchors from "./src/markdown/rehype-heading-anchors.mjs";
 import rehypeFigures from "./src/markdown/rehype-figures.mjs";
@@ -39,7 +40,7 @@ export default defineConfig({
     syntaxHighlight: false,
     // unified (remark/rehype) rather than Sätteri: KaTeX and Mermaid are unified plugins.
     processor: unified({
-      remarkPlugins: [remarkMath, remarkCallouts],
+      remarkPlugins: [remarkMath, remarkTimeline, remarkCallouts],
       rehypePlugins: [
         // First, while code and math are still plain <code> elements it skips.
         rehypeFrenchSpacing,

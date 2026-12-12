@@ -95,6 +95,14 @@ switches `color-scheme`.
   Light label colours were darkened by 2 to 7 % to reach the 4.5:1 contrast ratio.
 - **Images:** frameless, sober caption. **Tables:** zebra, optional grid per table.
   **Quotes:** large, violet « » quotation marks, no border.
+- **Timeline ("git log"):** a terminal block (3 dots, "Terminal" label) holding a
+  `$ git log …` command, then one milestone per row: a readable date on the right of its column
+  ("juin 2023"), the graph glyph, then the title in mono with an optional accent reference
+  (`(tag: v1)`, `(HEAD)`), a sentence in sans and a line of links (hairline chip with the link
+  label, URL in accent without its scheme), both aligned with the title. A violet `*` marks a
+  main milestone, a grey `o` a secondary one; a thin accent line joins them like the graph of
+  `git log`. Under 560px the date goes above the title. Chosen by Steve on 2026-12-11 over
+  Mermaid's timeline, unreadable with our theme.
 - **Diagrams:** Mermaid rendered to SVG at build, violet accent on key steps (`A:::key`),
   following the theme toggle. **Formulas:** KaTeX, centred equations numbered.
 - **Meta:** "mis à jour le" in the date line and a "Ce qui a changé" disclosure.

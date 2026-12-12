@@ -77,6 +77,28 @@ Types: `note`, `tip`, `warning`, `danger`.
 > — Une collègue avisée
 ```
 
+## Timeline
+
+A quote marked `[!timeline]` becomes the "git log" timeline (`docs/design.md`). The text after the
+marker is the command shown on top (optional).
+
+```md
+> [!timeline] git log --reverse vllm
+>
+> - juin 2023 · Naissance de vLLM (UC Berkeley)
+>   Lancement public par le Sky Computing Lab de l'UC Berkeley.
+>   [blog](https://vllm.ai/blog/2023-06-20-vllm)
+> - `o` juil. 2024 · Linux Foundation
+>   Le projet rejoint la fondation.
+```
+
+- One list item per milestone, in order. First line: `date · title`, with an optional reference
+  in parentheses at the end, shown in the accent colour. Short dates (`sept. 2023`) fit the
+  column.
+- Next lines: the text of the milestone, any Markdown. A last line made only of links becomes the
+  link line: the link text is the chip, the URL is shown next to it.
+- `` `o` `` at the start marks a secondary milestone (grey `o` instead of the violet `*`).
+
 ## Diagrams and formulas
 
 ````md
