@@ -86,8 +86,12 @@ Cloudflare Access (`infra/terraform/prod/access.tf`) has two applications:
 ### Pull request (`.github/workflows/ci.yml`, job `preview`)
 
 1. `ci` builds and tests everything, then uploads `apps/site/dist` as the
-   `site-dist` artifact.
-2. `preview` (PRs from this repo only; forks get no secrets):
+   `site-dist` artifact (what production will deploy after the merge), and
+   a second build with the drafts (`build:drafts`) as `site-dist-drafts`.
+2. `preview` (PRs from this repo only; forks get no secrets) deploys
+   `site-dist-drafts`: the PR environment is where a piece is read before
+   `draft: false`. It stays behind Access, and production never takes this
+   build.
    `pnpm deploy:infra plan prod` prints the production plan, what the merge
    will change; `pnpm deploy:infra apply preview` creates the PR's Worker;
    `pnpm deploy:credentials` reads the CI credentials from the production
