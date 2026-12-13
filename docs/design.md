@@ -110,6 +110,11 @@ switches `color-scheme`.
   related content (explicit `related` first, then shared tags).
 - **Heading anchors:** link icon in the left margin, always visible, "Lien copié" bubble.
 - **Footnotes:** at the bottom only.
+- **External links:** links to another site open in a new tab (`target="_blank"`,
+  `rel="noopener"`, the referrer is kept so linked sites see where readers come from), with a
+  small `↗` after the text and a hidden « (nouvel onglet) » for screen readers. Links inside the
+  site, heading anchors and footnote links stay in the same tab. Chosen by Steve on 2026-12-13
+  so readers do not lose the blog.
 - **Print:** no navigation, table of contents or progress bar; the highlight becomes a black
   underline; external links show their URL; code on white with a border.
 
