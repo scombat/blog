@@ -72,7 +72,7 @@ Une fois les requêtes choisies, le scheduler passe la main au model executor. C
 
 Pour comparer les optimisations entre elles, chaque mesure se fait dans les mêmes conditions. Le lab tourne sur un GPU NVIDIA A10G de 24 Go, loué à la minute sur Hugging Face Jobs, avec l'image officielle `vllm/vllm-openai`. Le bench tournera dans le même job pour que la latence réseau ne fausse pas les temps de réponse. Nous utiliserons deux modèles : Qwen2.5-1.5B-Instruct, assez petit pour laisser de la marge au KV cache, et Qwen3-8B, qui remplit déjà bien les 24 Go (une optimisation de la mémoire ne se voit que si la mémoire manque). Le code du lab sera dans un dépôt à part, avec un dossier par billet.
 
-Un serveur ne se comporte pas de la même façon selon les requêtes qu'il reçoit. Le bench rejoue donc trois payload. La première vient de vraies conversations : un échantillon de [WildChat-1M](https://huggingface.co/datasets/allenai/WildChat-1M), tiré du Hub au démarrage du job avec une révision et une graine figées, pour que chaque optimisation rejoue exactement les mêmes requêtes. La deuxième est axée sur le prefill : de longs prompts d'environ 2 000 tokens pour des réponses de 100. La troisième est axée sur le decode : des prompts d'environ 200 tokens pour des réponses de 1 000. Notre article sur la mémoire ajoutera une quatrième charge, avec un préfixe commun, pour mesurer le prefix caching.
+Un serveur ne se comporte pas de la même façon selon les requêtes qu'il reçoit. Le bench rejoue donc trois payloads. La première vient de vraies conversations : un échantillon de [WildChat-1M](https://huggingface.co/datasets/allenai/WildChat-1M), tiré du Hub au démarrage du job avec une révision et une graine figées, pour que chaque optimisation rejoue exactement les mêmes requêtes. La deuxième est axée sur le prefill : de longs prompts d'environ 2 000 tokens pour des réponses de 100. La troisième est axée sur le decode : des prompts d'environ 200 tokens pour des réponses de 1 000. Notre article sur la mémoire ajoutera une quatrième charge, avec un préfixe commun, pour mesurer le prefix caching.
 
 ### Le banc de mesure
 
@@ -94,7 +94,7 @@ Nos SLO, qui définissent le goodput, visent un TTFT p95 sous 1 sec et un TPOT p
 
 ## La baseline
 
-La baseline est le point de départ de notre lab' : `vllm serve` en coupant toutes les optimisations par défaut qui peuvent l'être, le prefix caching (`--no-enable-prefix-caching`) et les CUDA graphs (`--enforce-eager`). Pour le chunked prefill la V1 ne permet pas de le couper[^3] nous jouerons donc sur son budget pour relever les impacts.
+La baseline est le point de départ de notre lab : `vllm serve` en coupant toutes les optimisations par défaut qui peuvent l'être, le prefix caching (`--no-enable-prefix-caching`) et les CUDA graphs (`--enforce-eager`). Pour le chunked prefill, la V1 ne permet pas de le couper[^3], nous jouerons donc sur son budget pour relever les impacts.
 
 Chaque billet du blog partira ensuite de l'état laissé par le précédent, ajoutera son optimisation et comparera les résultats. Les optimisations s'empilent ainsi d'un billet à l'autre, jusqu'à une configuration digne d'un environnement de production.
 
