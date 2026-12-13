@@ -1373,6 +1373,7 @@ GitOps
 go
 Go
 golden
+goodput
 Google
 Gossip
 goulot
@@ -1766,6 +1767,7 @@ loggons
 logiciel
 logicielle
 logiciels
+logits
 logprobs
 logs
 Logstash

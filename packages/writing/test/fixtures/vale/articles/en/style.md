@@ -1,9 +1,11 @@
 ---
 title: English style examples
+translationOf: la-colour-optimisation-francaise
 ---
 
 <!-- Each line that must raise an alert ends with "expect: <check>, ...".
-     Every other line must raise none. Read by test/vale.test.mjs. -->
+     Every other line must raise none, `translationOf` included (a French slug, not
+     prose). Read by test/vale.test.mjs. -->
 
 The colour of the behaviour changes. <!-- expect: GlossaryEN.Spelling, GlossaryEN.Spelling -->
 

@@ -439,6 +439,8 @@ ai:
   - term: top-k
   - term: top-p
   - term: logprobs
+  - term: logits
+  - term: goodput
   - term: KV cache
     avoid: [cache clé-valeur]
     note: "cache clé-valeur : mécanisme LLM"
