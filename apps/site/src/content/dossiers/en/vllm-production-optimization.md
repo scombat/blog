@@ -10,7 +10,8 @@ planned:
   - Scheduling, batching and prefill optimization
 tags: [vllm, inference, inference-optimization, llm]
 translationOf: vllm-optimisation-production
-draft: true
+sourceHash: 2e3a7cff98c3ffb1
+draft: false
 ---
 
 Each post in this series picks up where the previous one left off, adds one optimization to vLLM and measures what it changes, on the same GPU and with the same workloads. The lab code lives in the [`scombat/vllm-lab`](https://github.com/scombat/vllm-lab) repository.

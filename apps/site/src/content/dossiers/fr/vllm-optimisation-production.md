@@ -9,7 +9,7 @@ planned:
   - La gestion de la mémoire
   - Scheduling, batching et optimisation du prefill
 tags: [vllm, inference, optimisation-inference, llm]
-draft: true
+draft: false
 ---
 
 Chaque billet de cette série part de l'état laissé par le précédent, ajoute une optimisation à vLLM et mesure ce qu'elle change, sur le même GPU et avec les mêmes charges. Le code du lab est dans le dépôt [`scombat/vllm-lab`](https://github.com/scombat/vllm-lab).

@@ -5,7 +5,7 @@ date: 2026-12-13
 tags: [vllm, inference, optimisation-inference, llm]
 dossier: vllm-optimisation-production
 episode: 1
-draft: true
+draft: false
 ---
 
 Ce lab vise à amener **vLLM** d'un premier serveur lancé avec ses réglages par défaut jusqu'à une configuration prête pour la production. Nous allons explorer, au fil de nos billets, différentes méthodes d'optimisation, nous allons les mesurer et les expliquer.

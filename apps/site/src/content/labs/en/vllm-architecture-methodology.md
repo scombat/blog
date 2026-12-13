@@ -6,7 +6,8 @@ tags: [vllm, inference, inference-optimization, llm]
 dossier: vllm-production-optimization
 episode: 1
 translationOf: vllm-architecture-methodologie
-draft: true
+sourceHash: b51427971303007b
+draft: false
 ---
 
 This lab aims to take **vLLM** from a first server started with its default settings to a configuration ready for production. Over the course of the series, we will explore different optimization methods, measure them and explain them.
