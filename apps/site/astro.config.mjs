@@ -12,6 +12,7 @@ import rehypeCode from "./src/markdown/rehype-code.mjs";
 import rehypeHeadingAnchors from "./src/markdown/rehype-heading-anchors.mjs";
 import rehypeFigures from "./src/markdown/rehype-figures.mjs";
 import rehypeFrenchSpacing from "./src/markdown/rehype-french-spacing.mjs";
+import rehypeExternalLinks from "./src/markdown/rehype-external-links.mjs";
 import rehypeMermaidTheme, { mermaidConfig } from "./src/markdown/mermaid.mjs";
 import notFoundPages from "./src/integrations/not-found-pages.mjs";
 
@@ -50,6 +51,7 @@ export default defineConfig({
         [rehypeKatex, { output: "html" }],
         rehypeFigures,
         rehypeHeadingAnchors,
+        rehypeExternalLinks,
       ],
     }),
   },

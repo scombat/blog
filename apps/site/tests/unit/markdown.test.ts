@@ -23,6 +23,9 @@ import rehypeCode, {
 } from "../../src/markdown/rehype-code.mjs";
 import rehypeFigures from "../../src/markdown/rehype-figures.mjs";
 import rehypeHeadingAnchors from "../../src/markdown/rehype-heading-anchors.mjs";
+import rehypeExternalLinks, {
+  isExternal,
+} from "../../src/markdown/rehype-external-links.mjs";
 import rehypeFrenchSpacing, {
   NBSP,
   NNBSP,
@@ -42,6 +45,7 @@ async function md(source: string, path = "src/content/articles/fr/x.md") {
     .use(rehypeCode)
     .use(rehypeFigures)
     .use(rehypeHeadingAnchors)
+    .use(rehypeExternalLinks)
     .use(rehypeStringify)
     .process(file);
   return String(out);
@@ -129,7 +133,7 @@ describe("timeline", () => {
       '<p class="tl-text">Lancement public par le <em>Sky Computing Lab</em>.</p>',
     );
     expect(html).toContain(
-      '<a href="https://arxiv.org/abs/2309.06180" class="tl-link"><span class="tl-chip">article</span><span class="tl-url">arxiv.org/abs/2309.06180</span></a>',
+      '<a href="https://arxiv.org/abs/2309.06180" class="tl-link" target="_blank" rel="noopener"><span class="tl-chip">article</span><span class="tl-url">arxiv.org/abs/2309.06180</span><span class="visually-hidden"> (nouvel onglet)</span></a>',
     );
     expect(html).toContain('<li class="tl-item minor">');
     expect(html).toContain('<span class="tl-g" aria-hidden="true">o</span>');
@@ -238,6 +242,51 @@ describe("headings, figures and quotes", () => {
   it("moves a quote attribution into a footer", async () => {
     const html = await md("> Une phrase.\n>\n> — Quelqu'un");
     expect(html).toContain("<footer>Quelqu'un</footer>");
+  });
+});
+
+describe("external links", () => {
+  it("tells external links from the site's own", () => {
+    expect(isExternal("https://vllm.ai/blog")).toBe(true);
+    expect(isExternal("http://example.com")).toBe(true);
+    expect(isExternal("https://stevecombat.fr/labs/x/")).toBe(false);
+    expect(isExternal("https://www.stevecombat.fr/")).toBe(false);
+    expect(isExternal("/labs/x/")).toBe(false);
+    expect(isExternal("#fn-1")).toBe(false);
+    expect(isExternal("mailto:a@b.c")).toBe(false);
+  });
+  it("opens an external link in a new tab with an arrow and a hidden label", async () => {
+    const html = await md("Voir [vLLM](https://vllm.ai).");
+    expect(html).toContain(
+      '<a href="https://vllm.ai" target="_blank" rel="noopener">',
+    );
+    expect(html).toContain(
+      '<span class="ext-arrow" aria-hidden="true">↗</span>',
+    );
+    expect(html).toContain(
+      '<span class="visually-hidden"> (nouvel onglet)</span>',
+    );
+  });
+  it("says new tab in English pages", async () => {
+    const html = await md(
+      "[vLLM](https://vllm.ai)",
+      "src/content/articles/en/x.md",
+    );
+    expect(html).toContain("(new tab)");
+  });
+  it("leaves internal links, anchors and footnotes in the same tab", async () => {
+    const html = await md(
+      "## Titre\n\n[Lab](/labs/x/) et une note[^1].\n\n[^1]: Texte.",
+    );
+    expect(html).not.toContain("_blank");
+    expect(html).not.toContain("ext-arrow");
+  });
+  it("gives timeline chips a new tab but no arrow", async () => {
+    const html = await md(
+      "> [!timeline] git log\n>\n> - juin 2023 · Naissance\n>   [blog](https://vllm.ai/blog)",
+    );
+    expect(html).toContain('target="_blank"');
+    expect(html).not.toContain("ext-arrow");
   });
 });
 

@@ -73,6 +73,17 @@ a:hover {
   text-decoration-color: var(--accent);
   text-decoration-thickness: 3px;
 }
+/* External links open in a new tab and say so (docs/design.md, "External links"). */
+.ext-arrow {
+  display: inline-block;
+  margin-left: 0.15em;
+  font-size: 0.75em;
+  text-decoration: none;
+  color: var(--text-3);
+}
+a:hover .ext-arrow {
+  color: var(--accent);
+}
 /* One focus style everywhere: a thin accent outline on all four sides. */
 :focus-visible {
   outline: 1px solid var(--accent);
