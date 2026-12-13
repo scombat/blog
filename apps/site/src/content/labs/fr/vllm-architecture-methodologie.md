@@ -40,7 +40,7 @@ Il est compatible avec les GPU NVIDIA, AMD et d'autres accélérateurs. Ce lab r
 ### Architecture interne
 
 ```mermaid
-flowchart LR
+flowchart TB
   accTitle: Le parcours d'une requête dans vLLM V1
   C[Client] -->|HTTP| A[API Server]
   A <-->|ZeroMQ| S
