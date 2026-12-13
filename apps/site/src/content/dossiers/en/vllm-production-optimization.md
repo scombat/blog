@@ -5,7 +5,7 @@ date: 2026-12-13
 status: ongoing
 showPlanned: true
 planned:
-  - Inference and its hardware limits
+  - Inference and its hardware constraints
   - Memory management
   - Scheduling, batching and prefill optimization
 tags: [vllm, inference, inference-optimization, llm]
@@ -13,4 +13,4 @@ translationOf: vllm-optimisation-production
 draft: true
 ---
 
-Each post in this series starts from where the previous one left off, adds one optimization to vLLM and measures what it changes, on the same GPU and with the same workloads. The lab code lives in the [`scombat/vllm-lab`](https://github.com/scombat/vllm-lab) repository.
+Each post in this series picks up where the previous one left off, adds one optimization to vLLM and measures what it changes, on the same GPU and with the same workloads. The lab code lives in the [`scombat/vllm-lab`](https://github.com/scombat/vllm-lab) repository.
