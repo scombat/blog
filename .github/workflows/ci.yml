@@ -36,6 +36,18 @@ jobs:
           path: apps/site/dist
           if-no-files-found: error
           retention-days: 90
+      # The PR environment shows drafts: it is where a piece is read before
+      # `draft: false`. This build never reaches production, which only takes
+      # `site-dist`; the environment stays behind Access.
+      - if: github.event_name == 'pull_request'
+        run: pnpm --filter @blog/site build:drafts
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-dist-drafts
+          path: apps/site/dist-drafts
+          if-no-files-found: error
+          retention-days: 7
 
   # Grammar report (LanguageTool) of the content changed by the PR: annotations on
   # the diff and a table in the job summary. A report only, never a required check.
@@ -84,7 +96,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: site-dist
+          name: site-dist-drafts
           path: apps/site/dist
       # The Terraform secrets only go to the steps that run Terraform.
       # What the merge will change in production, read before approving.
