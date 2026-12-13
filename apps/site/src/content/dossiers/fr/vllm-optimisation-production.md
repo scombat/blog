@@ -1,5 +1,5 @@
 ---
-title: "Optimiser vLLM : chaque réglage mesuré, du premier lancement à la production"
+title: "Optimiser vLLM pour la production"
 description: "Une série de labs pour amener vLLM de ses réglages par défaut à une configuration de production, chaque optimisation mesurée sur un vrai GPU."
 date: 2026-12-13
 status: ongoing
