@@ -1,5 +1,5 @@
 ---
-title: "Comment vLLM fonctionne vraiment : architecture et méthode de mesure"
+title: "vLLM : architecture et protocole de mesure"
 description: "Le parcours d'une requête dans vLLM V1, du serveur d'API au GPU, et la méthode qui servira à mesurer chaque optimisation de la série."
 date: 2026-12-13
 tags: [vllm, inference, optimisation-inference, llm]
