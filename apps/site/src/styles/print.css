@@ -38,6 +38,9 @@
     border-radius: 0;
     transform: none;
   }
+  .ext-arrow {
+    display: none;
+  }
   .prose a[href^="http"]::after {
     content: " (" attr(href) ")";
     font-size: 0.8em;
