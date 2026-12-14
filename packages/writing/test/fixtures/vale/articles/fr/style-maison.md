@@ -107,5 +107,11 @@ tu peux lancer "ici" le le repo Github
 
 La probabilité vaut $p = 1 - (1 - q)^n$ pour $n$ dépendances.
 
+Une formule centrée sur plusieurs lignes n'est pas lue non plus :
+
+$$
+i \approx \frac{2N \cdot B}{2N + B \cdot M_{kv}}
+$$
+
 > [!tip] Astuce Renovate
 > Renovate sait remplacer un tag par son empreinte.
