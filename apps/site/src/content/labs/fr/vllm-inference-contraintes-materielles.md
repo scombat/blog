@@ -7,7 +7,7 @@ date: 2026-12-14
 tags: [vllm, inference, optimisation-inference, llm, gpu]
 dossier: vllm-optimisation-production
 episode: 2
-draft: true
+draft: false
 ---
 
 Le [premier article](/labs/vllm-architecture-methodologie/) a posé le cadre de notre lab : ce que fait vLLM, le protocole de mesure et les métriques qu'on va suivre (TTFT, TPOT, goodput). Il restait à lancer une première mesure et à voir comment la lire.

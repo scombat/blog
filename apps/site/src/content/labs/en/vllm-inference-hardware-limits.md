@@ -7,7 +7,7 @@ dossier: vllm-production-optimization
 episode: 2
 translationOf: vllm-inference-contraintes-materielles
 sourceHash: f13ec3678552fbca
-draft: true
+draft: false
 ---
 
 The [first article](/en/labs/vllm-architecture-methodology/) set up our lab: what vLLM does, the measurement protocol and the metrics we will track (TTFT, TPOT, goodput). What was left was to run a first measurement and see how to read it.
