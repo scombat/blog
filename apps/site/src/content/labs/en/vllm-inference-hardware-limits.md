@@ -6,6 +6,7 @@ tags: [vllm, inference, inference-optimization, llm, gpu]
 dossier: vllm-production-optimization
 episode: 2
 translationOf: vllm-inference-contraintes-materielles
+sourceHash: f13ec3678552fbca
 draft: true
 ---
 
