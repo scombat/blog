@@ -223,6 +223,7 @@ same:
   - litellm
   - ollama
   - vllm
+  - gpu
   - pytorch
   - onnx
   - mlx
