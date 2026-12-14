@@ -2,3 +2,6 @@ DCGM
 Qwen
 SOSP
 tantive
+détokenization
+TFLOPS
+Multicore

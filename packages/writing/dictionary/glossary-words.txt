@@ -1381,6 +1381,7 @@ gouvernance
 governance
 GPQA
 GPTQ
+gpu
 GPU
 GQA
 graceful
