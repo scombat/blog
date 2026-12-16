@@ -5,3 +5,14 @@ tantive
 détokenization
 TFLOPS
 Multicore
+réentraînable
+réentraînement
+réentraîner
+réentraîne
+agentiques
+lmsys
+OASST
+Kahneman
+xhigh
+Convai
+Laya

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" width="680" height="350" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<rect width="680" height="350" fill="#ffffff"/>
+<g stroke="#e3e3e3" stroke-width="1"><line x1="70" y1="40" x2="560" y2="40"/><line x1="70" y1="81.7" x2="560" y2="81.7"/><line x1="70" y1="123.3" x2="560" y2="123.3"/><line x1="70" y1="165" x2="560" y2="165"/><line x1="70" y1="206.7" x2="560" y2="206.7"/><line x1="70" y1="248.3" x2="560" y2="248.3"/></g>
+<line x1="70" y1="290" x2="560" y2="290" stroke="#b0b0b0" stroke-width="1"/>
+<g stroke="#777777" stroke-width="1.5" stroke-dasharray="6 4"><line x1="162.5" y1="32" x2="162.5" y2="290"/><line x1="267.5" y1="32" x2="267.5" y2="290"/><line x1="372.5" y1="32" x2="372.5" y2="290"/></g>
+<g text-anchor="middle" fill="#666666"><text x="162.5" y="24">0,25</text><text x="267.5" y="24">0,50</text><text x="372.5" y="24">0,75</text></g>
+<g text-anchor="middle" fill="#1f1f1f"><text x="110" y="24">trivial</text><text x="215" y="24">low</text><text x="320" y="24">medium</text><text x="466" y="24">high</text></g>
+<text x="60" y="24" text-anchor="end" fill="#666666">S1D1</text>
+<g text-anchor="end" fill="#666666"><text x="60" y="44">70</text><text x="60" y="86">60</text><text x="60" y="127">50</text><text x="60" y="169">40</text><text x="60" y="211">30</text><text x="60" y="252">20</text><text x="60" y="294">10</text></g>
+<text x="20" y="165" fill="#666666" transform="rotate(-90 20 165)" text-anchor="middle">Score (index)</text>
+<g text-anchor="middle" fill="#666666"><text x="110" y="310">low</text><text x="215" y="310">medium</text><text x="320" y="310">high</text><text x="425" y="310">xhigh</text><text x="530" y="310">max</text><text x="320" y="336">Effort</text></g>
+<g fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.5">
+<polyline points="110,252.5 215,227.5 320,206.7 425,185.8 530,177.5" stroke="#257de0"/>
+<polyline points="110,223.3 215,202.5 320,160.8 425,123.3 530,102.5" stroke="#f2a600"/>
+<polyline points="110,185.8 215,131.7 320,115 425,90 530,85.8" stroke="#f47230"/>
+<polyline points="110,106.7 215,98.3 320,73.3 425,73.3 530,60.8" stroke="#00a583"/></g>
+<line x1="110" y1="252.5" x2="425" y2="73.3" stroke="#1f1f1f" stroke-width="2.5" stroke-linecap="round"/>
+<g fill="#257de0"><circle cx="110" cy="252.5" r="4.5"/><circle cx="215" cy="227.5" r="4.5"/><circle cx="320" cy="206.7" r="4.5"/><circle cx="425" cy="185.8" r="4.5"/><circle cx="530" cy="177.5" r="4.5"/></g>
+<g fill="#f2a600"><circle cx="110" cy="223.3" r="4.5"/><circle cx="215" cy="202.5" r="4.5"/><circle cx="320" cy="160.8" r="4.5"/><circle cx="425" cy="123.3" r="4.5"/><circle cx="530" cy="102.5" r="4.5"/></g>
+<g fill="#f47230"><circle cx="110" cy="185.8" r="4.5"/><circle cx="215" cy="131.7" r="4.5"/><circle cx="320" cy="115" r="4.5"/><circle cx="425" cy="90" r="4.5"/><circle cx="530" cy="85.8" r="4.5"/></g>
+<g fill="#00a583"><circle cx="110" cy="106.7" r="4.5"/><circle cx="215" cy="98.3" r="4.5"/><circle cx="320" cy="73.3" r="4.5"/><circle cx="425" cy="73.3" r="4.5"/><circle cx="530" cy="60.8" r="4.5"/></g>
+<g fill="none" stroke="#1f1f1f" stroke-width="1.5"><circle cx="110" cy="252.5" r="10"/><circle cx="215" cy="202.5" r="10"/><circle cx="320" cy="115" r="10"/><circle cx="425" cy="73.3" r="10"/></g>
+<g fill="#1f1f1f"><text x="572" y="65">Fable 5.2</text><text x="572" y="88">Opus 5.5</text><text x="572" y="108">Sonnet 5.5</text><text x="572" y="182">Haiku 5.5</text><text x="430" y="274">Policy S1D1 (exemple)</text></g>
+<g><rect x="558" y="56" width="9" height="9" rx="2" fill="#00a583"/><rect x="558" y="79" width="9" height="9" rx="2" fill="#f47230"/><rect x="558" y="99" width="9" height="9" rx="2" fill="#f2a600"/><rect x="558" y="173" width="9" height="9" rx="2" fill="#257de0"/><line x1="408" y1="270" x2="422" y2="270" stroke="#1f1f1f" stroke-width="2.5" stroke-linecap="round"/></g>
+</svg>
