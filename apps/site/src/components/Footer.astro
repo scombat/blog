@@ -26,6 +26,21 @@ const feed = locale === "fr" ? "/rss.xml" : "/en/rss.xml";
         {t.copyright(year > SITE.since ? year : SITE.since)} ·{" "}
         <a href={sectionPath("legal", locale)}>{t.legal}</a>
       </p>
+      <a class="source-pill" href={SITE.googlePreferredSource}>
+        <svg
+          viewBox="0 0 24 24"
+          width="14"
+          height="14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"></path>
+        </svg>
+        {t.googleSource}
+      </a>
     </div>
     <ul class="socials">
       {SOCIALS.linkedin && (
