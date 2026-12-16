@@ -59,6 +59,11 @@ switches `color-scheme`.
 - Reading progress: thin 3px violet bar at the very top of articles, notes and labs.
 - Footer (F2): `steve@combat` highlighted, colophon, `© 2026 Steve Combat · Mentions légales`
   on the left; LinkedIn, Malt, GitHub and RSS icons on the right, violet on hover.
+- Footer, Google preferred source (chosen by Steve on 2026-12-16, variant B): a thin pill under
+  the copyright line, same hairline as tags, violet star, label "Ajouter comme source préférée
+  sur Google" / "Add as a preferred source on Google"; border violet on hover. A plain link to
+  `google.com/preferences/favorites?q=stevecombat.fr`, never Google's button script (no
+  third-party script, see the legal notice).
 
 ## Pages
 

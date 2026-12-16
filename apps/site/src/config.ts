@@ -7,6 +7,12 @@ export const SITE = {
   /** First year of the site, for the footer copyright. */
   since: 2026,
   repo: "https://github.com/scombat/blog",
+  /**
+   * Google "preferred sources" (now "favorites") deep link for this domain.
+   * A plain link on purpose: Google's button script would be a third-party script.
+   */
+  googlePreferredSource:
+    "https://www.google.com/preferences/favorites?q=stevecombat.fr",
 };
 
 /** Roles typed in a loop under `steve@combat:~$` (chosen by Steve on 2026-12-06). */

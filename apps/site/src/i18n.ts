@@ -110,6 +110,7 @@ export const ui = {
     allFeeds: "Flux RSS",
     empty: "Rien de publié pour l'instant.",
     legal: "Mentions légales",
+    googleSource: "Ajouter comme source préférée sur Google",
     colophon:
       "Astro · Cloudflare · Terraform · IA. Code et infrastructure en accès libre sur",
     copyright: (y: number) => `© ${y} Steve Combat`,
@@ -187,6 +188,7 @@ export const ui = {
     allFeeds: "RSS feeds",
     empty: "Nothing published yet.",
     legal: "Legal notice",
+    googleSource: "Add as a preferred source on Google",
     colophon:
       "Astro · Cloudflare · Terraform · AI. Code and infrastructure openly available on",
     copyright: (y: number) => `© ${y} Steve Combat`,

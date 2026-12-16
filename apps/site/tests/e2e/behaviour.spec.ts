@@ -139,6 +139,21 @@ test("episode cards take at most a third of the width (half on phones) @mobile",
   );
 });
 
+test("footer links to Google preferred sources in both languages", async ({
+  page,
+}) => {
+  const href = "https://www.google.com/preferences/favorites?q=stevecombat.fr";
+  for (const [path, label] of [
+    ["/", "Ajouter comme source préférée sur Google"],
+    ["/en/", "Add as a preferred source on Google"],
+  ] as const) {
+    await page.goto(path);
+    const link = page.locator(".site-footer .source-pill");
+    await expect(link).toHaveAttribute("href", href);
+    await expect(link).toHaveText(label);
+  }
+});
+
 test("footer social links share one vertical centre", async ({ page }) => {
   await page.goto("/");
   const boxes = await page.locator(".socials a").evaluateAll((links) =>
