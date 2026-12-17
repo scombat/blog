@@ -5,8 +5,6 @@ date: 2026-12-16
 status: ongoing
 showPlanned: true
 planned:
-  - Le modèle
-  - Le benchmark
   - Tantive
   - Alliance
   - Le routage

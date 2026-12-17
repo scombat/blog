@@ -5,14 +5,12 @@ date: 2026-12-16
 status: ongoing
 showPlanned: true
 planned:
-  - The model
-  - The benchmark
   - Tantive
   - Alliance
   - Routing
 tags: [model-routing, inference, llm, classification, open-source]
 translationOf: s1d1-decider-avant-d-inferer
-sourceHash: 2d3be68fa35505ef
+sourceHash: a6b6fbd04ecb054f
 draft: false
 ---
 
