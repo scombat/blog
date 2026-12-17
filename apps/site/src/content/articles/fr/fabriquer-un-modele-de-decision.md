@@ -1,7 +1,6 @@
 ---
 title: "Fabriquer un modèle de décision : du jugement à l'apprentissage"
-description: "Comment S1D1 a été fabriqué : une grille de jugement, un LLM juge,
-  un corpus de 115 000 prompts annotés et un encodeur entraîné en trois heures."
+description: "Comment S1D1 a été fabriqué : une grille de jugement, un LLM juge, un corpus de 115 000 prompts annotés et un encodeur entraîné en trois heures."
 date: 2026-12-17
 tags:
   [
@@ -14,6 +13,10 @@ tags:
   ]
 dossier: s1d1-decider-avant-d-inferer
 episode: 2
+updated: 2026-12-17
+changes:
+  - date: 2026-12-17
+    note: Figure de descente de gradient remplacée par une vue en trois dimensions.
 draft: false
 ---
 
@@ -173,7 +176,7 @@ Le modèle est un mmBERT-base suivi d'une seule tête de 21 sorties. La sortie 0
 
 Chaque prédiction a sa loss (c.-à-d. le nombre qui mesure l'écart entre la prédiction et le label et que l'on cherche à réduire pendant l'entraînement) : une erreur quadratique moyenne (MSE) pour la complexité, une cross-entropy pour la tâche, une cross-entropy binaire pour le besoin d'outils. Les cibles sont les labels du juge. La loss totale est la somme des trois. Après chaque batch le gradient indique dans quel sens bouger chaque poids pour la faire baisser. Les prédictions les plus éloignées du label y pèsent le plus.
 
-![Descente de gradient sur une surface vue en courbes de niveau : une suite de points reliés par des flèches part du bord et rejoint le minimum au centre, chaque pas étant plus court que le précédent.](./fabriquer-un-modele-de-decision/gradient-descent.svg "Descente de gradient : chaque pas suit la pente vers le minimum. Figure de Zerodamage, domaine public, Wikimedia Commons")
+![Surface de loss en trois dimensions avec deux creux et deux sommets, colorée du bleu au rouge. Deux descentes de gradient partent de deux points voisins sur un versant et aboutissent chacune dans un creux différent.](./fabriquer-un-modele-de-decision/gradient-descent-3d.png "Deux descentes de gradient sur la même surface : chaque pas suit la pente et le point de départ décide du minimum atteint")
 
 $$
 \mathcal{L} = \underbrace{\frac{1}{|N|}\sum_{i \in N}\left(\hat{y}_i - \frac{s_i - 0{,}5}{0{,}25}\right)^2}_{\text{complexité}} + \underbrace{\mathrm{CE}(\hat{t}, t)}_{\text{tâche}} + \underbrace{\mathrm{BCE}(\hat{o}, o)}_{\text{besoin d'outils}}
