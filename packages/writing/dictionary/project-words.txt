@@ -16,3 +16,8 @@ Kahneman
 xhigh
 Convai
 Laya
+logit
+logits
+softmax
+suréchantillonnage
+AUROC
