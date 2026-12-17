@@ -6,6 +6,7 @@ tags: []
 dossier: s1d1-decide-before-you-infer
 episode: 2
 translationOf: fabriquer-un-modele-de-decision
+sourceHash: 81381eb2da84da54
 draft: true
 ---
 
