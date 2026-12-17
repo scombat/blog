@@ -2,12 +2,20 @@
 title: "Building a decision model: from judgment to learning"
 description: "How S1D1 was built: a judgment rubric, an LLM judge, a corpus of 115,000 annotated prompts and an encoder trained in three hours."
 date: 2026-12-17
-tags: []
+tags:
+  [
+    model-routing,
+    inference,
+    llm,
+    classification,
+    cost-optimization,
+    open-source,
+  ]
 dossier: s1d1-decide-before-you-infer
 episode: 2
 translationOf: fabriquer-un-modele-de-decision
-sourceHash: 81381eb2da84da54
-draft: true
+sourceHash: d82c49bff941bd3b
+draft: false
 ---
 
 The first episode of this dossier argued for an architecture: let a small model characterize each prompt before inference. This one tells how that model, S1D1, was built.

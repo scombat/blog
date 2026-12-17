@@ -3,10 +3,18 @@ title: "Fabriquer un modèle de décision : du jugement à l'apprentissage"
 description: "Comment S1D1 a été fabriqué : une grille de jugement, un LLM juge,
   un corpus de 115 000 prompts annotés et un encodeur entraîné en trois heures."
 date: 2026-12-17
-tags: []
+tags:
+  [
+    routage-modeles,
+    inference,
+    llm,
+    classification,
+    optimisation-couts,
+    open-source,
+  ]
 dossier: s1d1-decider-avant-d-inferer
 episode: 2
-draft: true
+draft: false
 ---
 
 Le premier épisode de ce dossier défendait une architecture : confier à un petit modèle le soin de caractériser chaque prompt avant l'inférence. Celui-ci raconte comment ce modèle, S1D1, a été fabriqué.
