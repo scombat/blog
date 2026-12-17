@@ -14,7 +14,15 @@ tags:
 dossier: s1d1-decide-before-you-infer
 episode: 2
 translationOf: fabriquer-un-modele-de-decision
-sourceHash: d82c49bff941bd3b
+sourceHash: 35fd02791d958064
+updated: 2026-12-17
+changes:
+  [
+    {
+      date: 2026-12-17,
+      note: Gradient descent figure replaced by a three-dimensional view.,
+    },
+  ]
 draft: false
 ---
 
@@ -174,7 +182,7 @@ The model is an mmBERT-base followed by a single head with 21 outputs. Output 0 
 
 Each prediction has its loss (i.e. the number that measures the gap between the prediction and the label and that training tries to reduce): a mean squared error (MSE) for complexity, a cross-entropy for the task, a binary cross-entropy for the need for tools. The targets are the judge's labels. The total loss is the sum of the three. After each batch the gradient indicates which way to move each weight to bring it down. The predictions farthest from the label weigh the most in it.
 
-![Gradient descent on a surface shown as contour lines: a series of points linked by arrows starts from the edge and reaches the minimum at the center, each step shorter than the previous one.](../fr/fabriquer-un-modele-de-decision/gradient-descent.svg "Gradient descent: each step follows the slope toward the minimum. Figure by Zerodamage, public domain, Wikimedia Commons")
+![Three-dimensional loss surface with two basins and two peaks, colored from blue to red. Two gradient descents start from two nearby points on a slope and each ends in a different basin.](../fr/fabriquer-un-modele-de-decision/gradient-descent-3d.png "Two gradient descents on the same surface: each step follows the slope and the starting point decides which minimum is reached")
 
 $$
 \mathcal{L} = \underbrace{\frac{1}{|N|}\sum_{i \in N}\left(\hat{y}_i - \frac{s_i - 0.5}{0.25}\right)^2}_{\text{complexity}} + \underbrace{\mathrm{CE}(\hat{t}, t)}_{\text{task}} + \underbrace{\mathrm{BCE}(\hat{o}, o)}_{\text{need for tools}}
