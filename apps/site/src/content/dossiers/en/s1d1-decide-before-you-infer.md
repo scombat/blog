@@ -5,12 +5,11 @@ date: 2026-12-16
 status: ongoing
 showPlanned: true
 planned:
-  - Tantive
   - Alliance
   - Routing
 tags: [model-routing, inference, llm, classification, open-source]
 translationOf: s1d1-decider-avant-d-inferer
-sourceHash: a6b6fbd04ecb054f
+sourceHash: 5a00475002bcaafd
 draft: false
 ---
 

@@ -5,7 +5,6 @@ date: 2026-12-16
 status: ongoing
 showPlanned: true
 planned:
-  - Tantive
   - Alliance
   - Le routage
 tags: [routage-modeles, inference, llm, classification, open-source]
