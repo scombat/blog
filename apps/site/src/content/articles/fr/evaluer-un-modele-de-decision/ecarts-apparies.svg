@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 322" width="680" height="322" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<rect width="680" height="322" fill="#ffffff"/>
+<line x1="190" y1="44" x2="190" y2="264" stroke="#e3e3e3"/>
+<text x="190" y="282" text-anchor="middle" fill="#666666">−0,10</text>
+<line x1="264" y1="44" x2="264" y2="264" stroke="#e3e3e3"/>
+<text x="264" y="282" text-anchor="middle" fill="#666666">0,00</text>
+<line x1="338" y1="44" x2="338" y2="264" stroke="#e3e3e3"/>
+<text x="338" y="282" text-anchor="middle" fill="#666666">0,10</text>
+<line x1="412" y1="44" x2="412" y2="264" stroke="#e3e3e3"/>
+<text x="412" y="282" text-anchor="middle" fill="#666666">0,20</text>
+<line x1="486" y1="44" x2="486" y2="264" stroke="#e3e3e3"/>
+<text x="486" y="282" text-anchor="middle" fill="#666666">0,30</text>
+<line x1="560" y1="44" x2="560" y2="264" stroke="#e3e3e3"/>
+<text x="560" y="282" text-anchor="middle" fill="#666666">0,40</text>
+<line x1="264" y1="44" x2="264" y2="264" stroke="#b0b0b0" stroke-width="1.5"/>
+<line x1="271.4" y1="36" x2="271.4" y2="264" stroke="#f47230" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="277.4" y="32" fill="#f47230">seuil 2 σ = 0,010</text>
+<text x="178" y="62" text-anchor="end" fill="#1f1f1f">Témoin de longueur</text>
+<g stroke="#257de0" stroke-width="2" stroke-linecap="round"><line x1="381.8" y1="58" x2="547.3" y2="58"/><line x1="381.8" y1="53" x2="381.8" y2="63"/><line x1="547.3" y1="53" x2="547.3" y2="63"/></g><circle cx="459.4" cy="58" r="5" fill="#257de0"/>
+<text x="572" y="62" fill="#257de0">passe</text>
+<text x="178" y="106" text-anchor="end" fill="#1f1f1f">S1D1 tiny</text>
+<g stroke="#257de0" stroke-width="2" stroke-linecap="round"><line x1="357.4" y1="102" x2="461.4" y2="102"/><line x1="357.4" y1="97" x2="357.4" y2="107"/><line x1="461.4" y1="97" x2="461.4" y2="107"/></g><circle cx="406.9" cy="102" r="5" fill="#257de0"/>
+<text x="572" y="106" fill="#257de0">passe</text>
+<text x="178" y="150" text-anchor="end" fill="#1f1f1f">S1D1 compact</text>
+<g stroke="#8a8a8a" stroke-width="2" stroke-linecap="round"><line x1="270.3" y1="146" x2="330" y2="146"/><line x1="270.3" y1="141" x2="270.3" y2="151"/><line x1="330" y1="141" x2="330" y2="151"/></g><circle cx="299.4" cy="146" r="5" fill="#8a8a8a"/>
+<text x="572" y="150" fill="#8a8a8a">ne passe pas</text>
+<text x="178" y="194" text-anchor="end" fill="#1f1f1f">S1D1 small</text>
+<g stroke="#8a8a8a" stroke-width="2" stroke-linecap="round"><line x1="260.8" y1="190" x2="320.5" y2="190"/><line x1="260.8" y1="185" x2="260.8" y2="195"/><line x1="320.5" y1="185" x2="320.5" y2="195"/></g><circle cx="289.9" cy="190" r="5" fill="#8a8a8a"/>
+<text x="572" y="194" fill="#8a8a8a">ne passe pas</text>
+<text x="178" y="238" text-anchor="end" fill="#1f1f1f">LLM 4B (Gemma 4 E4B)</text>
+<g stroke="#8a8a8a" stroke-width="2" stroke-linecap="round"><line x1="213.5" y1="234" x2="340.5" y2="234"/><line x1="213.5" y1="229" x2="213.5" y2="239"/><line x1="340.5" y1="229" x2="340.5" y2="239"/></g><circle cx="275.5" cy="234" r="5" fill="#8a8a8a"/>
+<text x="572" y="238" fill="#8a8a8a">ne passe pas</text>
+<text x="375" y="308" text-anchor="middle" fill="#666666">Écart de QWK : S1D1 full moins le candidat</text>
+</svg>

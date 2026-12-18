@@ -21,3 +21,9 @@ logits
 softmax
 suréchantillonnage
 AUROC
+APGR
+Mixtral
+classifieurs
+rejouable
+rééchantillonnage
+replayable
