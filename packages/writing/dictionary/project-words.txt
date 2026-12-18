@@ -27,3 +27,9 @@ classifieurs
 rejouable
 rééchantillonnage
 replayable
+désidentification
+désidentifié
+désidentifiés
+réidentification
+NFKC
+IBAN
