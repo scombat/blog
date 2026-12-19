@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 228" width="680" height="228" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<rect width="680" height="228" fill="#ffffff"/>
+<text x="100" y="49" text-anchor="end" fill="#1f1f1f" font-weight="600">Requêtes</text>
+<rect x="112" y="30" width="406.9" height="30" rx="3" fill="#8a8a8a"/>
+<text x="316.4" y="49" text-anchor="middle" fill="#ffffff" font-weight="600">76 %</text>
+<rect x="520.9" y="30" width="127.1" height="30" rx="3" fill="#f47230"/>
+<text x="585.4" y="49" text-anchor="middle" fill="#ffffff" font-weight="600">24 %</text>
+<text x="100" y="97" text-anchor="end" fill="#1f1f1f" font-weight="600">Tokens</text>
+<rect x="112" y="78" width="428.4" height="30" rx="3" fill="#8a8a8a"/>
+<text x="327.2" y="97" text-anchor="middle" fill="#ffffff" font-weight="600">80 %</text>
+<rect x="542.4" y="78" width="105.6" height="30" rx="3" fill="#f47230"/>
+<text x="596.2" y="97" text-anchor="middle" fill="#ffffff" font-weight="600">20 %</text>
+<text x="100" y="145" text-anchor="end" fill="#1f1f1f" font-weight="600">Dépense</text>
+<rect x="112" y="126" width="213.2" height="30" rx="3" fill="#8a8a8a"/>
+<text x="219.6" y="145" text-anchor="middle" fill="#ffffff" font-weight="600">40 %</text>
+<rect x="327.2" y="126" width="320.8" height="30" rx="3" fill="#f47230"/>
+<text x="488.6" y="145" text-anchor="middle" fill="#ffffff" font-weight="600">60 %</text>
+<rect x="112" y="174" width="12" height="12" rx="2" fill="#8a8a8a"/>
+<text x="130" y="184" text-anchor="start" fill="#1f1f1f">Modèles moins chers</text>
+<rect x="282" y="174" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="300" y="184" text-anchor="start" fill="#1f1f1f">Modèle le plus capable</text>
+<text x="381" y="214" text-anchor="middle" fill="#666666">232 requêtes routées et 17,37 millions de tokens, une semaine de décembre 2026</text>
+</svg>
