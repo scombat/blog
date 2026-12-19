@@ -2117,6 +2117,7 @@ openapi
 OpenApi
 OpenAPI
 OpenBao
+OpenCode
 OpenSearch
 OpenShift
 OpenSSF
