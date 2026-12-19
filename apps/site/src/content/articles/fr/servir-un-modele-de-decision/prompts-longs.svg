@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 282" width="680" height="282" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<rect width="680" height="282" fill="#ffffff"/>
+<text x="108" y="59" text-anchor="end" fill="#1f1f1f" font-weight="600">Prompt</text>
+<rect x="120" y="44" width="23.5" height="22" rx="3" fill="#8a8a8a" stroke="none"/>
+<text x="132.5" y="37" text-anchor="middle" fill="#666666">consigne</text>
+<rect x="145" y="44" width="448.5" height="22" rx="3" fill="#e9e9e9" stroke="none"/>
+<text x="370" y="37" text-anchor="middle" fill="#666666">logs</text>
+<rect x="595" y="44" width="23.5" height="22" rx="3" fill="#8a8a8a" stroke="none"/>
+<text x="607.5" y="37" text-anchor="middle" fill="#666666">question</text>
+<text x="108" y="117" text-anchor="end" fill="#1f1f1f" font-family="ui-monospace, Menlo, monospace">head</text>
+<rect x="120" y="102" width="498.5" height="22" rx="3" fill="#ffffff" stroke="#e3e3e3"/>
+<rect x="120" y="102" width="168.8" height="22" rx="3" fill="#257de0" stroke="#ffffff"/>
+<text x="620" y="138" text-anchor="end" fill="#666666">1 022 premiers tokens</text>
+<text x="108" y="167" text-anchor="end" fill="#1f1f1f" font-family="ui-monospace, Menlo, monospace">head_tail</text>
+<rect x="120" y="152" width="498.5" height="22" rx="3" fill="#ffffff" stroke="#e3e3e3"/>
+<rect x="120" y="152" width="83.7" height="22" rx="3" fill="#257de0" stroke="#ffffff"/>
+<rect x="534.8" y="152" width="83.7" height="22" rx="3" fill="#257de0" stroke="#ffffff"/>
+<text x="620" y="188" text-anchor="end" fill="#666666">511 premiers et 511 derniers</text>
+<text x="108" y="217" text-anchor="end" fill="#1f1f1f" font-family="ui-monospace, Menlo, monospace">chunks</text>
+<rect x="120" y="202" width="498.5" height="22" rx="3" fill="#ffffff" stroke="#e3e3e3"/>
+<rect x="120" y="202" width="168.8" height="18" rx="3" fill="#257de0" stroke="#ffffff"/>
+<rect x="279.7" y="206" width="168.8" height="18" rx="3" fill="#257de0" stroke="#ffffff"/>
+<rect x="439.3" y="202" width="168.8" height="18" rx="3" fill="#257de0" stroke="#ffffff"/>
+<rect x="599" y="206" width="19.5" height="18" rx="3" fill="#257de0" stroke="#ffffff"/>
+<text x="620" y="238" text-anchor="end" fill="#666666">4 fenêtres, chevauchement de 64 tokens</text>
+<text x="370" y="268" text-anchor="middle" fill="#666666">En bleu : ce que le modèle lit d'un prompt de 3 000 tokens (fenêtre de 1 024)</text>
+</svg>
