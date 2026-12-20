@@ -11,6 +11,10 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
     },
+    "@blog/site#build": {
+      "dependsOn": ["^build", "typecheck"],
+      "outputs": ["dist/**"]
+    },
     "build:fixtures": {
       "dependsOn": ["^build", "build", "typecheck"],
       "outputs": ["dist-fixtures/**"]
