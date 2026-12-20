@@ -6,7 +6,8 @@ tags: [model-routing, inference, llm, classification, open-source]
 dossier: s1d1-decide-before-you-infer
 episode: 5
 translationOf: exploiter-une-instance-communautaire
-draft: true
+sourceHash: b5572498ce92217b
+draft: false
 ---
 
 [alliance](https://github.com/scombat/s1d1-alliance) is the free public instance of S1D1, live since October 25, 2026 at [s1d1.qoo.gy](https://s1d1.qoo.gy). It is free because it is a community instance: a prompt sent to the service may be kept, de-identified, then retained as a candidate for retraining the model.
