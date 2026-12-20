@@ -5,11 +5,10 @@ date: 2026-12-16
 status: ongoing
 showPlanned: true
 planned:
-  - Alliance
   - Routing
 tags: [model-routing, inference, llm, classification, open-source]
 translationOf: s1d1-decider-avant-d-inferer
-sourceHash: 5a00475002bcaafd
+sourceHash: d4ac970ca29b291f
 draft: false
 ---
 
