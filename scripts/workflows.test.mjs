@@ -115,3 +115,15 @@ test("the ci task checks the built pages after the build", () => {
   ).scripts.ci;
   assert.match(ci, /turbo run [^&]*\bbuild\b[^&]*&& pnpm check:build\b/);
 });
+
+// `astro check` and `astro build` write the same content store
+// (apps/site/node_modules/.astro/data-store.json). Run together, one can read a store the
+// other is rewriting: the build then loses pieces without an error (incident of
+// 2026-12-19), or the check fails on the rename of the temporary file.
+test("the site build waits for the site typecheck", () => {
+  const turbo = JSON.parse(
+    readFileSync(new URL("../turbo.json", import.meta.url), "utf8"),
+  ).tasks;
+  assert.ok(turbo["@blog/site#build"].dependsOn.includes("typecheck"));
+  assert.deepEqual(turbo["@blog/site#build"].outputs, turbo.build.outputs);
+});
