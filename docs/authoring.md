@@ -131,6 +131,7 @@ tasks.
 | `pnpm check:content [files...]`           | Checks the content (everything, or only the files given)       |
 | `pnpm update:content <file> --note "..."` | Records an update of a published piece (`updated` + note)      |
 | `pnpm content:status [--changed]`         | Where the work stands: branches, changed content, drafts       |
+| `pnpm check:build`                        | Checks that every published piece has its page in the build    |
 
 ### `pnpm new`
 

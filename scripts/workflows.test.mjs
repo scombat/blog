@@ -105,3 +105,13 @@ for (const file of workflows) {
     }
   });
 }
+
+// The build CI uploads is the one deployed after the merge. It must be checked against
+// the published content before the upload (incident of 2026-12-19: a build that lost
+// twelve pages was deployed).
+test("the ci task checks the built pages after the build", () => {
+  const ci = JSON.parse(
+    readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+  ).scripts.ci;
+  assert.match(ci, /turbo run [^&]*\bbuild\b[^&]*&& pnpm check:build\b/);
+});
