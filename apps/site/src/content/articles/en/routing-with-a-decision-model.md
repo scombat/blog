@@ -6,15 +6,15 @@ tags: [model-routing, inference, llm, classification, open-source]
 dossier: s1d1-decide-before-you-infer
 episode: 6
 translationOf: router-avec-un-modele-de-decision
-sourceHash: 1091a2b1bb47fd33
-draft: true
+sourceHash: 91d3f2b36f8629a5
+draft: false
 ---
 
-S1D1 routes my own requests between several LLMs through LiteLLM: I call a single model name and the router chooses which one to use. This last episode of the dossier covers what I had to tune to get there and what I still have to measure.
+S1D1 routes my own requests between several LLMs through LiteLLM: I call a single model name and the router chooses which one to use. In this last article of the dossier, we will see what I had to tune to get there and what I still have to measure.
 
 Between a complexity score and the choice of a model, I had to look at what the gateway did with each decision and recalibrate the bounds that cut the score into tiers. I then measured what models of different sizes get right depending on the complexity of the request, and took a readout of one week of my spend. The recalibration raises the agreement with LiteLLM's test cases from 27 to 44 out of 80 without retraining the model. The first capability measurement confirms that success drops as the tier rises. It is still too narrow to write a policy from.
 
-This episode is for people who run an LLM gateway and want to know what complexity-based routing changes before turning it on for everyone.
+This article is for people who run an LLM gateway and want to know what complexity-based routing changes before turning it on for everyone.
 
 ## 1. The path of a request
 
@@ -31,7 +31,7 @@ flowchart LR
 
 S1D1 predicts the complexity of a request, along with its task and its need for tools. The LiteLLM integration studied here mostly uses the complexity.
 
-Let's follow the prompt from the incident in episode 4. S1D1 gives it a complexity of 0.516. This score is the prediction, the only operation that belongs to the model. The next two belong to the deployment: its bounds place 0.516 in the `COMPLEX` tier (the discretization), then its table maps this tier to a model with its reasoning effort (the allocation). Each one can be changed without touching the others.
+Let's follow the prompt from the incident in article 4. S1D1 gives it a complexity of 0.516. This score is the prediction, the only operation that belongs to the model. The next two belong to the deployment: its bounds place 0.516 in the `COMPLEX` tier (the discretization), then its table maps this tier to a model with its reasoning effort (the allocation). Each one can be changed without touching the others.
 
 The allocation fits in a few lines of configuration:
 
@@ -41,13 +41,13 @@ tiers: { SIMPLE: cheap, MEDIUM: medium, COMPLEX: strong, REASONING: reasoning }
 
 The user calls a single model name, the router's. The gateway classifies the message, then forwards the request to the model the table names. Two tiers can share the same model with a different reasoning effort: the catalog then declares one entry per pair.
 
-`REASONING` is a tier name defined by LiteLLM. For S1D1, it corresponds to the highest slice of the complexity score: episode 2 explains why the reasoning prediction was dropped.
+`REASONING` is a tier name defined by LiteLLM. For S1D1, it corresponds to the highest slice of the complexity score: we saw in article 2 why the reasoning prediction was dropped.
 
 This table claims that the `medium` model can answer `MEDIUM` requests, and nothing guarantees it. Sections 4 and 5 describe how I try to verify it.
 
 ### Why the policy stays outside the model
 
-As episode 2 explains, my first rubric defined a tier by the model able to answer. Every change to the catalog would have required annotating the corpus again and then retraining. I kept this lesson for routing: when a provider releases a cheaper model or changes its prices, I want to revise my table without touching the weights of S1D1.
+As we saw in article 2, my first rubric defined a tier by the model able to answer. Every change to the catalog would have required annotating the corpus again and then retraining. I kept this lesson for routing: when a provider releases a cheaper model or changes its prices, I want to revise my table without touching the weights of S1D1.
 
 ### Complexity is not the only constraint
 
@@ -91,7 +91,7 @@ Coding agents complicate this picture. Some inject housekeeping text with the `u
 
 ### What if the classifier does not answer?
 
-When tantive does not answer in time, the gateway applies its fallback: the default model or its keyword heuristic. In the incident from episode 4, a 2,295-token prompt was classified `COMPLEX` by this heuristic. The same tantive image run locally gave it `MEDIUM`, with a score of 0.516.
+When tantive does not answer in time, the gateway applies its fallback: the default model or its keyword heuristic. In the incident from article 4, a 2,295-token prompt was classified `COMPLEX` by this heuristic. The same tantive image run locally gave it `MEDIUM`, with a score of 0.516.
 
 The routing log says who decided. It is the first thing I look at when a routing decision surprises me.
 
@@ -118,7 +118,7 @@ The incident prompt scores 0.516. Its place depends on the boundaries:
 
 For the first integration in LiteLLM, the bounds came from a mapping table written by hand, the one that tantive's documentation gave as an example. I had not measured them. When I checked them against the 80 test cases that LiteLLM publishes for its own router, I found the expected tier only 27 times. The 53 errors all went the same way, toward a cheaper tier.
 
-S1D1's scores cluster toward the middle of the scale, as episode 3 showed. The cases LiteLLM expects in `MEDIUM` get a median score of 0.30: under a first bound at 0.50, they all went to `SIMPLE`. The flaw came from my reading of the score. The bounds had to be revised before considering any change to the model.
+S1D1's scores cluster toward the middle of the scale, as article 3 showed. The cases LiteLLM expects in `MEDIUM` get a median score of 0.30: under a first bound at 0.50, they all went to `SIMPLE`. The flaw came from my reading of the score. The bounds had to be revised before considering any change to the model.
 
 ### The recalibration
 
@@ -162,7 +162,7 @@ In both cases, the distribution of decisions by tier can be read in tantive's me
 
 ## 4. Measuring the catalog's capabilities
 
-So far, the whole dossier has asked whether S1D1 characterizes a request correctly. While recalibrating my bounds, I ran into a question that the benchmark of episode 3 left open: can the model my table places behind a tier answer the requests of that tier?
+So far, the whole dossier has asked whether S1D1 characterizes a request correctly. While recalibrating my bounds, I ran into a question that the benchmark of article 3 left open: can the model my table places behind a tier answer the requests of that tier?
 
 The answer lies in the models' own answers. I ran a first measurement on December 18, 2026, on a reduced catalog. This section first says what I am looking for, then what I obtained.
 
@@ -202,9 +202,9 @@ A policy built on perfect annotations can give good results and then degrade wit
 
 For this first measurement, I started from four sizes of Gemma 4 that I could serve locally with MLX, at 8-bit, with thinking disabled. Staying within a single family was meant to make size the main difference between candidates. The 12B is the exception: its architecture and its runtime differ from those of the other three.
 
-The four candidates answer the 90 English prompts of the benchmark of episode 3, already annotated by tier. Two judges from other families, Qwen3.8 27B and gpt-oss-20b, read each answer: it is acceptable if both accept it. On 11 closed-answer prompts, a deterministic key decides in their place. The shares are given with 95% Wilson intervals and the gaps between neighboring sizes by paired bootstrap.
+The four candidates answer the 90 English prompts of the benchmark of article 3, already annotated by tier. Two judges from other families, Qwen3.8 27B and gpt-oss-20b, read each answer: it is acceptable if both accept it. On 11 closed-answer prompts, a deterministic key decides in their place. The shares are given with 95% Wilson intervals and the gaps between neighboring sizes by paired bootstrap.
 
-The acceptance rubric and the keys were written before the full run. Gemma 4 31B is a judge in the benchmark of episode 3. It is kept out of the jury here: it would grade its own family.
+The acceptance rubric and the keys were written before the full run. Gemma 4 31B is a judge in the benchmark of article 3. It is kept out of the jury here: it would grade its own family.
 
 First experiment, share of acceptable answers by reference tier:
 
@@ -285,7 +285,7 @@ All the users of this trial found the routing useful. We went to production by e
 
 One step can come before this trial: shadow routing. The decision is computed on real traffic without being applied. It gives the deployment's own tier distribution, which no public corpus provides, with an estimate of what the policy would have changed. The policy is then recomputed when the catalog or the usage changes.
 
-The fallback is chosen before the incident. Episode 4 showed what happens when the classifier is shed: the gateway decides alone. A fallback to the most capable model protects quality and costs more. A fallback to the default model does the opposite.
+The fallback is chosen before the incident. Article 4 showed what happens when the classifier is shed: the gateway decides alone. A fallback to the most capable model protects quality and costs more. A fallback to the default model does the opposite.
 
 ## 7. What routing actually changes
 

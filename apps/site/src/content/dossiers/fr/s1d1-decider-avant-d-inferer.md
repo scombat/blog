@@ -4,8 +4,7 @@ description: "Un dossier en six épisodes sur S1D1, un petit modèle open source
 date: 2026-12-16
 status: ongoing
 showPlanned: true
-planned:
-  - Le routage
+planned: []
 tags: [routage-modeles, inference, llm, classification, open-source]
 draft: false
 ---

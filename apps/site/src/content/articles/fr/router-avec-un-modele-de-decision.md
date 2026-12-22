@@ -7,14 +7,14 @@ date: 2026-12-18
 tags: [routage-modeles, inference, llm, classification, open-source]
 dossier: s1d1-decider-avant-d-inferer
 episode: 6
-draft: true
+draft: false
 ---
 
-S1D1 route mes propres requêtes entre plusieurs LLM à travers LiteLLM : j'appelle un seul nom de modèle et le routeur choisit lequel solliciter. Ce dernier épisode du dossier raconte ce que j'ai dû régler pour y arriver et ce qu'il me reste à mesurer.
+S1D1 route mes propres requêtes entre plusieurs LLM à travers LiteLLM : j'appelle un seul nom de modèle et le routeur choisit lequel solliciter. Dans ce dernier article du dossier, nous verrons ce que j'ai dû régler pour y arriver et ce qu'il me reste à mesurer.
 
 Entre un score de complexité et le choix d'un modèle, il a fallu regarder ce que la gateway faisait de chaque décision et recaler les bornes qui découpent le score en paliers. J'ai ensuite mesuré ce que des modèles de tailles différentes réussissent selon la complexité de la demande, puis relevé une semaine de mes dépenses. Le recalage fait passer l'accord avec les cas de test de LiteLLM de 27 à 44 sur 80 sans réentraîner le modèle. La première mesure de capacité confirme que la réussite baisse avec le palier. Elle reste trop étroite pour écrire une politique.
 
-Cet épisode s'adresse à ceux qui exploitent une gateway LLM et veulent savoir ce qu'un routage par complexité change avant de l'activer pour tous.
+Cet article s'adresse à ceux qui exploitent une gateway LLM et veulent savoir ce qu'un routage par complexité change avant de l'activer pour tous.
 
 ## 1. Le trajet d'une requête
 
@@ -31,7 +31,7 @@ flowchart LR
 
 S1D1 prédit la complexité d'une demande, avec sa tâche et son besoin d'outils. L'intégration LiteLLM étudiée ici exploite surtout la complexité.
 
-Suivons le prompt de l'incident raconté à l'épisode 4. S1D1 lui donne une complexité de 0,516. Ce score est la prédiction, la seule opération qui appartient au modèle. Les deux suivantes appartiennent au déploiement : ses bornes rangent 0,516 dans le palier `COMPLEX` (la discrétisation), puis sa table associe à ce palier un modèle avec son effort de raisonnement (l'allocation). Chacune se modifie sans toucher aux autres.
+Suivons le prompt de l'incident de l'article 4. S1D1 lui donne une complexité de 0,516. Ce score est la prédiction, la seule opération qui appartient au modèle. Les deux suivantes appartiennent au déploiement : ses bornes rangent 0,516 dans le palier `COMPLEX` (la discrétisation), puis sa table associe à ce palier un modèle avec son effort de raisonnement (l'allocation). Chacune se modifie sans toucher aux autres.
 
 L'allocation tient en quelques lignes de configuration :
 
@@ -41,13 +41,13 @@ tiers: { SIMPLE: cheap, MEDIUM: medium, COMPLEX: strong, REASONING: reasoning }
 
 L'utilisateur appelle un seul nom de modèle, celui du routeur. La gateway classe le message puis relaie la requête au modèle que la table désigne. Deux paliers peuvent partager un même modèle avec un effort de raisonnement différent : le catalogue déclare alors une entrée par couple.
 
-`REASONING` est un nom de palier défini par LiteLLM. Pour S1D1, il correspond à la tranche la plus haute du score de complexité : l'épisode 2 raconte l'abandon de la prédiction du raisonnement.
+`REASONING` est un nom de palier défini par LiteLLM. Pour S1D1, il correspond à la tranche la plus haute du score de complexité : nous avons vu dans l'article 2 l'abandon de la prédiction du raisonnement.
 
-Cette table affirme que le modèle `medium` sait répondre aux demandes `MEDIUM` sans que rien ne le garantisse. Les sections 4 et 5 racontent comment je cherche à le vérifier.
+Cette table affirme que le modèle `medium` sait répondre aux demandes `MEDIUM` sans que rien ne le garantisse. Les sections 4 et 5 montrent comment je cherche à le vérifier.
 
 ### Pourquoi la politique reste hors du modèle
 
-L'épisode 2 raconte que ma première grille définissait un palier par le modèle capable de répondre. Chaque évolution du catalogue aurait demandé d'annoter de nouveau le corpus puis de réentraîner. J'ai gardé cette leçon pour le routage : quand un fournisseur publie un modèle moins cher ou change ses tarifs, je veux revoir ma table sans toucher aux poids de S1D1.
+Dans l'article 2 nous avons vu que ma première grille définissait un palier par le modèle capable de répondre. Chaque évolution du catalogue aurait demandé d'annoter de nouveau le corpus puis de réentraîner. J'ai gardé cette leçon pour le routage : quand un fournisseur publie un modèle moins cher ou change ses tarifs, je veux revoir ma table sans toucher aux poids de S1D1.
 
 ### La complexité n'est pas la seule contrainte
 
@@ -91,7 +91,7 @@ Les agents de code compliquent ce tableau. Certains injectent des textes de serv
 
 ### Et si le classifieur ne répond pas ?
 
-Quand tantive ne répond pas à temps, la gateway applique son repli : le modèle par défaut ou son heuristique à mots-clés. Dans l'incident raconté à l'épisode 4, un prompt de 2 295 tokens a été classé `COMPLEX` par cette heuristique. La même image de tantive lancée en local lui donnait `MEDIUM`, avec un score de 0,516.
+Quand tantive ne répond pas à temps, la gateway applique son repli : le modèle par défaut ou son heuristique à mots-clés. Dans l'incident de l'article 4, un prompt de 2 295 tokens a été classé `COMPLEX` par cette heuristique. La même image de tantive lancée en local lui donnait `MEDIUM`, avec un score de 0,516.
 
 Le journal de routage indique qui a décidé. C'est la première chose que je regarde quand un routage me surprend.
 
@@ -118,7 +118,7 @@ Le prompt de l'incident obtient 0,516. Sa place dépend des frontières :
 
 Pour la première intégration dans LiteLLM, les bornes venaient d'une table de correspondance écrite à la main, celle que la documentation de tantive donnait en exemple. Je ne les avais pas mesurées. Quand je les ai confrontées aux 80 cas de test que LiteLLM publie pour son propre routeur, je n'ai retrouvé le palier attendu que 27 fois. Les 53 erreurs allaient toutes dans le même sens, vers un palier moins cher.
 
-Le score de S1D1 se resserre vers le milieu de l'échelle, comme l'épisode 3 l'a montré. Les cas que LiteLLM attend en `MEDIUM` obtiennent un score médian de 0,30 : sous une première borne à 0,50, ils partaient tous en `SIMPLE`. Le défaut venait de ma lecture du score. Il fallait revoir les bornes avant d'envisager de toucher au modèle.
+Le score de S1D1 se resserre vers le milieu de l'échelle, comme l'article 3 l'a montré. Les cas que LiteLLM attend en `MEDIUM` obtiennent un score médian de 0,30 : sous une première borne à 0,50, ils partaient tous en `SIMPLE`. Le défaut venait de ma lecture du score. Il fallait revoir les bornes avant d'envisager de toucher au modèle.
 
 ### Le recalage
 
@@ -162,7 +162,7 @@ Dans les deux cas, la répartition des décisions par palier se lit dans les mé
 
 ## 4. Mesurer les capacités du catalogue
 
-Jusqu'ici, tout le dossier cherchait à savoir si S1D1 caractérise correctement une demande. En recalant mes bornes, j'ai buté sur une question que le benchmark de l'épisode 3 laissait ouverte : le modèle que ma table place derrière un palier sait-il répondre aux demandes de ce palier ?
+Jusqu'ici, tout le dossier cherchait à savoir si S1D1 caractérise correctement une demande. En recalant mes bornes, j'ai buté sur une question que le benchmark de l'article 3 laissait ouverte : le modèle que ma table place derrière un palier sait-il répondre aux demandes de ce palier ?
 
 La réponse se lit sur les réponses des modèles. J'ai fait une première mesure le 18 décembre 2026 sur un catalogue réduit. Cette section dit d'abord ce que je cherche, puis ce que j'ai obtenu.
 
@@ -202,9 +202,9 @@ Une politique construite sur des annotations parfaites peut donner de bons résu
 
 Pour cette première mesure, je suis parti de quatre tailles de Gemma 4 que je pouvais servir en local avec MLX, en 8 bits, réflexion désactivée. Rester dans une seule famille visait à faire de la taille la principale différence entre candidats. Le 12B y fait exception : son architecture et son moteur d'exécution diffèrent de ceux des trois autres.
 
-Les quatre candidats répondent aux 90 prompts anglais du benchmark de l'épisode 3, déjà annotés par palier. Deux juges d'autres familles, Qwen3.8 27B et gpt-oss-20b, lisent chaque réponse : elle est acceptable si les deux l'acceptent. Sur 11 prompts à réponse fermée, une clé déterministe décide à leur place. Les parts sont données avec des intervalles de Wilson à 95 % et les écarts entre tailles voisines par bootstrap apparié.
+Les quatre candidats répondent aux 90 prompts anglais du benchmark de l'article 3, déjà annotés par palier. Deux juges d'autres familles, Qwen3.8 27B et gpt-oss-20b, lisent chaque réponse : elle est acceptable si les deux l'acceptent. Sur 11 prompts à réponse fermée, une clé déterministe décide à leur place. Les parts sont données avec des intervalles de Wilson à 95 % et les écarts entre tailles voisines par bootstrap apparié.
 
-La grille d'acceptation et les clés ont été écrites avant le passage complet. Gemma 4 31B est juge dans le benchmark de l'épisode 3. Il est écarté du jury ici : il noterait sa propre famille.
+La grille d'acceptation et les clés ont été écrites avant le passage complet. Gemma 4 31B est juge dans le benchmark de l'article 3. Il est écarté du jury ici : il noterait sa propre famille.
 
 Première expérience, part de réponses acceptables par palier de référence :
 
@@ -285,7 +285,7 @@ Tous les utilisateurs de cet essai ont trouvé le routage utile. Nous sommes pas
 
 Une étape peut précéder cet essai : le shadow routing. La décision est calculée sur le trafic réel sans être appliquée. Elle donne la répartition par palier du déploiement, celle qu'aucun corpus public ne fournit, avec une estimation de ce que la politique aurait changé. La politique se recalcule ensuite quand le catalogue ou les usages changent.
 
-Le repli se choisit avant l'incident. L'épisode 4 a montré ce qui arrive quand le classifieur est délesté : la gateway décide seule. Un repli vers le modèle le plus capable protège la qualité et coûte plus cher. Un repli vers le modèle par défaut fait l'inverse.
+Le repli se choisit avant l'incident. L'article 4 a montré ce qui arrive quand le classifieur est délesté : la gateway décide seule. Un repli vers le modèle le plus capable protège la qualité et coûte plus cher. Un repli vers le modèle par défaut fait l'inverse.
 
 ## 7. Ce que le routage change réellement
 

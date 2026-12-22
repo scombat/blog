@@ -4,11 +4,10 @@ description: "A six-episode series on S1D1, a small open source model that chara
 date: 2026-12-16
 status: ongoing
 showPlanned: true
-planned:
-  - Routing
+planned: []
 tags: [model-routing, inference, llm, classification, open-source]
 translationOf: s1d1-decider-avant-d-inferer
-sourceHash: d4ac970ca29b291f
+sourceHash: bd4f212b5c9e53fa
 draft: false
 ---
 

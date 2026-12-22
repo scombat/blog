@@ -10,7 +10,7 @@ episode: 4
 draft: false
 ---
 
-Un modèle de décision ajoute une inférence sur le chemin de chaque requête. Cet épisode montre comment servir S1D1 dans un délai fixé avec [s1d1-tantive](https://github.com/scombat/s1d1-tantive), le serveur qui le porte en production.
+Un modèle de décision ajoute une inférence sur le chemin de chaque requête. Cet article montre comment servir S1D1 dans un délai fixé avec [s1d1-tantive](https://github.com/scombat/s1d1-tantive), le serveur qui le porte en production.
 
 Sa règle de conception tient en une phrase : une décision qui arrive après son délai ne vaut plus rien. Le service mesure ce que lui coûte une passe du modèle sur la machine où il tourne. Il prédit ensuite l'attente de chaque requête et refuse tout de suite celles qu'il ne servira pas à temps. La gateway qui l'appelle bascule alors sur son secours.
 

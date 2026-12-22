@@ -6,11 +6,11 @@ tags: [model-routing, inference, llm, classification, open-source]
 dossier: s1d1-decide-before-you-infer
 episode: 4
 translationOf: servir-un-modele-de-decision
-sourceHash: f044ab969a37e225
+sourceHash: 0b4bf2ae70968658
 draft: false
 ---
 
-A decision model adds one inference to the path of every request. This episode shows how to serve S1D1 within a fixed deadline with [s1d1-tantive](https://github.com/scombat/s1d1-tantive), the server that runs it in production.
+A decision model adds one inference to the path of every request. This article shows how to serve S1D1 within a fixed deadline with [s1d1-tantive](https://github.com/scombat/s1d1-tantive), the server that runs it in production.
 
 Its design rule fits in one sentence: a decision that arrives after its deadline is worth nothing. The service measures what a pass through the model costs on the machine it runs on. It then predicts how long each request will wait and immediately rejects the ones it cannot serve in time. The gateway that calls it then switches to its fallback.
 
