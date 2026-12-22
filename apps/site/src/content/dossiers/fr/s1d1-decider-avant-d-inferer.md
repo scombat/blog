@@ -2,10 +2,9 @@
 title: "S1D1 : décider avant d'inférer"
 description: "Un dossier en six épisodes sur S1D1, un petit modèle open source qui caractérise chaque prompt avant l'inférence, de son entraînement à son déploiement et au routage qu'il permet."
 date: 2026-12-16
-status: ongoing
+status: done
 showPlanned: true
-planned:
-  - Le routage
+planned: []
 tags: [routage-modeles, inference, llm, classification, open-source]
 draft: false
 ---

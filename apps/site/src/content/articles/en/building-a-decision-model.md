@@ -14,7 +14,7 @@ tags:
 dossier: s1d1-decide-before-you-infer
 episode: 2
 translationOf: fabriquer-un-modele-de-decision
-sourceHash: 35fd02791d958064
+sourceHash: 06d410eb0f95fc79
 updated: 2026-12-17
 changes:
   [
@@ -26,7 +26,7 @@ changes:
 draft: false
 ---
 
-The first episode of this dossier argued for an architecture: let a small model characterize each prompt before inference. This one tells how that model, S1D1, was built.
+The first episode of this dossier argued for an architecture: let a small model characterize each prompt before inference. In this one, we will see how that model, S1D1, was built.
 
 Training the encoder took three hours on my Mac. Most of the work lies elsewhere: beyond the idea, deciding what the model must learn, writing it down in a rubric, choosing and framing an LLM-as-judge so that it annotates according to my intent. Above all I had to look for accessible, good-quality datasets, check that they are reliable, useful and practical, then build the corpus. What remained was to look at what had really been learned. I found no free, public dataset that annotates the complexity of a prompt the way I wanted to predict it. A subjective judgment, with no observable ground truth, had to become a supervised learning problem.
 

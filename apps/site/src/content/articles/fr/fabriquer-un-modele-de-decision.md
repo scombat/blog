@@ -20,7 +20,7 @@ changes:
 draft: false
 ---
 
-Le premier épisode de ce dossier défendait une architecture : confier à un petit modèle le soin de caractériser chaque prompt avant l'inférence. Celui-ci raconte comment ce modèle, S1D1, a été fabriqué.
+Le premier épisode de ce dossier défendait une architecture : confier à un petit modèle le soin de caractériser chaque prompt avant l'inférence. Dans celui-ci, nous verrons comment ce modèle, S1D1, a été fabriqué.
 
 Entraîner l'encodeur a pris trois heures sur mon Mac. L'essentiel du travail est ailleurs : au-delà de l'idée, décider ce que le modèle doit apprendre, l'écrire dans une grille, choisir et encadrer un LLM-as-judge pour qu'il annote selon mon intention. Il a surtout fallu rechercher des datasets accessibles et de qualité, vérifier qu'ils sont fiables, utiles et pratiques, puis construire le corpus. Restait à regarder ce qui a réellement été appris. Je n'ai trouvé aucun jeu de données libre et public qui annote la complexité d'un prompt telle que je voulais la prédire. Il a fallu transformer un jugement subjectif, sans vérité terrain observable, en un problème d'apprentissage supervisé.
 
