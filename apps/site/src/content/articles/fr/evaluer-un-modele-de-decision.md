@@ -5,6 +5,7 @@ date: 2026-12-17
 tags: [routage-modeles, inference, llm, classification, benchmarks, open-source]
 dossier: s1d1-decider-avant-d-inferer
 episode: 3
+seoTitle: Évaluer un modèle de décision
 draft: false
 ---
 

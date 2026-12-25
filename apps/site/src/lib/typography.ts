@@ -4,7 +4,7 @@
 import { frenchSpacing } from "../markdown/rehype-french-spacing.mjs";
 import type { Locale } from "../i18n";
 
-const TEXT_FIELDS = ["title", "description", "highlight"] as const;
+const TEXT_FIELDS = ["title", "seoTitle", "description", "highlight"] as const;
 
 /** A copy of the frontmatter data with the French spacing rules applied (French only). */
 export function withTypography<T extends object>(data: T, locale: Locale): T {

@@ -5,6 +5,7 @@ date: 2026-11-04
 tags: [securite, chaine-approvisionnement, sbom]
 dossier: supply-chain-logicielle
 episode: 1
+seoTitle: "Dépendances : la carte"
 draft: false
 ---
 

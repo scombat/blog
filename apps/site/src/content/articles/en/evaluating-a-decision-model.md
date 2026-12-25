@@ -7,6 +7,7 @@ dossier: s1d1-decide-before-you-infer
 episode: 3
 translationOf: evaluer-un-modele-de-decision
 sourceHash: 44eaf3b97152ba9f
+seoTitle: Evaluating a decision model
 draft: false
 ---
 

@@ -7,6 +7,7 @@ dossier: s1d1-decide-before-you-infer
 episode: 6
 translationOf: router-avec-un-modele-de-decision
 sourceHash: 91d3f2b36f8629a5
+seoTitle: Routing with a decision model
 draft: false
 ---
 

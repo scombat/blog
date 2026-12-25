@@ -13,6 +13,7 @@ description: Épingler les actions par empreinte et réduire les permissions du 
 date: 2026-12-12
 tags: [securite, github-actions] # kebab-case
 highlight: Durcir # optional: words of the title to highlight
+seoTitle: Durcir GitHub Actions # optional: shorter title for search results
 dossier: supply-chain-logicielle # optional, with episode
 episode: 3
 featured: false # optional: pins the piece in "À la une"
@@ -254,6 +255,8 @@ draft: true # never copied: publishing each language is Steve's decision
   `packages/glossary/data/tags.yaml`), `dossier` and `related` (the English slug of the piece
   they name; a related piece without an English version is left out).
 - `draft` is never copied.
+- `seoTitle` is written in each language when its own title is too long. It is outside
+  the source hash: changing it does not make a translation stale.
 
 In the body, code blocks stay identical except their comments; inline code, images,
 footnotes, tables, formulas and callouts stay the same; headings keep their levels; internal

@@ -7,6 +7,8 @@ import {
   jsonLd,
   robotsTxt,
 } from "../../src/lib/seo";
+import { SEO_TITLE_MAX, schemas } from "../../src/schema";
+import { withTypography } from "../../src/lib/typography";
 import {
   lastmodByPath,
   withLastmod,
@@ -204,4 +206,24 @@ test("only the pages with a known date get a lastmod in the sitemap", () => {
   expect(serialize({ url: "https://stevecombat.fr/articles/" })).toEqual({
     url: "https://stevecombat.fr/articles/",
   });
+});
+
+const entry = (seoTitle: string) =>
+  schemas.articles.safeParse({
+    title: "Un titre long : avec son sous-titre",
+    description: "Résumé.",
+    date: "2026-12-01",
+    seoTitle,
+  });
+
+test("a short title leaves room for the site name in search results", () => {
+  // About 60 characters are shown, and the site adds " · Steve Combat".
+  expect(SEO_TITLE_MAX + " · Steve Combat".length).toBe(60);
+  expect(entry("a".repeat(SEO_TITLE_MAX)).success).toBe(true);
+  expect(entry("a".repeat(SEO_TITLE_MAX + 1)).success).toBe(false);
+});
+
+test("a French short title gets its no-break spaces like the title", () => {
+  const data = withTypography({ seoTitle: "Dépendances : la carte" }, "fr");
+  expect(data.seoTitle).toBe("Dépendances\u00a0: la carte");
 });

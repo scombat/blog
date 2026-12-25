@@ -17,6 +17,7 @@ updated: 2026-12-17
 changes:
   - date: 2026-12-17
     note: Figure de descente de gradient remplacée par une vue en trois dimensions.
+seoTitle: Fabriquer un modèle de décision
 draft: false
 ---
 

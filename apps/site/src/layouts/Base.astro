@@ -9,6 +9,8 @@ import { ui, type Locale } from "../i18n";
 interface Props {
   locale: Locale;
   title: string;
+  /** Shorter title for the <title> element only; the page and its cards keep `title`. */
+  seoTitle?: string | undefined;
   description?: string | undefined;
   /** Path of this page in the other language, when it exists. */
   alternatePath?: string | undefined;
@@ -25,6 +27,7 @@ interface Props {
 const {
   locale,
   title,
+  seoTitle,
   description,
   alternatePath,
   ogImage = "/og/default.png",
@@ -36,7 +39,9 @@ const {
 } = Astro.props;
 const t = ui[locale];
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
-const fullTitle = title === SITE.author ? title : `${title} · ${SITE.author}`;
+const tabTitle = seoTitle ?? title;
+const fullTitle =
+  tabTitle === SITE.author ? tabTitle : `${tabTitle} · ${SITE.author}`;
 const desc = description ?? t.siteDescription;
 const frPath = locale === "fr" ? Astro.url.pathname : alternatePath;
 const enPath = locale === "en" ? Astro.url.pathname : alternatePath;

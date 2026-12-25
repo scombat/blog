@@ -242,6 +242,21 @@ test("a dossier lists its published episodes in its structured data", async ({
   });
 });
 
+test("a short title replaces the title in the tab only", async ({ page }) => {
+  await page.goto("/articles/cartographier-ses-dependances/");
+  await expect(page).toHaveTitle("Dépendances\u00a0: la carte · Steve Combat");
+  await expect(page.locator("h1")).toHaveText("Cartographier ses dépendances");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+    "content",
+    "Cartographier ses dépendances",
+  );
+  const data = JSON.parse(
+    (await page.locator('script[type="application/ld+json"]').textContent()) ??
+      "",
+  );
+  expect(data.headline).toBe("Cartographier ses dépendances");
+});
+
 test("French titles get their no-break spaces, in the page and its metadata", async ({
   page,
   request,

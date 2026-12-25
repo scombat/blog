@@ -28,6 +28,7 @@ schema.
 | `dossier`       | no       |         | Slug of the dossier the piece belongs to (with `episode`).                    |
 | `episode`       | no       |         | Position in the dossier (with `dossier`).                                     |
 | `highlight`     | no       |         | Words of the title to highlight; no field, no highlight.                      |
+| `seoTitle`      | no       |         | Shorter title for the browser tab and search results, 45 characters at most.  |
 | `featured`      | no       | `false` | Pins the piece in the home page "À la une" card.                              |
 | `related`       | no       | `[]`    | "Voir aussi" slugs, any format; falls back to shared tags.                    |
 | `translationOf` | no       |         | English only: slug of the French piece it translates.                         |
