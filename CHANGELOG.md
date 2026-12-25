@@ -1,5 +1,40 @@
 # Changelog
 
+## [1.1.0](https://github.com/scombat/blog/compare/v1.0.0...v1.1.0) (2026-12-25)
+
+
+### Contenus
+
+* add the sixth S1D1 episode on routing with the decision model as a draft ([#54](https://github.com/scombat/blog/issues/54)) ([c4f7779](https://github.com/scombat/blog/commit/c4f7779e0820424559449effd575c56a8f6657b3))
+* publish the fifth S1D1 episode on running a community instance ([#53](https://github.com/scombat/blog/issues/53)) ([7d0373a](https://github.com/scombat/blog/commit/7d0373afb824cfb9dfba568742423350910ff3f2))
+* publish the fourth S1D1 episode on serving the decision model ([#52](https://github.com/scombat/blog/issues/52)) ([b636973](https://github.com/scombat/blog/commit/b6369732eaff3da8578faada998b739d2127a014))
+* publish the S1D1 dossier and its opening article on adaptive inference ([#47](https://github.com/scombat/blog/issues/47)) ([b5ae0a3](https://github.com/scombat/blog/commit/b5ae0a3011388d134eac4d5a357e80c6580906de))
+* publish the second S1D1 episode on building the decision model ([#49](https://github.com/scombat/blog/issues/49)) ([dbac8b8](https://github.com/scombat/blog/commit/dbac8b887c20794d444fb3d69841175b890a9af7))
+* publish the second vLLM lab on inference and its hardware limits ([#46](https://github.com/scombat/blog/issues/46)) ([fec91ec](https://github.com/scombat/blog/commit/fec91ecbea9c003c1bcd026e4e29544ef8167aa3))
+* publish the sixth S1D1 episode on routing with the decision model ([#58](https://github.com/scombat/blog/issues/58)) ([9bf5477](https://github.com/scombat/blog/commit/9bf5477b09e997cbeae5a46aae9c43a59365d244))
+* publish the third S1D1 episode on evaluating the decision model ([#51](https://github.com/scombat/blog/issues/51)) ([6ed5d7a](https://github.com/scombat/blog/commit/6ed5d7af01874b7e9667800e588bbb17fe8866f3))
+* publish the vLLM dossier and its first lab ([#42](https://github.com/scombat/blog/issues/42)) ([167c7c4](https://github.com/scombat/blog/commit/167c7c496715e03d6902a4467933694bff546c44))
+* replace the gradient descent figure of the second S1D1 episode with a 3D view ([#50](https://github.com/scombat/blog/issues/50)) ([84a68f4](https://github.com/scombat/blog/commit/84a68f4188012f62de5a903f3800c940caee2a55))
+* shorten six descriptions and drop a published episode from the vLLM plan ([#62](https://github.com/scombat/blog/issues/62)) ([691b920](https://github.com/scombat/blog/commit/691b920f8b4e15f30dc8e01e2461386516027b88))
+
+
+### Features
+
+* **site:** add a Google preferred source link to the footer ([#48](https://github.com/scombat/blog/issues/48)) ([6f7081e](https://github.com/scombat/blog/commit/6f7081e458d9ef8666b4062fb56d5b31aaee65ca))
+* **site:** add a short title for search results ([#61](https://github.com/scombat/blog/issues/61)) ([670f730](https://github.com/scombat/blog/commit/670f7306abb5449efe6b5c9f4de6e2787b8ffdc6))
+* **site:** add the git log timeline ([#37](https://github.com/scombat/blog/issues/37)) ([7c8a1fe](https://github.com/scombat/blog/commit/7c8a1fe51ba40e790f2f9703f123032befb253a1))
+* **site:** announce the sitemap and date the pieces for search engines ([#59](https://github.com/scombat/blog/issues/59)) ([d222614](https://github.com/scombat/blog/commit/d22261464b6f341fb1a7ab9720a3312026054b6f))
+* **site:** describe dossiers and complete the structured data of pieces ([#60](https://github.com/scombat/blog/issues/60)) ([0dc6c16](https://github.com/scombat/blog/commit/0dc6c166328ae358a8220819ae3dd08e6a7b12ae))
+* **site:** open external links in a new tab ([#44](https://github.com/scombat/blog/issues/44)) ([077d3c8](https://github.com/scombat/blog/commit/077d3c87a9a3ffb9f42ba99cf7a16edba331179d))
+
+
+### Bug Fixes
+
+* **ci:** check that every published piece has its page in the build ([#56](https://github.com/scombat/blog/issues/56)) ([a10b624](https://github.com/scombat/blog/commit/a10b624cf076892226edbef96a435a6744d1a0b9))
+* **ci:** run the site build after the site typecheck ([#57](https://github.com/scombat/blog/issues/57)) ([2586bcd](https://github.com/scombat/blog/commit/2586bcdb04e32ca2bb5b45b13104ec56c02c7e1d))
+* **infra:** move the Terraform state from HCP Terraform to R2 ([#38](https://github.com/scombat/blog/issues/38)) ([e98be05](https://github.com/scombat/blog/commit/e98be05b328c2e3e4ca731f2ac5d514414b5e257))
+* **writing:** skip multi-line display formulas in the style check ([#45](https://github.com/scombat/blog/issues/45)) ([1a49e98](https://github.com/scombat/blog/commit/1a49e98c6e50dde2f63bf0ffc12a7811ec044411))
+
 ## 1.0.0 (2026-12-07)
 
 
