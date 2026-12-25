@@ -24,6 +24,12 @@ changes:
 draft: true # never set to false automatically
 ```
 
+`date` and `updated` are also what search engines read: the `<lastmod>` of the
+sitemap, the `article:published_time` / `article:modified_time` tags and the
+`BlogPosting` structured data of the page (`apps/site/src/lib/seo.ts`,
+`apps/site/src/integrations/sitemap-lastmod.mjs`). A dossier is dated by its latest
+episode.
+
 ## Code blocks
 
 ````md

@@ -142,6 +142,64 @@ test("feeds, sitemap and Open Graph images exist", async ({ request }) => {
   expect(og.headers()["content-type"]).toContain("image/png");
 });
 
+test("robots.txt announces the sitemap, which dates the pieces and dossiers", async ({
+  request,
+}) => {
+  const robots = await request.get("/robots.txt");
+  expect(robots.status()).toBe(200);
+  expect(robots.headers()["content-type"]).toContain("text/plain");
+  expect(await robots.text()).toContain(
+    "Sitemap: https://stevecombat.fr/sitemap-index.xml",
+  );
+  const sitemap = await (await request.get("/sitemap-0.xml")).text();
+  const lastmod = (path: string) =>
+    new RegExp(
+      `<loc>https://stevecombat\\.fr${path}</loc>(?:(?!<url>).)*?<lastmod>([^<]+)</lastmod>`,
+      "s",
+    ).exec(sitemap)?.[1];
+  // Updated on 2027-01-03, and the latest episode of its dossier.
+  expect(lastmod("/articles/durcir-un-pipeline-github-actions/")).toContain(
+    "2027-01-03",
+  );
+  expect(lastmod("/dossiers/supply-chain-logicielle/")).toContain("2027-01-03");
+  expect(lastmod("/articles/canary-cloudflare-workers/")).toBeDefined();
+  // A list has no date of its own.
+  expect(lastmod("/articles/")).toBeUndefined();
+});
+
+test("a piece carries its dates and its structured data", async ({ page }) => {
+  await page.goto("/articles/durcir-un-pipeline-github-actions/");
+  await expect(
+    page.locator('meta[property="article:published_time"]'),
+  ).toHaveAttribute("content", "2026-12-12T00:00:00.000Z");
+  await expect(
+    page.locator('meta[property="article:modified_time"]'),
+  ).toHaveAttribute("content", "2027-01-03T00:00:00.000Z");
+  const data = JSON.parse(
+    (await page.locator('script[type="application/ld+json"]').textContent()) ??
+      "",
+  );
+  expect(data).toMatchObject({
+    "@type": "BlogPosting",
+    url: "https://stevecombat.fr/articles/durcir-un-pipeline-github-actions/",
+    inLanguage: "fr",
+    datePublished: "2026-12-12T00:00:00.000Z",
+    dateModified: "2027-01-03T00:00:00.000Z",
+    image: [
+      "https://stevecombat.fr/og/articles/durcir-un-pipeline-github-actions.png",
+    ],
+    author: { "@type": "Person", name: "Steve Combat" },
+  });
+  // A page that is not a piece has neither.
+  await page.goto("/articles/");
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(
+    0,
+  );
+  await expect(
+    page.locator('meta[property="article:published_time"]'),
+  ).toHaveCount(0);
+});
+
 test("French titles get their no-break spaces, in the page and its metadata", async ({
   page,
   request,

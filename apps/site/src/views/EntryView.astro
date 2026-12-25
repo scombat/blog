@@ -9,6 +9,8 @@ import EpisodeNav from "../components/EpisodeNav.astro";
 import EndOfArticle from "../components/EndOfArticle.astro";
 import katexCss from "katex/dist/katex.min.css?url";
 import { formatDate, sectionPath, ui } from "../i18n";
+import { SITE, SOCIALS } from "../config";
+import { blogPosting, jsonLd } from "../lib/seo";
 import {
   backlinksOf,
   dossierOf,
@@ -41,6 +43,22 @@ const [backlinks, related] = await Promise.all([
 const ogImage = `/og${piece.path.replace(/\/$/, "")}.png`;
 // KaTeX styles are loaded only on pages that contain formulas.
 const hasMath = /\$\$|(^|[^\\$])\$[^\s$][^$\n]*\$/.test(piece.body);
+const structured = jsonLd(
+  blogPosting({
+    url: new URL(piece.path, SITE.url).href,
+    title: data.title,
+    description: data.description,
+    language: t.htmlLang,
+    published: data.date,
+    updated: data.updated,
+    image: new URL(ogImage, SITE.url).href,
+    author: {
+      name: SITE.author,
+      url: SITE.url,
+      sameAs: Object.values(SOCIALS),
+    },
+  }),
+);
 const changes = [...data.changes].sort((a, b) => +b.date - +a.date);
 ---
 
@@ -51,8 +69,16 @@ const changes = [...data.changes].sort((a, b) => +b.date - +a.date);
   alternatePath={alternatePath}
   ogImage={ogImage}
   ogType="article"
+  published={data.date}
+  updated={data.updated}
   progress
 >
+  <script
+    slot="head"
+    is:inline
+    type="application/ld+json"
+    set:html={structured}
+  />
   {hasMath && <link slot="head" rel="stylesheet" href={katexCss} />}
   <article class="wrap">
     <p class="kicker">

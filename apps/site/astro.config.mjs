@@ -1,4 +1,5 @@
 // @ts-check
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import { unified } from "@astrojs/markdown-remark";
@@ -15,6 +16,19 @@ import rehypeFrenchSpacing from "./src/markdown/rehype-french-spacing.mjs";
 import rehypeExternalLinks from "./src/markdown/rehype-external-links.mjs";
 import rehypeMermaidTheme, { mermaidConfig } from "./src/markdown/mermaid.mjs";
 import notFoundPages from "./src/integrations/not-found-pages.mjs";
+import {
+  lastmodByPath,
+  withLastmod,
+} from "./src/integrations/sitemap-lastmod.mjs";
+import { loadContent } from "./scripts/content/lib.mjs";
+
+// Same content root as src/content.config.ts, resolved from this file.
+const contentDir = fileURLToPath(
+  new URL(process.env["CONTENT_DIR"] ?? "./src/content", import.meta.url),
+);
+const lastmod = lastmodByPath(await loadContent(contentDir), {
+  drafts: process.env["SHOW_DRAFTS"] === "1",
+});
 
 export default defineConfig({
   site: "https://stevecombat.fr",
@@ -34,6 +48,7 @@ export default defineConfig({
     sitemap({
       i18n: { defaultLocale: "fr", locales: { fr: "fr-FR", en: "en-US" } },
       filter: (page) => !/\/404\/?$/.test(page),
+      serialize: withLastmod(lastmod),
     }),
   ],
   markdown: {
