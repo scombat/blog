@@ -14,6 +14,7 @@ tags:
   ]
 dossier: s1d1-decider-avant-d-inferer
 episode: 1
+seoTitle: "System 1 : l'inférence adaptative"
 draft: false
 ---
 

@@ -7,6 +7,7 @@ date: 2026-12-18
 tags: [routage-modeles, inference, llm, classification, open-source]
 dossier: s1d1-decider-avant-d-inferer
 episode: 6
+seoTitle: Router avec un modèle de décision
 draft: false
 ---
 

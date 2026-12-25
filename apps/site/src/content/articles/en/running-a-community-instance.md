@@ -7,6 +7,7 @@ dossier: s1d1-decide-before-you-infer
 episode: 5
 translationOf: exploiter-une-instance-communautaire
 sourceHash: b5572498ce92217b
+seoTitle: Running a community instance
 draft: false
 ---
 

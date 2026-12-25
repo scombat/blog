@@ -15,6 +15,7 @@ dossier: s1d1-decide-before-you-infer
 episode: 1
 translationOf: system-1-inference-adaptative
 sourceHash: a84004a77b674626
+seoTitle: "System 1: adaptive inference"
 draft: false
 ---
 

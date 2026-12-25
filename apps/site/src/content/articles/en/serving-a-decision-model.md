@@ -7,6 +7,7 @@ dossier: s1d1-decide-before-you-infer
 episode: 4
 translationOf: servir-un-modele-de-decision
 sourceHash: 0b4bf2ae70968658
+seoTitle: Serving a model under a latency constraint
 draft: false
 ---
 

@@ -23,6 +23,12 @@ const translation = {
     .optional(),
 };
 
+/**
+ * Longest `seoTitle`: search results show about 60 characters of a page title, and
+ * the site adds " · Steve Combat" (15 characters) to it.
+ */
+export const SEO_TITLE_MAX = 45;
+
 const change = z.object({
   date: z.coerce.date(),
   note: z.string().min(1),
@@ -48,6 +54,15 @@ export const entry = z
     episode: z.number().int().positive().optional(),
     /** Words of the title to highlight. No field, no highlight. */
     highlight: z.string().optional(),
+    /**
+     * Shorter title for the browser tab and search results, when `title` followed
+     * by the site name would be cut there. Written in each language.
+     */
+    seoTitle: z
+      .string()
+      .min(1)
+      .max(SEO_TITLE_MAX, `seoTitle is at most ${SEO_TITLE_MAX} characters`)
+      .optional(),
     /** Pins the piece in the home page "À la une" card. */
     featured: z.boolean().default(false),
     /** Explicit "Voir aussi" list (slugs, any format). Falls back to shared tags. */

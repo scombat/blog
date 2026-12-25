@@ -7,6 +7,7 @@ date: 2026-12-18
 tags: [routage-modeles, inference, llm, classification, open-source]
 dossier: s1d1-decider-avant-d-inferer
 episode: 4
+seoTitle: Servir un modèle sous contrainte de latence
 draft: false
 ---
 

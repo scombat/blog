@@ -23,6 +23,7 @@ changes:
       note: Gradient descent figure replaced by a three-dimensional view.,
     },
   ]
+seoTitle: Building a decision model
 draft: false
 ---
 
