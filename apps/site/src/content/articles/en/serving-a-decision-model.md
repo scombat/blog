@@ -1,12 +1,12 @@
 ---
 title: Serving a decision model under a latency constraint
-description: "Serving a small model on the path of a request: the cost of a pass, admission control, long prompts, int8 quantization and sizing, applied to s1d1-tantive."
+description: "Serving a small model on the path of a request: admission control, long prompts, int8 quantization and sizing, with s1d1-tantive."
 date: 2026-12-18
 tags: [model-routing, inference, llm, classification, open-source]
 dossier: s1d1-decide-before-you-infer
 episode: 4
 translationOf: servir-un-modele-de-decision
-sourceHash: 0b4bf2ae70968658
+sourceHash: 1c564d197b0b88c2
 seoTitle: Serving a model under a latency constraint
 draft: false
 ---

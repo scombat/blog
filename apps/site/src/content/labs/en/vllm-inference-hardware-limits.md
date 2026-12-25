@@ -1,12 +1,12 @@
 ---
 title: Inference and its hardware limits
-description: "Why prefill hits the compute ceiling and decode hits the memory bandwidth ceiling: the roofline model applied to vLLM, then tested against measurements on an NVIDIA A10G."
+description: "Why prefill hits the compute ceiling and decode hits the memory bandwidth ceiling: the roofline model applied to vLLM, then tested against measurements on A10G."
 date: 2026-12-14
 tags: [vllm, inference, inference-optimization, llm, gpu]
 dossier: vllm-production-optimization
 episode: 2
 translationOf: vllm-inference-contraintes-materielles
-sourceHash: f13ec3678552fbca
+sourceHash: b632df59d447b488
 draft: false
 ---
 

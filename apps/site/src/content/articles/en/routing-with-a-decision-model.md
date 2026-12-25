@@ -1,12 +1,12 @@
 ---
 title: "Routing with a decision model: from prediction to policy"
-description: "Routing requests between LLMs from a complexity score: what the gateway does with a decision, recalibrating the tier bounds, a first capability measurement and a spend readout, with S1D1 in LiteLLM."
+description: "Routing requests between LLMs by complexity score: the gateway's decision, recalibrating the tier bounds, capability and spend measured with S1D1 in LiteLLM."
 date: 2026-12-18
 tags: [model-routing, inference, llm, classification, open-source]
 dossier: s1d1-decide-before-you-infer
 episode: 6
 translationOf: router-avec-un-modele-de-decision
-sourceHash: 91d3f2b36f8629a5
+sourceHash: a0205289d96e08d7
 seoTitle: Routing with a decision model
 draft: false
 ---

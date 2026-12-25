@@ -1,12 +1,12 @@
 ---
 title: "Evaluating a decision model: who judges the judge?"
-description: "Evaluating a judgment rather than an answer: building a reproducible benchmark, consensus among judges, baselines, QWK and confidence intervals applied to S1D1."
+description: "Evaluating a judgment rather than an answer: a reproducible benchmark, consensus among judges, baselines, QWK and confidence intervals applied to S1D1."
 date: 2026-12-17
 tags: [model-routing, inference, llm, classification, benchmarks, open-source]
 dossier: s1d1-decide-before-you-infer
 episode: 3
 translationOf: evaluer-un-modele-de-decision
-sourceHash: 44eaf3b97152ba9f
+sourceHash: a8e079dcd864f07d
 seoTitle: Evaluating a decision model
 draft: false
 ---

@@ -1,8 +1,6 @@
 ---
 title: Servir un modèle de décision sous contrainte de latence
-description: "Servir un petit modèle sur le chemin d'une requête : coût d'une
-  passe, contrôle d'admission, prompts longs, quantification int8 et
-  dimensionnement, appliqués à s1d1-tantive."
+description: "Servir un petit modèle sur le chemin d'une requête : contrôle d'admission, prompts longs, quantification int8 et dimensionnement, avec s1d1-tantive."
 date: 2026-12-18
 tags: [routage-modeles, inference, llm, classification, open-source]
 dossier: s1d1-decider-avant-d-inferer

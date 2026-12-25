@@ -1,8 +1,6 @@
 ---
 title: L'inférence et ses contraintes matérielles
-description: "Pourquoi le prefill bute sur la puissance de calcul et le decode
-  sur la bande passante mémoire : le roofline model appliqué à vLLM, puis
-  confronté à une mesure sur une NVIDIA A10G."
+description: "Pourquoi le prefill bute sur le calcul et le decode sur la bande passante mémoire : le roofline model appliqué à vLLM, puis confronté à une mesure sur A10G."
 date: 2026-12-14
 tags: [vllm, inference, optimisation-inference, llm, gpu]
 dossier: vllm-optimisation-production

@@ -1,13 +1,13 @@
 ---
 title: "S1D1: decide before you infer"
-description: "A six-episode series on S1D1, a small open source model that characterizes each prompt before inference, from its training to its deployment and the routing it enables."
+description: "A six-episode series on S1D1, a small open source model that characterizes each prompt before inference, from its training to the routing it enables."
 date: 2026-12-16
 status: done
 showPlanned: true
 planned: []
 tags: [model-routing, inference, llm, classification, open-source]
 translationOf: s1d1-decider-avant-d-inferer
-sourceHash: bd4f212b5c9e53fa
+sourceHash: 49edacab01d4d080
 draft: false
 ---
 

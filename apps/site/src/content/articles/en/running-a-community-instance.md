@@ -1,12 +1,12 @@
 ---
 title: "Running a community instance: collecting without keeping everything"
-description: "Opening a free inference API that collects prompts: architecture, rate limiting, nodes with no inbound access, de-identification and bounded cost, applied to s1d1-alliance."
+description: "Opening a free inference API that collects prompts: rate limiting, nodes with no inbound access, de-identification and bounded cost, with s1d1-alliance."
 date: 2026-12-18
 tags: [model-routing, inference, llm, classification, open-source]
 dossier: s1d1-decide-before-you-infer
 episode: 5
 translationOf: exploiter-une-instance-communautaire
-sourceHash: b5572498ce92217b
+sourceHash: b80ed1d099bedc34
 seoTitle: Running a community instance
 draft: false
 ---
