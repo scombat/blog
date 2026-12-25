@@ -1,8 +1,6 @@
 ---
 title: "Router avec un modèle de décision : de la prédiction à la politique"
-description: "Router des requêtes entre LLM à partir d'un score de complexité :
-  ce que la gateway fait d'une décision, le recalage des bornes, une première
-  mesure de capacité et un relevé de dépense, avec S1D1 dans LiteLLM."
+description: "Router des requêtes entre LLM selon un score de complexité : décision dans la gateway, recalage des bornes, capacité et dépense mesurées avec S1D1 dans LiteLLM."
 date: 2026-12-18
 tags: [routage-modeles, inference, llm, classification, open-source]
 dossier: s1d1-decider-avant-d-inferer

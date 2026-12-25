@@ -5,12 +5,11 @@ date: 2026-12-13
 status: ongoing
 showPlanned: true
 planned:
-  - Inference and its hardware constraints
   - Memory management
   - Scheduling, batching and prefill optimization
 tags: [vllm, inference, inference-optimization, llm]
 translationOf: vllm-optimisation-production
-sourceHash: 2e3a7cff98c3ffb1
+sourceHash: e0bb2789f8617e67
 draft: false
 ---
 

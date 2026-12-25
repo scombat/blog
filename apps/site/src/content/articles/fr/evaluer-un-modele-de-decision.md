@@ -1,6 +1,6 @@
 ---
 title: "Évaluer un modèle de décision : qui juge le juge ?"
-description: "Évaluer un jugement plutôt qu'une réponse : construction d'un benchmark reproductible, consensus entre juges, baselines, QWK et intervalles de confiance appliqués à S1D1."
+description: "Évaluer un jugement plutôt qu'une réponse : benchmark reproductible, consensus entre juges, baselines, QWK et intervalles de confiance appliqués à S1D1."
 date: 2026-12-17
 tags: [routage-modeles, inference, llm, classification, benchmarks, open-source]
 dossier: s1d1-decider-avant-d-inferer
