@@ -1,7 +1,12 @@
 // What search engines read: robots.txt, the structured data of a piece and the
 // <lastmod> of the sitemap.
 import { expect, test } from "vitest";
-import { blogPosting, jsonLd, robotsTxt } from "../../src/lib/seo";
+import {
+  blogPosting,
+  collectionPage,
+  jsonLd,
+  robotsTxt,
+} from "../../src/lib/seo";
 import {
   lastmodByPath,
   withLastmod,
@@ -13,8 +18,15 @@ test("robots.txt closes nothing and announces the sitemap index", () => {
   );
 });
 
-const posting = (updated?: Date) =>
+const blog = { name: "Steve Combat", url: "https://stevecombat.fr/" };
+
+const posting = (
+  updated?: Date,
+  extra: { tags?: string[]; dossier?: string } = {},
+) =>
   blogPosting({
+    blog,
+    ...extra,
     url: "https://stevecombat.fr/articles/a/",
     title: "Titre",
     description: "Résumé.",
@@ -46,6 +58,73 @@ test("a piece is a BlogPosting with its dates, language, image and author", () =
       name: "Steve Combat",
       url: "https://stevecombat.fr",
       sameAs: ["https://github.com/scombat"],
+    },
+    isPartOf: {
+      "@type": "Blog",
+      name: "Steve Combat",
+      url: "https://stevecombat.fr/",
+    },
+  });
+});
+
+test("a piece names its tags and the dossier it is an episode of", () => {
+  const data = posting(undefined, {
+    tags: ["llm", "inference"],
+    dossier: "S1D1 : décider avant d'inférer",
+  });
+  expect(data["keywords"]).toBe("llm, inference");
+  expect(data["articleSection"]).toBe("S1D1 : décider avant d'inférer");
+});
+
+test("a piece without tags or dossier claims neither", () => {
+  const data = posting(undefined, { tags: [] });
+  expect(data).not.toHaveProperty("keywords");
+  expect(data).not.toHaveProperty("articleSection");
+});
+
+test("a dossier is a CollectionPage listing its published episodes in order", () => {
+  expect(
+    collectionPage({
+      url: "https://stevecombat.fr/en/series/s/",
+      title: "Series",
+      description: "Summary.",
+      language: "en",
+      blog: { name: "Steve Combat", url: "https://stevecombat.fr/en/" },
+      episodes: [
+        { url: "https://stevecombat.fr/en/labs/one/", title: "One" },
+        { url: "https://stevecombat.fr/en/labs/two/", title: "Two" },
+      ],
+    }),
+  ).toEqual({
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Series",
+    description: "Summary.",
+    url: "https://stevecombat.fr/en/series/s/",
+    inLanguage: "en",
+    isPartOf: {
+      "@type": "Blog",
+      name: "Steve Combat",
+      url: "https://stevecombat.fr/en/",
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      numberOfItems: 2,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          url: "https://stevecombat.fr/en/labs/one/",
+          name: "One",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          url: "https://stevecombat.fr/en/labs/two/",
+          name: "Two",
+        },
+      ],
     },
   });
 });

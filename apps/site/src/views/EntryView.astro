@@ -8,7 +8,7 @@ import EpisodeTree from "../components/EpisodeTree.astro";
 import EpisodeNav from "../components/EpisodeNav.astro";
 import EndOfArticle from "../components/EndOfArticle.astro";
 import katexCss from "katex/dist/katex.min.css?url";
-import { formatDate, sectionPath, ui } from "../i18n";
+import { formatDate, homePath, sectionPath, ui } from "../i18n";
 import { SITE, SOCIALS } from "../config";
 import { blogPosting, jsonLd } from "../lib/seo";
 import {
@@ -57,6 +57,9 @@ const structured = jsonLd(
       url: SITE.url,
       sameAs: Object.values(SOCIALS),
     },
+    blog: { name: SITE.author, url: new URL(homePath(locale), SITE.url).href },
+    tags: data.tags,
+    dossier: dossier?.data.title,
   }),
 );
 const changes = [...data.changes].sort((a, b) => +b.date - +a.date);

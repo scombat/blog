@@ -1,7 +1,7 @@
 // Worker in front of the static site built by Astro (apps/site).
 // It serves the assets and adds what static files cannot do alone:
-// security headers, Markdown negotiation, the www redirect and noindex
-// outside the canonical host. The 404 page comes from the assets
+// security headers, Markdown negotiation, the www and /sitemap.xml redirects
+// and noindex outside the canonical host. The 404 page comes from the assets
 // (`not_found_handling: "404-page"`), with its 404 status.
 import { IMMUTABLE_CACHE, IMMUTABLE_PREFIX, securityHeaders } from "./headers";
 import { MARKDOWN_TYPE, markdownPath, prefersMarkdown } from "./markdown";
@@ -65,6 +65,17 @@ export default {
 
     if (url.hostname === `www.${env.CANONICAL_HOST}`) {
       url.hostname = env.CANONICAL_HOST;
+      const moved = new Response(null, {
+        status: 301,
+        headers: { Location: url.toString() },
+      });
+      return finalize(moved, url, env);
+    }
+
+    // The sitemap is an index (/sitemap-index.xml), but many tools only try the
+    // conventional address.
+    if (url.pathname === "/sitemap.xml") {
+      url.pathname = "/sitemap-index.xml";
       const moved = new Response(null, {
         status: 301,
         headers: { Location: url.toString() },

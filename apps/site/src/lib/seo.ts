@@ -1,5 +1,5 @@
 // What search engines read besides the page itself: robots.txt and the
-// structured data (JSON-LD) of a piece. Pure functions, tested in tests/unit.
+// structured data (JSON-LD) of a piece and of a dossier. Pure functions, tested in tests/unit.
 
 /** robots.txt: nothing is closed to crawlers, and the sitemap is announced. */
 export function robotsTxt(siteUrl: string): string {
@@ -20,7 +20,21 @@ export interface PostingInput {
   /** Absolute URL of the Open Graph card. */
   image: string;
   author: { name: string; url: string; sameAs: readonly string[] };
+  /** The blog this piece belongs to, in its language. */
+  blog: BlogRef;
+  /** Tags of the piece. */
+  tags?: readonly string[];
+  /** Title of the dossier the piece is an episode of. */
+  dossier?: string | undefined;
 }
+
+export interface BlogRef {
+  name: string;
+  /** Absolute URL of the home page in the language of the page. */
+  url: string;
+}
+
+const blogNode = (blog: BlogRef) => ({ "@type": "Blog", ...blog });
 
 /** schema.org BlogPosting of an article, a note or a lab. */
 export function blogPosting(input: PostingInput): Record<string, unknown> {
@@ -40,6 +54,46 @@ export function blogPosting(input: PostingInput): Record<string, unknown> {
       name: input.author.name,
       url: input.author.url,
       sameAs: input.author.sameAs.filter(Boolean),
+    },
+    isPartOf: blogNode(input.blog),
+    ...(input.tags?.length ? { keywords: input.tags.join(", ") } : {}),
+    ...(input.dossier ? { articleSection: input.dossier } : {}),
+  };
+}
+
+export interface CollectionInput {
+  /** Canonical URL of the dossier. */
+  url: string;
+  title: string;
+  description: string;
+  language: string;
+  blog: BlogRef;
+  /** Published episodes, in reading order. */
+  episodes: readonly { url: string; title: string }[];
+}
+
+/** schema.org CollectionPage of a dossier: its published episodes, in order. */
+export function collectionPage(
+  input: CollectionInput,
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: input.title,
+    description: input.description,
+    url: input.url,
+    inLanguage: input.language,
+    isPartOf: blogNode(input.blog),
+    mainEntity: {
+      "@type": "ItemList",
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      numberOfItems: input.episodes.length,
+      itemListElement: input.episodes.map((episode, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: episode.url,
+        name: episode.title,
+      })),
     },
   };
 }
