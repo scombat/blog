@@ -4,7 +4,9 @@ import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import HighlightedTitle from "../components/HighlightedTitle.astro";
 import EpisodeTree from "../components/EpisodeTree.astro";
-import { sectionPath, ui } from "../i18n";
+import { homePath, sectionPath, ui } from "../i18n";
+import { SITE } from "../config";
+import { collectionPage, jsonLd } from "../lib/seo";
 import { dossierTranslationPath, type Dossier } from "../lib/content";
 
 interface Props {
@@ -17,6 +19,19 @@ const { Content } = await render(dossier.entry);
 const total = dossier.episodes.length + data.planned.length;
 const pct = total ? Math.round((dossier.episodes.length / total) * 100) : 0;
 const alternatePath = await dossierTranslationPath(dossier);
+const structured = jsonLd(
+  collectionPage({
+    url: new URL(dossier.path, SITE.url).href,
+    title: data.title,
+    description: data.description,
+    language: t.htmlLang,
+    blog: { name: SITE.author, url: new URL(homePath(locale), SITE.url).href },
+    episodes: dossier.episodes.map((p) => ({
+      url: new URL(p.path, SITE.url).href,
+      title: p.data.title,
+    })),
+  }),
+);
 ---
 
 <Base
@@ -26,6 +41,12 @@ const alternatePath = await dossierTranslationPath(dossier);
   alternatePath={alternatePath}
   ogImage={`/og${dossier.path.replace(/\/$/, "")}.png`}
 >
+  <script
+    slot="head"
+    is:inline
+    type="application/ld+json"
+    set:html={structured}
+  />
   <div class="wrap">
     <p class="kicker">
       <a href={sectionPath("dossiers", locale)}>{t.formatPlural.dossiers}</a> ·{" "}

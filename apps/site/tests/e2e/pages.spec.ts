@@ -189,6 +189,9 @@ test("a piece carries its dates and its structured data", async ({ page }) => {
       "https://stevecombat.fr/og/articles/durcir-un-pipeline-github-actions.png",
     ],
     author: { "@type": "Person", name: "Steve Combat" },
+    isPartOf: { "@type": "Blog", url: "https://stevecombat.fr/" },
+    keywords: "securite, chaine-approvisionnement, github-actions, ci-cd",
+    articleSection: "Supply chain logicielle",
   });
   // A page that is not a piece has neither.
   await page.goto("/articles/");
@@ -198,6 +201,45 @@ test("a piece carries its dates and its structured data", async ({ page }) => {
   await expect(
     page.locator('meta[property="article:published_time"]'),
   ).toHaveCount(0);
+});
+
+test("a dossier lists its published episodes in its structured data", async ({
+  page,
+}) => {
+  const read = async () =>
+    JSON.parse(
+      (await page
+        .locator('script[type="application/ld+json"]')
+        .textContent()) ?? "",
+    );
+  await page.goto("/dossiers/supply-chain-logicielle/");
+  const fr = await read();
+  expect(fr).toMatchObject({
+    "@type": "CollectionPage",
+    url: "https://stevecombat.fr/dossiers/supply-chain-logicielle/",
+    inLanguage: "fr",
+    isPartOf: { "@type": "Blog", url: "https://stevecombat.fr/" },
+  });
+  const items = fr.mainEntity.itemListElement as {
+    position: number;
+    url: string;
+  }[];
+  expect(fr.mainEntity.numberOfItems).toBe(items.length);
+  expect(items.map((i) => i.position)).toEqual(items.map((_, i) => i + 1));
+  expect(items.map((i) => i.url)).toContain(
+    "https://stevecombat.fr/articles/durcir-un-pipeline-github-actions/",
+  );
+  // No planned episode, no draft: only pages that exist.
+  for (const { url } of items) {
+    const res = await page.request.get(new URL(url).pathname);
+    expect(res.status(), url).toBe(200);
+  }
+  await page.goto("/en/series/software-supply-chain/");
+  expect(await read()).toMatchObject({
+    "@type": "CollectionPage",
+    inLanguage: "en",
+    isPartOf: { "@type": "Blog", url: "https://stevecombat.fr/en/" },
+  });
 });
 
 test("French titles get their no-break spaces, in the page and its metadata", async ({

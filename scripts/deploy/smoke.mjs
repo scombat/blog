@@ -13,6 +13,7 @@ export const checks = [
   { path: "/en/rss.xml", status: 200, contains: "<rss" },
   { path: "/sitemap-index.xml", status: 200, contains: "<sitemapindex" },
   { path: "/robots.txt", status: 200, contains: "Sitemap: " },
+  { path: "/sitemap.xml", status: 301 },
   {
     path: "/__smoke-check-missing-page__/",
     status: 404,

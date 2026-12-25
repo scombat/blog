@@ -100,6 +100,15 @@ describe("hosts and methods", () => {
     );
   });
 
+  it("redirects the conventional sitemap address to the sitemap index", async () => {
+    const res = await get("/sitemap.xml", { redirect: "manual" });
+    expect(res.status).toBe(301);
+    expect(res.headers.get("Location")).toBe(
+      "https://stevecombat.fr/sitemap-index.xml",
+    );
+    expect(res.headers.get("X-Content-Type-Options")).toBe("nosniff");
+  });
+
   it("marks every other host noindex", async () => {
     const res = await get("/", {}, "https://blog-pr-12.example.workers.dev");
     expect(res.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
