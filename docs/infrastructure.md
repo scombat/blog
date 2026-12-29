@@ -258,8 +258,9 @@ that time, or the next apply recreates it with new name servers.
 ### 6. Release GitHub App
 
 Release Please keeps a release PR up to date (`release-please.yml`). Written
-with the workflow's own token, that PR starts no workflow: its required checks
-never run and it has to be closed and reopened by hand before each merge. A
+with the workflow's own token, that PR gets workflow runs that wait for an
+approval and never start: its required checks never run and it has to be
+closed and reopened by hand before each merge. A
 GitHub App of the account gives the workflow a token whose pushes start the
 checks. Until the variable below exists, the workflow keeps its own token.
 

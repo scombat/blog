@@ -106,9 +106,10 @@ for (const file of workflows) {
   });
 }
 
-// A PR written with the workflow's own token starts no workflow, so the required
-// checks never ran on the release PR and it could not be merged (PR 39, open from
-// 2026-12-12 to 2026-12-29). Release Please writes it with the token of a GitHub App.
+// On a PR written with the workflow's own token, the workflow runs wait for an
+// approval and never start, so the required checks never ran on the release PR and
+// it could not be merged (PR 39, open from 2026-12-12 to 2026-12-29). Release Please
+// writes it with the token of a GitHub App.
 test("release-please writes its PR with the token of the release App", () => {
   const text = readFileSync(new URL("release-please.yml", dir), "utf8");
   assert.match(text, /id: app\n\s+if: vars\.RELEASE_APP_CLIENT_ID != ''/);
