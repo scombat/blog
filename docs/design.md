@@ -57,6 +57,11 @@ switches `color-scheme`.
   typed in a loop underneath. Sticky. Language link `FR · EN` (current language in bold).
 - Mobile: ☰ icon opening a panel with big section links.
 - Reading progress: thin 3px violet bar at the very top of articles, notes and labs.
+- Favicon (validated by Steve on 2026-12-29): a light prompt chevron and a violet underscore
+  on a dark rounded square, `apps/site/public/favicon.svg`. It is the one source:
+  `/favicon.ico` (16, 32 and 48 px) and `/apple-touch-icon.png` (180 px, the same drawing on
+  a full square, since iOS cuts its own corners) are drawn from it at build
+  (`apps/site/src/lib/icons.ts`).
 - Footer (F2): `steve@combat` highlighted, colophon, `© 2026 Steve Combat · Mentions légales`
   on the left; LinkedIn, Malt, GitHub and RSS icons on the right, violet on hover.
 - Footer, Google preferred source (chosen by Steve on 2026-12-16, variant B): a thin pill under
@@ -129,4 +134,3 @@ switches `color-scheme`.
 - The home page title and intro (`HOME` in the same file).
 - The legal notice (`apps/site/src/pages/mentions-legales.astro`), required by the LCEN.
 - LinkedIn and Malt URLs (`SOCIALS`).
-- The favicon (`apps/site/public/favicon.svg` is a proposal).
