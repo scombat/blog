@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { markdownPath, prefersMarkdown } from "../src/markdown";
+import { markdownPath, pageOfMarkdown, prefersMarkdown } from "../src/markdown";
 
 describe("prefersMarkdown", () => {
   it.each([
@@ -29,5 +29,17 @@ describe("markdownPath", () => {
 
   it("ignores files", () => {
     expect(markdownPath("/rss.xml")).toBeNull();
+  });
+});
+
+describe("pageOfMarkdown", () => {
+  it("maps an index.md to its page", () => {
+    expect(pageOfMarkdown("/articles/hello/index.md")).toBe("/articles/hello/");
+    expect(pageOfMarkdown("/index.md")).toBe("/");
+  });
+
+  it("ignores pages and other files", () => {
+    expect(pageOfMarkdown("/articles/hello/")).toBeNull();
+    expect(pageOfMarkdown("/notes.md")).toBeNull();
   });
 });

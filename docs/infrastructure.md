@@ -17,7 +17,8 @@ here were made by Steve; change them in a PR he approves.
 - The site is 100 % static, served as Workers static assets. A small
   hand-written Worker (`workers/site/src`) runs before every asset
   (`run_worker_first`): security headers, Markdown negotiation
-  (`Accept: text/markdown` → the page's `index.md`), `www` → apex redirect,
+  (`Accept: text/markdown` → the page's `index.md`, built by
+  `apps/site/src/pages/[...path]/index.md.ts`), `www` → apex redirect,
   `noindex` on every host but `stevecombat.fr`, immutable caching of
   `/_astro/`, and per-version metrics for the canary. The 404 page is the
   asset `404.html` (`en/404.html` under `/en/`) with a 404 status.

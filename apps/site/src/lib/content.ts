@@ -107,6 +107,26 @@ export async function dossiers(locale: Locale): Promise<Dossier[]> {
     .sort((a, b) => +b.data.date - +a.data.date);
 }
 
+/**
+ * What a home page lists. À la une: the latest pinned piece, else the latest piece
+ * of any format. Shared by the HTML page and its Markdown version.
+ */
+export async function homeLists(locale: Locale): Promise<{
+  featured: Piece | undefined;
+  latest: Piece[];
+  ongoing: Dossier[];
+}> {
+  const all = await pieces(locale);
+  const featured = all.find((p) => p.data.featured) ?? all[0];
+  return {
+    featured,
+    latest: all.filter((p) => p !== featured).slice(0, 8),
+    ongoing: (await dossiers(locale)).filter(
+      (d) => d.data.status === "ongoing" && d.episodes.length > 0,
+    ),
+  };
+}
+
 export async function dossierOf(piece: Piece): Promise<Dossier | undefined> {
   if (!piece.data.dossier) return undefined;
   return (await dossiers(piece.locale)).find(

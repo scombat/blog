@@ -4,7 +4,12 @@
 // and noindex outside the canonical host. The 404 page comes from the assets
 // (`not_found_handling: "404-page"`), with its 404 status.
 import { IMMUTABLE_CACHE, IMMUTABLE_PREFIX, securityHeaders } from "./headers";
-import { MARKDOWN_TYPE, markdownPath, prefersMarkdown } from "./markdown";
+import {
+  MARKDOWN_TYPE,
+  markdownPath,
+  pageOfMarkdown,
+  prefersMarkdown,
+} from "./markdown";
 
 export interface Env {
   ASSETS: Fetcher;
@@ -25,6 +30,12 @@ function finalize(source: Response, url: URL, env: Env): Response {
   if (markdownPath(url.pathname)) {
     // The same URL answers HTML or Markdown: caches must key on Accept.
     headers.set("Vary", "Accept");
+  }
+  const page = pageOfMarkdown(url.pathname);
+  if (page && response.status === 200) {
+    // Search engines keep the HTML page, not its Markdown file.
+    const canonical = new URL(page, `https://${env.CANONICAL_HOST}`).href;
+    headers.set("Link", `<${canonical}>; rel="canonical"`);
   }
   if (url.hostname !== env.CANONICAL_HOST) {
     headers.set("X-Robots-Tag", "noindex, nofollow");

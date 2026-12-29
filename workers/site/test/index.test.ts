@@ -71,6 +71,17 @@ describe("Markdown negotiation", () => {
     expect(await res.text()).toBe("# Hello\n");
   });
 
+  it("names the page as canonical when the Markdown file is asked directly", async () => {
+    const res = await get("/articles/hello/index.md");
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe("# Hello\n");
+    expect(res.headers.get("Link")).toBe(
+      '<https://stevecombat.fr/articles/hello/>; rel="canonical"',
+    );
+    const page = await get("/articles/hello/");
+    expect(page.headers.get("Link")).toBeNull();
+  });
+
   it("keeps HTML for browsers", async () => {
     const res = await get("/articles/hello/", {
       headers: {

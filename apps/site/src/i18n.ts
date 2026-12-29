@@ -135,6 +135,17 @@ export const ui = {
     },
     toc: "Sur cette page",
     readProgress: "Progression de lecture",
+    /** Labels of the Markdown version of a page (lib/markdown-pages.ts). */
+    markdown: {
+      figure: "Figure",
+      author: "Auteur",
+      published: "Publié le",
+      updated: "Mis à jour le",
+      format: "Format",
+      page: "Page",
+      translation: "Version anglaise",
+      planned: "à venir",
+    },
     feedTitle: "Steve Combat",
   },
   en: {
@@ -212,6 +223,16 @@ export const ui = {
     },
     toc: "On this page",
     readProgress: "Reading progress",
+    markdown: {
+      figure: "Figure",
+      author: "Author",
+      published: "Published",
+      updated: "Updated",
+      format: "Format",
+      page: "Page",
+      translation: "French version",
+      planned: "planned",
+    },
     feedTitle: "Steve Combat",
   },
 } as const;
