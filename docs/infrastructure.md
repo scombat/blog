@@ -150,13 +150,14 @@ is the channel it prefers, shared with the other engines of the protocol.
 
 ## Credentials
 
-| Credential                                  | Created by                                 | Lives in                                                              | Used by                   |
-| ------------------------------------------- | ------------------------------------------ | --------------------------------------------------------------------- | ------------------------- |
-| Cloudflare user token `blog-terraform`      | Steve, by hand                             | GitHub secret `CLOUDFLARE_TERRAFORM_TOKEN`                            | Terraform runs            |
-| R2 key of the bucket `blog-tfstate`         | Steve, by hand                             | GitHub secrets `TF_STATE_ACCESS_KEY_ID`, `TF_STATE_SECRET_ACCESS_KEY` | Terraform runs            |
-| Cloudflare account token `blog-ci-wrangler` | Terraform (60-day rotation, 90-day expiry) | production state, sensitive output                                    | Wrangler, analytics in CI |
-| Access service token `blog-ci`              | Terraform                                  | production state, sensitive outputs                                   | CI checks behind Access   |
-| `access_email`, `contact_forward_to`        | Steve, by hand                             | GitHub secrets `TF_VAR_ACCESS_EMAIL`, `TF_VAR_CONTACT_FORWARD_TO`     | Access, Email Routing     |
+| Credential                                  | Created by                                 | Lives in                                                                  | Used by                   |
+| ------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------- | ------------------------- |
+| Cloudflare user token `blog-terraform`      | Steve, by hand                             | GitHub secret `CLOUDFLARE_TERRAFORM_TOKEN`                                | Terraform runs            |
+| R2 key of the bucket `blog-tfstate`         | Steve, by hand                             | GitHub secrets `TF_STATE_ACCESS_KEY_ID`, `TF_STATE_SECRET_ACCESS_KEY`     | Terraform runs            |
+| Cloudflare account token `blog-ci-wrangler` | Terraform (60-day rotation, 90-day expiry) | production state, sensitive output                                        | Wrangler, analytics in CI |
+| Access service token `blog-ci`              | Terraform                                  | production state, sensitive outputs                                       | CI checks behind Access   |
+| `access_email`, `contact_forward_to`        | Steve, by hand                             | GitHub secrets `TF_VAR_ACCESS_EMAIL`, `TF_VAR_CONTACT_FORWARD_TO`         | Access, Email Routing     |
+| Release GitHub App (client ID, private key) | Steve, by hand                             | GitHub variable `RELEASE_APP_CLIENT_ID`, secret `RELEASE_APP_PRIVATE_KEY` | Release Please            |
 
 The Terraform secrets only go to the steps that run Terraform
 (`scripts/workflows.test.mjs` checks that no secret is given to a whole job).
@@ -253,6 +254,31 @@ that time, or the next apply recreates it with new name servers.
    stops there: click the link, then run the deploy workflow again.
 6. OVH, DNSSEC tab: publish the key from the **`dnssec`** output (key tag,
    flags, algorithm, public key).
+
+### 6. Release GitHub App
+
+Release Please keeps a release PR up to date (`release-please.yml`). Written
+with the workflow's own token, that PR starts no workflow: its required checks
+never run and it has to be closed and reopened by hand before each merge. A
+GitHub App of the account gives the workflow a token whose pushes start the
+checks. Until the variable below exists, the workflow keeps its own token.
+
+1. GitHub → **Settings → Developer settings → GitHub Apps → New GitHub App**:
+   any name and homepage URL, **Webhook → Active** unchecked, repository
+   permissions **Contents: Read and write** and **Pull requests: Read and
+   write**, **Only on this account**.
+2. On the App's page: copy the **Client ID**, then **Generate a private key**
+   (a `.pem` file is downloaded).
+3. **Install App** → the account → **Only select repositories** → the blog.
+4. From the Mac, then delete the `.pem` file:
+
+```sh
+gh variable set RELEASE_APP_CLIENT_ID --body "<client id>"
+gh secret set RELEASE_APP_PRIVATE_KEY < path/to/the-key.pem
+```
+
+The next merge on main rewrites the release PR with the App's token: `ci` and
+`pr-title` run on it, as on any PR, at every update.
 
 ## Rebuilding the production state
 
