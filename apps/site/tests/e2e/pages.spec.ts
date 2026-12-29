@@ -76,6 +76,42 @@ test("the Markdown version of a piece is its text, without its frontmatter", asy
   expect(markdown).not.toMatch(/^draft:|^featured:|^translationOf:/m);
 });
 
+test("llms.txt lists the published pieces of its language, in Markdown", async ({
+  request,
+}) => {
+  for (const [path, piece, other] of [
+    [
+      "/llms.txt",
+      "/articles/durcir-un-pipeline-github-actions/index.md",
+      "/en/llms.txt",
+    ],
+    [
+      "/en/llms.txt",
+      "/en/articles/hardening-a-github-actions-pipeline/index.md",
+      "/llms.txt",
+    ],
+  ] as const) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(200);
+    expect(res.headers()["content-type"], path).toContain("text/plain");
+    const text = await res.text();
+    expect(text, path).toMatch(/^# Steve Combat\n\n> \S/);
+    expect(text, path).toContain(`(https://stevecombat.fr${piece}): `);
+    expect(text, path).toContain(`https://stevecombat.fr${other}\n`);
+    expect(text, path).not.toContain("brouillon-non-publie");
+    // Every link opens something the site serves.
+    const links = [...text.matchAll(/\]\(https:\/\/stevecombat\.fr([^)]+)\)/g)];
+    expect(links.length, path).toBeGreaterThan(3);
+    for (const [, target] of links) {
+      expect((await request.get(target as string)).status(), target).toBe(200);
+    }
+  }
+  // A French piece is not listed in the English file.
+  expect(await (await request.get("/en/llms.txt")).text()).not.toContain(
+    "/notes/piege-tags-docker-latest/",
+  );
+});
+
 test("a draft has no Markdown version", async ({ request }) => {
   expect(
     (await request.get("/articles/brouillon-non-publie/index.md")).status(),

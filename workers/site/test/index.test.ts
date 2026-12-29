@@ -76,7 +76,7 @@ describe("Markdown negotiation", () => {
     expect(res.status).toBe(200);
     expect(await res.text()).toBe("# Hello\n");
     // Cloudflare serves the file without a charset (the local assets add one):
-    // the Worker sets it, or a browser may read the accents as Latin-1.
+    // see withUtf8 in headers.test.ts.
     expect(res.headers.get("Content-Type")).toBe(
       "text/markdown; charset=utf-8",
     );

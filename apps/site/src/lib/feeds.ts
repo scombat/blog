@@ -1,8 +1,18 @@
-// RSS feeds (global, one per format, one per tag) and the static search index.
+// RSS feeds (global, one per format, one per tag), the static search index and
+// llms.txt.
 import rss from "@astrojs/rss";
 import { SITE } from "../config";
-import { homePath, sectionPath, ui, type Format, type Locale } from "../i18n";
-import { pieces } from "./content";
+import {
+  FORMATS,
+  homePath,
+  prefix,
+  sectionPath,
+  ui,
+  type Format,
+  type Locale,
+} from "../i18n";
+import { dossiers, pieces } from "./content";
+import { llmsTxt } from "./markdown-pages";
 import type { SearchDoc } from "./search";
 
 export async function feed(locale: Locale, format?: Format, tag?: string) {
@@ -44,5 +54,56 @@ export async function searchIndex(locale: Locale) {
   }));
   return new Response(JSON.stringify(docs), {
     headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+}
+
+/** Path of the llms.txt of a language: /llms.txt, /en/llms.txt. */
+export const llmsPath = (locale: Locale) => `${prefix(locale)}/llms.txt`;
+
+/**
+ * llms.txt of a language: the dossiers and the pieces, newest first, each link
+ * opening the Markdown version of its page. "Optional" is the section an assistant
+ * may skip (llmstxt.org).
+ */
+export async function llms(locale: Locale) {
+  const t = ui[locale];
+  const other: Locale = locale === "fr" ? "en" : "fr";
+  const all = await pieces(locale);
+  const markdown = (path: string) => `${path}index.md`;
+  const text = llmsTxt({
+    locale,
+    description: t.siteDescription,
+    path: homePath(locale),
+    translationPath: llmsPath(other),
+    sections: [
+      {
+        heading: t.formatPlural.dossiers,
+        links: (await dossiers(locale)).map((d) => ({
+          title: d.data.title,
+          path: markdown(d.path),
+          description: d.data.description,
+        })),
+      },
+      ...FORMATS.map((format) => ({
+        heading: t.formatPlural[format],
+        links: all
+          .filter((p) => p.format === format)
+          .map((p) => ({
+            title: p.data.title,
+            path: markdown(p.path),
+            description: p.data.description,
+          })),
+      })),
+      {
+        heading: "Optional",
+        links: [
+          { title: t.tagsTitle, path: markdown(sectionPath("tags", locale)) },
+          { title: t.allFeeds, path: `${homePath(locale)}rss.xml` },
+        ],
+      },
+    ],
+  });
+  return new Response(text, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 }

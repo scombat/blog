@@ -42,6 +42,12 @@ an image becomes its alternative text and its caption, since its relative path l
 there. The frontmatter is not exposed and a draft has no Markdown version in production
 (`apps/site/src/lib/markdown-pages.ts`, `apps/site/src/pages/[...path]/index.md.ts`).
 
+`/llms.txt` and `/en/llms.txt` ([llmstxt.org](https://llmstxt.org)) tell an assistant what the
+site holds: the name of the site, its description, then the dossiers, articles, labs and notes
+of that language, newest first, each link opening the Markdown version of the page. They are
+built from the content (`llms` in `apps/site/src/lib/feeds.ts`): nothing to write, and a draft
+is not listed.
+
 ## Code blocks
 
 ````md

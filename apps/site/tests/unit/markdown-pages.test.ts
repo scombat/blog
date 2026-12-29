@@ -4,6 +4,7 @@ import { expect, test } from "vitest";
 import {
   imagesToText,
   listMarkdown,
+  llmsTxt,
   pieceMarkdown,
 } from "../../src/lib/markdown-pages";
 
@@ -145,6 +146,52 @@ test("a list page links its items and leaves out an empty list", () => {
       "",
       "- [Mapping dependencies](https://stevecombat.fr/en/articles/mapping-dependencies/) (Episode 1, 2026-11-04). Know what the chain is made of.",
       "- Signing artifacts (Episode 2, planned)",
+      "",
+    ].join("\n"),
+  );
+});
+
+test("llms.txt names the site, sums it up and lists its links by section", () => {
+  expect(
+    llmsTxt({
+      locale: "fr",
+      description: "Blog technique de Steve Combat.",
+      path: "/",
+      translationPath: "/en/llms.txt",
+      sections: [
+        { heading: "Dossiers", links: [] },
+        {
+          heading: "Articles",
+          links: [
+            {
+              title: "Durcir un [pipeline]",
+              path: "/articles/durcir-un-pipeline/index.md",
+              description: "Épingler les actions par empreinte.",
+            },
+          ],
+        },
+        {
+          heading: "Optional",
+          links: [{ title: "Flux RSS", path: "/rss.xml" }],
+        },
+      ],
+    }),
+  ).toBe(
+    [
+      "# Steve Combat",
+      "",
+      "> Blog technique de Steve Combat.",
+      "",
+      "- Page\u00a0: https://stevecombat.fr/",
+      "- Version anglaise\u00a0: https://stevecombat.fr/en/llms.txt",
+      "",
+      "## Articles",
+      "",
+      "- [Durcir un \\[pipeline\\]](https://stevecombat.fr/articles/durcir-un-pipeline/index.md): Épingler les actions par empreinte.",
+      "",
+      "## Optional",
+      "",
+      "- [Flux RSS](https://stevecombat.fr/rss.xml)",
       "",
     ].join("\n"),
   );
