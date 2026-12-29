@@ -203,6 +203,33 @@ test("a piece carries its dates and its structured data", async ({ page }) => {
   ).toHaveCount(0);
 });
 
+test("each home page names the site and its author in its structured data", async ({
+  page,
+}) => {
+  for (const [path, language] of [
+    ["/", "fr"],
+    ["/en/", "en"],
+  ] as const) {
+    await page.goto(path);
+    const data = JSON.parse(
+      (await page
+        .locator('script[type="application/ld+json"]')
+        .textContent()) ?? "",
+    );
+    expect(data).toMatchObject({
+      "@type": "WebSite",
+      name: "Steve Combat",
+      url: `https://stevecombat.fr${path}`,
+      inLanguage: language,
+      author: { "@type": "Person", name: "Steve Combat" },
+    });
+    expect(data.description).toBe(
+      await page.locator('meta[name="description"]').getAttribute("content"),
+    );
+    expect(data.author.sameAs).toContain("https://github.com/scombat");
+  }
+});
+
 test("a dossier lists its published episodes in its structured data", async ({
   page,
 }) => {
