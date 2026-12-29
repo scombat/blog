@@ -58,14 +58,55 @@ export function terraform(root, args, options = {}) {
   });
 }
 
-/** Initializes a root on the state object `key` of the bucket. */
-export function init(root, key) {
-  terraform(root, [
-    "init",
-    "-input=false",
-    "-reconfigure",
-    `-backend-config=key=${key}`,
-  ]);
+/** Pause before each new attempt of `terraform init`, in seconds: three attempts in all. */
+export const INIT_PAUSES_SECONDS = [15, 45];
+
+/** Blocks for a while: the Terraform helpers are synchronous. */
+function pause(seconds) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, seconds * 1000);
+}
+
+/**
+ * Initializes a root on the state object `key` of the bucket.
+ *
+ * `terraform init` downloads the providers. A download that fails for a moment
+ * failed a whole production deployment (incident of 2026-12-29, issue 67: the
+ * checksums of the Cloudflare provider timed out on GitHub Releases). The init
+ * changes nothing in the infrastructure, so it is tried again after a pause.
+ * Only a failed Terraform command is retried, and never a plan or an apply.
+ */
+export function init(
+  root,
+  key,
+  {
+    pauses = INIT_PAUSES_SECONDS,
+    wait = pause,
+    log = console.error,
+    attempt = () =>
+      terraform(root, [
+        "init",
+        "-input=false",
+        "-reconfigure",
+        `-backend-config=key=${key}`,
+      ]),
+  } = {},
+) {
+  for (let i = 0; ; i++) {
+    try {
+      attempt();
+      return;
+    } catch (error) {
+      // lib.mjs run(): "<command> exited with <status>". Anything else (a
+      // missing variable, an unknown root) would fail the same way again.
+      if (i >= pauses.length || !/ exited with /.test(error.message)) {
+        throw error;
+      }
+      log(
+        `terraform init: attempt ${i + 1} failed (${error.message}), new attempt in ${pauses[i]} s.`,
+      );
+      wait(pauses[i]);
+    }
+  }
 }
 
 export function output(root, name) {
