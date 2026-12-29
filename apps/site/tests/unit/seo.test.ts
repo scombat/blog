@@ -6,6 +6,7 @@ import {
   collectionPage,
   jsonLd,
   robotsTxt,
+  webSite,
 } from "../../src/lib/seo";
 import { SEO_TITLE_MAX, schemas } from "../../src/schema";
 import { withTypography } from "../../src/lib/typography";
@@ -82,6 +83,35 @@ test("a piece without tags or dossier claims neither", () => {
   const data = posting(undefined, { tags: [] });
   expect(data).not.toHaveProperty("keywords");
   expect(data).not.toHaveProperty("articleSection");
+});
+
+test("a home page is a WebSite with its name, language and author", () => {
+  expect(
+    webSite({
+      name: "Steve Combat",
+      url: "https://stevecombat.fr/en/",
+      description: "Technical blog.",
+      language: "en",
+      author: {
+        name: "Steve Combat",
+        url: "https://stevecombat.fr",
+        sameAs: ["https://github.com/scombat", ""],
+      },
+    }),
+  ).toEqual({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Steve Combat",
+    url: "https://stevecombat.fr/en/",
+    description: "Technical blog.",
+    inLanguage: "en",
+    author: {
+      "@type": "Person",
+      name: "Steve Combat",
+      url: "https://stevecombat.fr",
+      sameAs: ["https://github.com/scombat"],
+    },
+  });
 });
 
 test("a dossier is a CollectionPage listing its published episodes in order", () => {

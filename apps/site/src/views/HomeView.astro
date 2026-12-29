@@ -3,9 +3,10 @@
 // discreet "Dossiers en cours" line at the bottom.
 import Base from "../layouts/Base.astro";
 import HighlightedTitle from "../components/HighlightedTitle.astro";
-import { HOME, SITE } from "../config";
+import { HOME, SITE, SOCIALS } from "../config";
 import { formatDate, homePath, ui, type Locale } from "../i18n";
 import { dossiers as getDossiers, pieces } from "../lib/content";
+import { jsonLd, webSite } from "../lib/seo";
 
 interface Props {
   locale: Locale;
@@ -33,9 +34,28 @@ const short = (d: Date) =>
     timeZone: "Europe/Paris",
   }).format(d);
 const other = locale === "fr" ? "en" : "fr";
+const structured = jsonLd(
+  webSite({
+    name: SITE.author,
+    url: new URL(homePath(locale), SITE.url).href,
+    description: t.siteDescription,
+    language: t.htmlLang,
+    author: {
+      name: SITE.author,
+      url: SITE.url,
+      sameAs: Object.values(SOCIALS),
+    },
+  }),
+);
 ---
 
 <Base locale={locale} title={SITE.author} alternatePath={homePath(other)}>
+  <script
+    slot="head"
+    is:inline
+    type="application/ld+json"
+    set:html={structured}
+  />
   <div class="wrap">
     <HighlightedTitle title={home.title} highlight={home.highlight} big />
     <p class="intro">{home.intro}</p>

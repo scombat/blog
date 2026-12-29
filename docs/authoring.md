@@ -31,6 +31,9 @@ sitemap, the `article:published_time` / `article:modified_time` tags and the
 `apps/site/src/integrations/sitemap-lastmod.mjs`). A dossier is dated by its latest
 episode.
 
+The two home pages carry a `WebSite` structured data with the name of the site and its
+author (`webSite` in `apps/site/src/lib/seo.ts`); a dossier carries a `CollectionPage`.
+
 ## Code blocks
 
 ````md

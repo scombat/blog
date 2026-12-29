@@ -1,5 +1,6 @@
 // What search engines read besides the page itself: robots.txt and the
-// structured data (JSON-LD) of a piece and of a dossier. Pure functions, tested in tests/unit.
+// structured data (JSON-LD) of the home page, of a piece and of a dossier. Pure functions,
+// tested in tests/unit.
 
 /** robots.txt: nothing is closed to crawlers, and the sitemap is announced. */
 export function robotsTxt(siteUrl: string): string {
@@ -19,7 +20,7 @@ export interface PostingInput {
   updated?: Date | undefined;
   /** Absolute URL of the Open Graph card. */
   image: string;
-  author: { name: string; url: string; sameAs: readonly string[] };
+  author: PersonRef;
   /** The blog this piece belongs to, in its language. */
   blog: BlogRef;
   /** Tags of the piece. */
@@ -34,7 +35,48 @@ export interface BlogRef {
   url: string;
 }
 
+export interface PersonRef {
+  name: string;
+  /** Absolute URL of the author's own site. */
+  url: string;
+  /** Profiles of the same person elsewhere; empty addresses are left out. */
+  sameAs: readonly string[];
+}
+
 const blogNode = (blog: BlogRef) => ({ "@type": "Blog", ...blog });
+
+const personNode = (person: PersonRef) => ({
+  "@type": "Person",
+  name: person.name,
+  url: person.url,
+  sameAs: person.sameAs.filter(Boolean),
+});
+
+export interface WebSiteInput {
+  /** Name of the site, as search engines should show it. */
+  name: string;
+  /** Absolute URL of the home page in the language of the page. */
+  url: string;
+  description: string;
+  language: string;
+  author: PersonRef;
+}
+
+/**
+ * schema.org WebSite of a home page, with the person who writes it. Search engines
+ * take the name of the site from it and link the author to their other profiles.
+ */
+export function webSite(input: WebSiteInput): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: input.name,
+    url: input.url,
+    description: input.description,
+    inLanguage: input.language,
+    author: personNode(input.author),
+  };
+}
 
 /** schema.org BlogPosting of an article, a note or a lab. */
 export function blogPosting(input: PostingInput): Record<string, unknown> {
@@ -49,12 +91,7 @@ export function blogPosting(input: PostingInput): Record<string, unknown> {
     datePublished: input.published.toISOString(),
     dateModified: (input.updated ?? input.published).toISOString(),
     image: [input.image],
-    author: {
-      "@type": "Person",
-      name: input.author.name,
-      url: input.author.url,
-      sameAs: input.author.sameAs.filter(Boolean),
-    },
+    author: personNode(input.author),
     isPartOf: blogNode(input.blog),
     ...(input.tags?.length ? { keywords: input.tags.join(", ") } : {}),
     ...(input.dossier ? { articleSection: input.dossier } : {}),
