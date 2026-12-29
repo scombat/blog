@@ -9,6 +9,7 @@ import {
   evaluate,
   isPublicSite,
   onlyStaleVersion,
+  previewSmoke,
   publicSmoke,
   requestHeaders,
   smokeAfterDeploy,
@@ -200,6 +201,59 @@ describe("public checks", () => {
       release,
       /await production\(env\);\s+await requirePublic\(env\);/,
     );
+  });
+});
+
+// PR 39 on 2026-12-29: the first environment of a PR failed its checks. A minute
+// after the deployment, one request still got Cloudflare's own 404 instead of the
+// new Worker; the same job passed when it was run again.
+describe("preview checks", () => {
+  const env = { SITE_URL: "https://blog-pr-39.steve.workers.dev" };
+  const quiet = { sleep: async () => {}, log: () => {} };
+
+  it("waits for a new Worker to answer everywhere", async () => {
+    let runs = 0;
+    const failures = await previewSmoke(env, {
+      ...quiet,
+      run: async () =>
+        ++runs < 9 ? [`${env.SITE_URL}/sitemap.xml: status 404`] : [],
+    });
+    assert.deepEqual(failures, []);
+    assert.equal(runs, 9);
+  });
+
+  it("gives up after three minutes and returns the last failures", async () => {
+    let runs = 0;
+    let waited = 0;
+    const failures = await previewSmoke(env, {
+      log: () => {},
+      sleep: async (ms) => {
+        waited += ms;
+      },
+      run: async () => [`attempt ${++runs}`],
+    });
+    assert.deepEqual(failures, [`attempt ${runs}`]);
+    assert.ok(waited >= 170_000, `waited ${waited} ms`);
+  });
+
+  it("logs each failed attempt", async () => {
+    const lines = [];
+    let runs = 0;
+    await previewSmoke(env, {
+      ...quiet,
+      log: (line) => lines.push(line),
+      run: async () => (++runs < 3 ? ["/: status 404"] : []),
+    });
+    assert.equal(lines.length, 2);
+    assert.match(lines[0], /Attempt 1 of 18: 1 failure\(s\)[\s\S]*status 404/);
+  });
+
+  it("the preview release runs them", () => {
+    const release = readFileSync(
+      new URL("release.mjs", import.meta.url),
+      "utf8",
+    );
+    assert.match(release, /async function preview[\s\S]*await previewSmoke\(/);
   });
 });
 

@@ -15,6 +15,7 @@ import { versionMetrics } from "./metrics.mjs";
 import {
   checks,
   isPublicSite,
+  previewSmoke,
   publicSmoke,
   requestHeaders,
   smoke,
@@ -181,14 +182,14 @@ async function preview(env) {
     [{ id: env.VERSION_ID, percentage: 100 }],
     env.VERSION_TAG,
   );
-  // A new Worker can take a few seconds to answer on workers.dev.
-  let failures = [];
-  for (let attempt = 0; attempt < 6; attempt++) {
-    failures = await smoke({ ...env, EXPECT_VERSION: env.VERSION_TAG });
-    if (failures.length === 0) return;
-    await sleep(10_000);
+  // A new Worker takes a while to answer everywhere on workers.dev.
+  const failures = await previewSmoke({
+    ...env,
+    EXPECT_VERSION: env.VERSION_TAG,
+  });
+  if (failures.length > 0) {
+    throw new Error(`Smoke checks failed:\n- ${failures.join("\n- ")}`);
   }
-  throw new Error(`Smoke checks failed:\n- ${failures.join("\n- ")}`);
 }
 
 try {
