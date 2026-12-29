@@ -76,6 +76,29 @@ test("the Markdown version of a piece is its text, without its frontmatter", asy
   expect(markdown).not.toMatch(/^draft:|^featured:|^translationOf:/m);
 });
 
+test("the icons asked by convention are served and named in the page", async ({
+  page,
+  request,
+}) => {
+  const ico = await request.get("/favicon.ico");
+  expect(ico.status()).toBe(200);
+  expect((await ico.body()).subarray(0, 4).toString("hex")).toBe("00000100");
+  const apple = await request.get("/apple-touch-icon.png");
+  expect(apple.status()).toBe(200);
+  expect(apple.headers()["content-type"]).toContain("image/png");
+  const png = await apple.body();
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([180, 180]);
+  await page.goto("/en/");
+  await expect(page.locator('link[rel="icon"][sizes]')).toHaveAttribute(
+    "href",
+    "/favicon.ico",
+  );
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+    "href",
+    "/apple-touch-icon.png",
+  );
+});
+
 test("llms.txt lists the published pieces of its language, in Markdown", async ({
   request,
 }) => {
