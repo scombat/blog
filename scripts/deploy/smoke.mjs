@@ -157,6 +157,36 @@ export async function publicSmoke(
   return failures;
 }
 
+/**
+ * The smoke checks of a PR environment, retried until they pass. A Worker that
+ * was just created is not served by every Cloudflare server at once: for a
+ * while, some requests get Cloudflare's own 404, which never reaches the
+ * Worker (PR 39 on 2026-12-29: one request out of nine still failed a minute
+ * after the deployment, and the same job passed when it was run again).
+ *
+ * Each failed attempt is logged, so the run shows how the environment came up.
+ */
+export async function previewSmoke(
+  env,
+  {
+    attempts = 18,
+    delayMs = 10_000,
+    run = smoke,
+    sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+    log = console.log,
+  } = {},
+) {
+  let failures = await run(env);
+  for (let i = 1; i < attempts && failures.length > 0; i++) {
+    log(
+      `Attempt ${i} of ${attempts}: ${failures.length} failure(s), trying again.\n- ${failures.join("\n- ")}`,
+    );
+    await sleep(delayMs);
+    failures = await run(env);
+  }
+  return failures;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const failures = await smoke();
   if (failures.length > 0) {
