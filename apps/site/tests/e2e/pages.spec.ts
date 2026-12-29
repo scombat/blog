@@ -35,6 +35,55 @@ for (const path of PAGES) {
   });
 }
 
+// Pages whose text lives in a template have no Markdown version.
+const HTML_ONLY = ["/mentions-legales/", "/en/legal-notice/"];
+
+test("each page has a Markdown version next to it", async ({ request }) => {
+  for (const path of PAGES.filter((p) => !HTML_ONLY.includes(p))) {
+    const res = await request.get(`${path}index.md`);
+    expect(res.status(), path).toBe(200);
+    const markdown = await res.text();
+    expect(markdown, path).toMatch(/^# \S/);
+    expect(markdown, path).toContain(`https://stevecombat.fr${path}\n`);
+    expect(markdown, path).not.toContain("<html");
+  }
+  for (const path of HTML_ONLY) {
+    expect((await request.get(`${path}index.md`)).status(), path).toBe(404);
+  }
+});
+
+test("the Markdown version of a piece is its text, without its frontmatter", async ({
+  request,
+}) => {
+  const markdown = await (
+    await request.get("/articles/durcir-un-pipeline-github-actions/index.md")
+  ).text();
+  expect(markdown).toMatch(/^# Durcir un pipeline GitHub Actions\n/);
+  expect(markdown).toContain("- Publié le\u00a0: 2026-12-12\n");
+  expect(markdown).toContain("- Mis à jour le\u00a0: 2027-01-03\n");
+  expect(markdown).toContain(
+    "https://stevecombat.fr/en/articles/hardening-a-github-actions-pipeline/",
+  );
+  // The text as written: callouts, code and formulas keep their syntax.
+  expect(markdown).toContain("> [!tip] Astuce Renovate");
+  expect(markdown).toContain(
+    '```diff lang=yaml title=".github/workflows/ci.yml"',
+  );
+  expect(markdown).toContain("$$\nP = 1 - \\prod_{i=1}^{n} (1 - p_i)\n$$");
+  // An image is its alternative text: its relative path leads nowhere here.
+  expect(markdown).toContain("Schéma du pipeline : commit, CI, déploiement");
+  expect(markdown).not.toContain("pipeline.svg");
+  expect(markdown).not.toMatch(/^draft:|^featured:|^translationOf:/m);
+});
+
+test("a draft has no Markdown version", async ({ request }) => {
+  expect(
+    (await request.get("/articles/brouillon-non-publie/index.md")).status(),
+  ).toBe(404);
+  const home = await (await request.get("/index.md")).text();
+  expect(home).not.toContain("brouillon-non-publie");
+});
+
 test("drafts are never published", async ({ page, request }) => {
   expect((await request.get("/articles/brouillon-non-publie/")).status()).toBe(
     404,

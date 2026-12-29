@@ -34,6 +34,14 @@ episode.
 The two home pages carry a `WebSite` structured data with the name of the site and its
 author (`webSite` in `apps/site/src/lib/seo.ts`); a dossier carries a `CollectionPage`.
 
+Every page but the legal notice also has a Markdown version, built next to it as `index.md`
+and served to a client that asks for `Accept: text/markdown` (assistants, command-line
+readers): `curl -H 'Accept: text/markdown' https://stevecombat.fr/articles/<slug>/`. A piece
+gives its title, description, author, dates, tags and page address, then its text as written;
+an image becomes its alternative text and its caption, since its relative path leads nowhere
+there. The frontmatter is not exposed and a draft has no Markdown version in production
+(`apps/site/src/lib/markdown-pages.ts`, `apps/site/src/pages/[...path]/index.md.ts`).
+
 ## Code blocks
 
 ````md

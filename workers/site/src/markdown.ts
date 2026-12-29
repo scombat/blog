@@ -43,4 +43,14 @@ export function markdownPath(pathname: string): string | null {
   return pathname.endsWith("/") ? `${pathname}index.md` : null;
 }
 
+/**
+ * Path of the page a Markdown file is the version of, or null. The file is also
+ * reachable at its own address: its response names the page as the canonical one.
+ */
+export function pageOfMarkdown(pathname: string): string | null {
+  return pathname.endsWith("/index.md")
+    ? pathname.slice(0, -"index.md".length)
+    : null;
+}
+
 export const MARKDOWN_TYPE = "text/markdown; charset=utf-8";

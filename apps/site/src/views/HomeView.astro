@@ -5,7 +5,7 @@ import Base from "../layouts/Base.astro";
 import HighlightedTitle from "../components/HighlightedTitle.astro";
 import { HOME, SITE, SOCIALS } from "../config";
 import { formatDate, homePath, ui, type Locale } from "../i18n";
-import { dossiers as getDossiers, pieces } from "../lib/content";
+import { dossiers as getDossiers, homeLists, pieces } from "../lib/content";
 import { jsonLd, webSite } from "../lib/seo";
 
 interface Props {
@@ -16,12 +16,7 @@ const t = ui[locale];
 const home = HOME[locale];
 const all = await pieces(locale);
 const dossiers = await getDossiers(locale);
-// À la une: the latest pinned piece, else the latest piece of any format.
-const featured = all.find((p) => p.data.featured) ?? all[0];
-const latest = all.filter((p) => p !== featured).slice(0, 8);
-const ongoing = dossiers.filter(
-  (d) => d.data.status === "ongoing" && d.episodes.length > 0,
-);
+const { featured, latest, ongoing } = await homeLists(locale);
 const dossierTitle = (slug?: string) =>
   dossiers.find((d) => d.slug === slug)?.data.title;
 // Day and month only; the year is added when it is not the year of the latest piece.
