@@ -14,7 +14,12 @@ import {
   requestHeaders,
   smokeAfterDeploy,
 } from "./smoke.mjs";
-import { previewState, terraformEnv } from "./terraform.mjs";
+import {
+  INIT_PAUSES_SECONDS,
+  init,
+  previewState,
+  terraformEnv,
+} from "./terraform.mjs";
 import {
   latestDeployment,
   parseOutputFile,
@@ -391,6 +396,68 @@ describe("terraform runs", () => {
       () => terraformEnv({ ...secrets, TF_STATE_SECRET_ACCESS_KEY: "" }),
       /TF_STATE_SECRET_ACCESS_KEY/,
     );
+  });
+});
+
+// Incident of 2026-12-29 (issue 67): `terraform init` could not download the checksums
+// of the Cloudflare provider for a moment, and the production deployment of a merged
+// PR failed before it changed anything.
+describe("terraform init", () => {
+  const failed = () => new Error("terraform exited with 1");
+  /** Runs init on a list of outcomes, one per attempt: an error to throw, or null. */
+  function run(outcomes, pauses = [1, 2]) {
+    const waits = [];
+    const lines = [];
+    let attempts = 0;
+    let thrown;
+    try {
+      init("prod", "prod/terraform.tfstate", {
+        pauses,
+        wait: (s) => waits.push(s),
+        log: (line) => lines.push(line),
+        attempt: () => {
+          const outcome = outcomes[attempts++];
+          if (outcome) throw outcome;
+        },
+      });
+    } catch (error) {
+      thrown = error;
+    }
+    return { attempts, waits, lines, thrown };
+  }
+
+  it("runs once, without a pause, when it works", () => {
+    assert.deepEqual(run([null]), {
+      attempts: 1,
+      waits: [],
+      lines: [],
+      thrown: undefined,
+    });
+  });
+  it("is tried again after a pause when Terraform fails", () => {
+    const { attempts, waits, lines, thrown } = run([failed(), null]);
+    assert.equal(thrown, undefined);
+    assert.equal(attempts, 2);
+    assert.deepEqual(waits, [1]);
+    assert.match(lines[0], /attempt 1 failed .*new attempt in 1 s/);
+  });
+  it("gives up after the last pause, with Terraform's failure", () => {
+    const { attempts, waits, thrown } = run([failed(), failed(), failed()]);
+    assert.equal(attempts, 3);
+    assert.deepEqual(waits, [1, 2]);
+    assert.match(thrown.message, /exited with 1/);
+  });
+  it("does not retry what would fail the same way", () => {
+    const { attempts, waits, thrown } = run([
+      new Error("Missing environment variables: CLOUDFLARE_ACCOUNT_ID"),
+    ]);
+    assert.equal(attempts, 1);
+    assert.deepEqual(waits, []);
+    assert.match(thrown.message, /Missing environment variables/);
+  });
+  it("keeps the pauses short enough for a CI job", () => {
+    assert.ok(INIT_PAUSES_SECONDS.length >= 1);
+    assert.ok(INIT_PAUSES_SECONDS.reduce((a, b) => a + b, 0) <= 120);
   });
 });
 
