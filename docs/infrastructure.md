@@ -122,11 +122,31 @@ once production has been deployed once.
    domain, the same checks run as a visitor sends them, without the Access
    service token: if the site does not answer the public, the deployment
    fails (no rollback: the version is not the cause).
-5. On failure, `pnpm deploy:alert` opens (or comments on) a
+5. `pnpm indexnow:submit` announces the changed pages to the search engines
+   (see "IndexNow" below). It never fails the deployment.
+6. On failure, `pnpm deploy:alert` opens (or comments on) a
    `deploy-failure` issue.
 
 Not automated yet: reverting the PR and undoing its infrastructure changes
 after a rollback; both are done by hand through a normal PR.
+
+### IndexNow (`scripts/indexnow/indexnow.mjs`)
+
+Bing reads the sitemap of a new site slowly; [IndexNow](https://www.indexnow.org/documentation)
+is the channel it prefers, shared with the other engines of the protocol.
+
+- The key is public by design: `apps/site/public/<key>.txt`, served at the
+  root of the site, holds it. It is not a secret and needs no rotation.
+- Before the upload, `pnpm indexnow:plan` compares the sitemap production
+  serves with the one of the build and lists the pages added, updated
+  (another `lastmod`) or removed. A release that changes no content
+  announces nothing, as the protocol asks. Pages without `lastmod` (home,
+  lists) are announced when they appear or disappear only.
+- After the release, `pnpm indexnow:submit` posts that list. Both steps are
+  `continue-on-error`: a failed announcement is a warning on the run.
+- By hand, with no credential: `pnpm indexnow:submit --all` submits every
+  URL of the sitemap in production (first submission, or after a long
+  failure); `--dry-run` prints the request without sending it.
 
 ## Credentials
 

@@ -40,7 +40,9 @@
     "deploy:upload": "node scripts/deploy/upload.mjs",
     "deploy:release": "node scripts/deploy/release.mjs",
     "deploy:smoke": "node scripts/deploy/smoke.mjs",
-    "deploy:alert": "node scripts/deploy/alert.mjs"
+    "deploy:alert": "node scripts/deploy/alert.mjs",
+    "indexnow:plan": "node scripts/indexnow/indexnow.mjs plan",
+    "indexnow:submit": "node scripts/indexnow/indexnow.mjs submit"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
