@@ -170,5 +170,56 @@ export function listMarkdown(doc: ListDoc): string {
     .concat("\n");
 }
 
+export interface LlmsLink {
+  title: string;
+  /** Path of what the link opens: the Markdown version of a page, or a feed. */
+  path: string;
+  description?: string | undefined;
+}
+
+export interface LlmsDoc {
+  locale: Locale;
+  /** One-sentence summary of the site. */
+  description: string;
+  /** Path of the home page. */
+  path: string;
+  /** Path of the llms.txt of the other language. */
+  translationPath: string;
+  sections: readonly { heading: string; links: readonly LlmsLink[] }[];
+}
+
+/**
+ * llms.txt (https://llmstxt.org): the name of the site, a summary in a quote, then
+ * one list of links per section, each link as `[name](url): notes`. An assistant
+ * reads it to find what the site holds. Empty sections are left out.
+ */
+export function llmsTxt(doc: LlmsDoc): string {
+  const m = ui[doc.locale].markdown;
+  const sections = doc.sections
+    .filter((section) => section.links.length > 0)
+    .map((section) =>
+      [
+        `## ${section.heading}`,
+        "",
+        ...section.links.map((l) =>
+          l.description
+            ? `- ${link(l.title, l.path)}: ${l.description}`
+            : `- ${link(l.title, l.path)}`,
+        ),
+      ].join("\n"),
+    );
+  return [
+    `# ${SITE.author}`,
+    `> ${doc.description}`,
+    facts(doc.locale, [
+      [m.page, abs(doc.path)],
+      [m.translation, abs(doc.translationPath)],
+    ]),
+    ...sections,
+  ]
+    .join("\n\n")
+    .concat("\n");
+}
+
 /** `YYYY-MM-DD`, the date format of every Markdown page. */
 export const isoDay = day;

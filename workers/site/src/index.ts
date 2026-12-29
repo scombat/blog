@@ -3,7 +3,12 @@
 // security headers, Markdown negotiation, the www and /sitemap.xml redirects
 // and noindex outside the canonical host. The 404 page comes from the assets
 // (`not_found_handling: "404-page"`), with its 404 status.
-import { IMMUTABLE_CACHE, IMMUTABLE_PREFIX, securityHeaders } from "./headers";
+import {
+  IMMUTABLE_CACHE,
+  IMMUTABLE_PREFIX,
+  securityHeaders,
+  withUtf8,
+} from "./headers";
 import {
   MARKDOWN_TYPE,
   markdownPath,
@@ -31,11 +36,10 @@ function finalize(source: Response, url: URL, env: Env): Response {
     // The same URL answers HTML or Markdown: caches must key on Accept.
     headers.set("Vary", "Accept");
   }
+  const contentType = withUtf8(headers.get("Content-Type"));
+  if (contentType) headers.set("Content-Type", contentType);
   const page = pageOfMarkdown(url.pathname);
   if (page && response.status === 200) {
-    // The asset comes as `text/markdown` with no charset: a browser may then
-    // read the accents as Latin-1.
-    headers.set("Content-Type", MARKDOWN_TYPE);
     // Search engines keep the HTML page, not its Markdown file.
     const canonical = new URL(page, `https://${env.CANONICAL_HOST}`).href;
     headers.set("Link", `<${canonical}>; rel="canonical"`);
