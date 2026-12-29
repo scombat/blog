@@ -20,6 +20,7 @@ import {
   lastmodByPath,
   withLastmod,
 } from "./src/integrations/sitemap-lastmod.mjs";
+import { sitemapAlternates } from "./src/integrations/sitemap-alternates.mjs";
 import { loadContent } from "./scripts/content/lib.mjs";
 
 // Same content root as src/content.config.ts, resolved from this file.
@@ -29,6 +30,9 @@ const contentDir = fileURLToPath(
 const lastmod = lastmodByPath(await loadContent(contentDir), {
   drafts: process.env["SHOW_DRAFTS"] === "1",
 });
+
+const alternates = sitemapAlternates();
+const dated = withLastmod(lastmod);
 
 export default defineConfig({
   site: "https://stevecombat.fr",
@@ -45,10 +49,11 @@ export default defineConfig({
   integrations: [
     mdx(),
     notFoundPages(),
+    alternates.integration,
     sitemap({
-      i18n: { defaultLocale: "fr", locales: { fr: "fr-FR", en: "en-US" } },
       filter: (page) => !/\/404\/?$/.test(page),
-      serialize: withLastmod(lastmod),
+      // The dates come from the frontmatter, the language alternates from the pages.
+      serialize: (item) => alternates.serialize(dated(item)),
     }),
   ],
   markdown: {

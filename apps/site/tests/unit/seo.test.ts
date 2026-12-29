@@ -1,5 +1,5 @@
 // What search engines read: robots.txt, the structured data of a piece and the
-// <lastmod> of the sitemap.
+// <lastmod> and the language alternates of the sitemap.
 import { expect, test } from "vitest";
 import {
   blogPosting,
@@ -14,6 +14,10 @@ import {
   lastmodByPath,
   withLastmod,
 } from "../../src/integrations/sitemap-lastmod.mjs";
+import {
+  alternatesOf,
+  withAlternates,
+} from "../../src/integrations/sitemap-alternates.mjs";
 
 test("robots.txt closes nothing and announces the sitemap index", () => {
   expect(robotsTxt("https://stevecombat.fr")).toBe(
@@ -235,6 +239,56 @@ test("only the pages with a known date get a lastmod in the sitemap", () => {
   );
   expect(serialize({ url: "https://stevecombat.fr/articles/" })).toEqual({
     url: "https://stevecombat.fr/articles/",
+  });
+});
+
+const head = (links: string) =>
+  `<!doctype html><html lang="fr"><head><link rel="canonical" href="https://stevecombat.fr/articles/a/">${links}<link rel="alternate" type="application/rss+xml" title="Flux" href="/rss.xml"></head><body></body></html>`;
+
+test("the language alternates of a page are read from its head, feeds left out", () => {
+  expect(
+    alternatesOf(
+      head(
+        '<link rel="alternate" hreflang="fr" href="https://stevecombat.fr/articles/a/">' +
+          '<link href="https://stevecombat.fr/en/articles/b/" hreflang="en" rel="alternate" />' +
+          '<link rel="alternate" hreflang="x-default" href="https://stevecombat.fr/articles/a/">',
+      ),
+    ),
+  ).toEqual([
+    { lang: "fr", url: "https://stevecombat.fr/articles/a/" },
+    { lang: "en", url: "https://stevecombat.fr/en/articles/b/" },
+    { lang: "x-default", url: "https://stevecombat.fr/articles/a/" },
+  ]);
+  expect(alternatesOf(head(""))).toEqual([]);
+});
+
+test("the sitemap repeats the alternates of each page and keeps its date", async () => {
+  const pages = new Map([
+    [
+      "/articles/a/",
+      head(
+        '<link rel="alternate" hreflang="fr" href="https://stevecombat.fr/articles/a/">' +
+          '<link rel="alternate" hreflang="en" href="https://stevecombat.fr/en/articles/b/">',
+      ),
+    ],
+    ["/sans/", head("")],
+  ]);
+  const serialize = withAlternates(async (path) => pages.get(path) ?? "");
+  expect(
+    await serialize({
+      url: "https://stevecombat.fr/articles/a/",
+      lastmod: "2027-01-03",
+    }),
+  ).toEqual({
+    url: "https://stevecombat.fr/articles/a/",
+    lastmod: "2027-01-03",
+    links: [
+      { lang: "fr", url: "https://stevecombat.fr/articles/a/" },
+      { lang: "en", url: "https://stevecombat.fr/en/articles/b/" },
+    ],
+  });
+  expect(await serialize({ url: "https://stevecombat.fr/sans/" })).toEqual({
+    url: "https://stevecombat.fr/sans/",
   });
 });
 

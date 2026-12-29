@@ -31,6 +31,12 @@ sitemap, the `article:published_time` / `article:modified_time` tags and the
 `apps/site/src/integrations/sitemap-lastmod.mjs`). A dossier is dated by its latest
 episode.
 
+The sitemap also names the translation of each page. It repeats the
+`<link rel="alternate" hreflang>` the page declares (`fr`, `en` and `x-default`, the
+French page), read from the built HTML
+(`apps/site/src/integrations/sitemap-alternates.mjs`): a page without a visible
+translation names only itself.
+
 The two home pages carry a `WebSite` structured data with the name of the site and its
 author (`webSite` in `apps/site/src/lib/seo.ts`); a dossier carries a `CollectionPage`.
 
