@@ -275,6 +275,49 @@ test("robots.txt announces the sitemap, which dates the pieces and dossiers", as
   expect(lastmod("/articles/")).toBeUndefined();
 });
 
+test("the sitemap names the translation of a page as the page does", async ({
+  page,
+  request,
+}) => {
+  const sitemap = await (await request.get("/sitemap-0.xml")).text();
+  const inSitemap = (path: string) => {
+    const entry =
+      new RegExp(
+        `<url><loc>https://stevecombat\\.fr${path}</loc>(.*?)</url>`,
+        "s",
+      ).exec(sitemap)?.[1] ?? "";
+    return [...entry.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map(
+      ([, lang, href]) => `${lang} ${href}`,
+    );
+  };
+  // A piece and a dossier have their own English slug; a list has none.
+  for (const path of [
+    "/articles/durcir-un-pipeline-github-actions/",
+    "/en/articles/hardening-a-github-actions-pipeline/",
+    "/dossiers/supply-chain-logicielle/",
+    "/en/series/software-supply-chain/",
+    "/articles/",
+    "/en/",
+    "/articles/canary-cloudflare-workers/",
+  ]) {
+    await page.goto(path);
+    const inPage = await page
+      .locator('link[rel="alternate"][hreflang]')
+      .evaluateAll((links) =>
+        links.map(
+          (l) => `${l.getAttribute("hreflang")} ${l.getAttribute("href")}`,
+        ),
+      );
+    expect(inPage.length, path).toBeGreaterThan(0);
+    expect(inSitemap(path), path).toEqual(inPage);
+  }
+  expect(inSitemap("/articles/durcir-un-pipeline-github-actions/")).toEqual([
+    "fr https://stevecombat.fr/articles/durcir-un-pipeline-github-actions/",
+    "en https://stevecombat.fr/en/articles/hardening-a-github-actions-pipeline/",
+    "x-default https://stevecombat.fr/articles/durcir-un-pipeline-github-actions/",
+  ]);
+});
+
 test("a piece carries its dates and its structured data", async ({ page }) => {
   await page.goto("/articles/durcir-un-pipeline-github-actions/");
   await expect(
