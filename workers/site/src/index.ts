@@ -33,6 +33,9 @@ function finalize(source: Response, url: URL, env: Env): Response {
   }
   const page = pageOfMarkdown(url.pathname);
   if (page && response.status === 200) {
+    // The asset comes as `text/markdown` with no charset: a browser may then
+    // read the accents as Latin-1.
+    headers.set("Content-Type", MARKDOWN_TYPE);
     // Search engines keep the HTML page, not its Markdown file.
     const canonical = new URL(page, `https://${env.CANONICAL_HOST}`).href;
     headers.set("Link", `<${canonical}>; rel="canonical"`);
