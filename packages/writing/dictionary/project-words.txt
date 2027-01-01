@@ -1,5 +1,11 @@
+aaSSfxxx
+cybersécu
 DCGM
+duoquadragintiens
+kallimero
+Kwon
 Qwen
+recalcul
 SOSP
 tantive
 détokenization
@@ -13,6 +19,7 @@ agentiques
 lmsys
 OASST
 Kahneman
+wildchat
 xhigh
 Convai
 Laya
