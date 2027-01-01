@@ -14,7 +14,7 @@ planned:
   - Capacity planning and inference economics
 tags: [vllm, inference, inference-optimization, llm]
 translationOf: vllm-optimisation-production
-sourceHash: afebc0680d78c4ce
+sourceHash: efcddeb390683b9c
 draft: false
 ---
 
