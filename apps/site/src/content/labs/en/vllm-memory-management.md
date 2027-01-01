@@ -7,7 +7,7 @@ dossier: vllm-production-optimization
 episode: 3
 translationOf: vllm-gestion-memoire-kv-cache
 sourceHash: e20f7a910ea9601f
-draft: true
+draft: false
 ---
 
 In the [previous article](/en/labs/vllm-inference-hardware-limits/), the KV cache never went over 48% usage. Here we move to Qwen3-8B, a model that fills the memory of our A10G, to see how vLLM manages it. By our calculations, there was still room for about 35,000 tokens of KV cache, versus 643,000 with the previous model.

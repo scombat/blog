@@ -7,7 +7,7 @@ date: 2027-01-01
 tags: [vllm, inference, optimisation-inference, llm, gpu]
 dossier: vllm-optimisation-production
 episode: 3
-draft: true
+draft: false
 ---
 
 Dans [l'article précédent](/labs/vllm-inference-contraintes-materielles/), le KV cache n'a jamais dépassé 48 % d'occupation. Nous passons ici à Qwen3-8B, un modèle qui remplit la mémoire de notre A10G, pour voir comment vLLM la gère. D'après nos calculs, il restait encore de la place pour environ 35 000 tokens de KV cache, contre 643 000 avec le modèle précédent.
