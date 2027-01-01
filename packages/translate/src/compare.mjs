@@ -219,12 +219,19 @@ export function compareStructure(fr, en, ctx) {
     }
   }
 
-  // Inline code: commands, identifiers, paths are never translated.
+  // Inline code: as many spans on both sides. A span may hold words to translate (a
+  // label), which nothing tells apart from a command: a changed one is a warning, for
+  // the full reading.
+  if (a.inlineCode.length !== b.inlineCode.length) {
+    errors.push(
+      `inline code: ${a.inlineCode.length} in French, ${b.inlineCode.length} in English`,
+    );
+  }
   for (const code of missing(a.inlineCode, b.inlineCode)) {
-    errors.push(`inline code missing or changed in English: \`${code}\``);
+    warnings.push(`inline code missing or changed in English: \`${code}\``);
   }
   for (const code of missing(b.inlineCode, a.inlineCode)) {
-    errors.push(`inline code not in the French version: \`${code}\``);
+    warnings.push(`inline code not in the French version: \`${code}\``);
   }
 
   // Internal links point to the English pages.

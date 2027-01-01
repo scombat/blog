@@ -181,9 +181,8 @@ export function evaluate(pieces, root, options = {}) {
         ctx,
       );
       warnings.push(
-        ...[...structure.errors, ...structure.warnings].map((m) =>
-          at(en)(`before stamping: ${m}`),
-        ),
+        ...structure.errors.map((m) => at(en)(`before stamping: ${m}`)),
+        ...structure.warnings.map(at(en)),
       );
     } else if (en.raw.sourceHash !== hash) {
       result.state = "stale";
