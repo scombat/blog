@@ -28,7 +28,7 @@ Au démarrage, vLLM répartit la VRAM entre quatre postes :
 - le contexte CUDA et une petite marge de sécurité ;
 - le KV cache, qui reçoit tout le reste.
 
-Le dernier poste est une variable d'ajustement. vLLM charge les poids et exécute une passe à blanc. Il mesure ensuite la mémoire encore libre pour l'attribuer au KV cache[^1]. Avec Qwen2.5-1.5B, le log de l'épisode 2 de notre lab' donne la répartition exacte. Pour Qwen3-8B, nous reprenons les mêmes chiffres en changeant seulement les poids[^2].
+Le dernier poste est une variable d'ajustement. vLLM charge les poids et exécute une passe à blanc. Il mesure ensuite la mémoire encore libre pour l'attribuer au KV cache[^1]. Il la garde tant qu'il tourne, même sans requête. Sur un PC personnel, Ollama ou llama-swap sont plus adaptés : Ollama décharge le modèle après 5 minutes d'inactivité, llama-swap après le délai que l'on configure. Avec Qwen2.5-1.5B, le log de l'épisode 2 de notre lab' donne la répartition exacte. Pour Qwen3-8B, nous reprenons les mêmes chiffres en changeant seulement les poids[^2].
 
 | Poste                             | Qwen2.5-1.5B (mesuré) | Qwen3-8B (estimation) |
 | --------------------------------- | --------------------- | --------------------- |
@@ -137,7 +137,7 @@ Avec le petit modèle, le scheduler s'arrêtait à 256 requêtes (`max_num_seqs`
 
 ## Que se passe-t-il maintenant quand le cache est plein ?
 
-Il faut distinguer deux moments : l'admission d'une nouvelle requête et la croissance de celles qui tournent déjà.
+Le KV cache peut manquer de place quand une nouvelle requête arrive ou pendant que les requêtes en cours grandissent.
 
 À l'admission, le scheduler vérifie que le prompt entier tient dans les blocs libres[^7]. Sinon, la requête attend dans la queue et son TTFT s'allonge. La longueur de la réponse, encore inconnue, reste hors du contrôle.
 
@@ -177,16 +177,16 @@ vLLM identifie chaque bloc plein par un hash, calculé à partir de ses tokens e
 > [!tip] Pour un dev
 > C'est la chaîne de commits de Git. Le hash d'un commit inclut celui de son parent : deux branches au même hash partagent toute leur histoire. Changer un caractère au début change tous les hash suivants.
 
-Cette construction a une conséquence pratique. Une date ou un identifiant de session placé en tête du prompt système invalide tout ce qui suit. Ce qui varie se met à la fin.
+Une date ou un identifiant de session placé en tête du prompt système invalide ainsi tout ce qui suit. Mieux vaut mettre à la fin ce qui varie.
 
 Quand une requête se termine, ses blocs restent en mémoire, marqués comme réutilisables. vLLM les évince seulement quand il a besoin de place, en commençant par les moins récemment utilisés (LRU, Least Recently Used). Au sein d'une même requête, les derniers blocs partent en premier, car le début a plus de chances de resservir.
 
-Le gain porte sur les deux ressources de l'article 2. Côté calcul, le prefill ne traite que la partie nouvelle du prompt. Côté capacité mémoire, un préfixe partagé n'est stocké qu'une fois. Le decode garde la même vitesse : chaque token de la réponse reste à produire.
+On y gagne du calcul et de la mémoire : le prefill traite seulement la partie nouvelle du prompt et un préfixe partagé est stocké une seule fois. Le decode garde la même vitesse : chaque token de la réponse reste à produire.
 
 La préemption en profite également. Une requête qui revient peut retrouver ses anciens blocs, s'ils n'ont pas été évincés entre-temps. Son recalcul est raccourci d'autant.
 
 > [!danger] Pour les plus perspicaces
-> Xoxo à mes amis bidouilleurs de root-me et feu n-pn.info et hwc-crew[^10] ! Nous avons là les conditions idéales d'une _cache-based timing side-channel attack_ qui, d'après mes recherches, ont mené à la [CVE-2025-46570](https://nvd.nist.gov/vuln/detail/CVE-2025-46570) et à l'excellent paper [InputSnatch](https://arxiv.org/abs/2411.18191).
+> Xoxo à mes amis bidouilleurs de root-me et feu n-pn.info et hwc-crew[^10] ! Nous avons là les conditions idéales d'une _cache-based timing side-channel attack_ qui, d'après mes recherches, ont mené à la [CVE-2025-46570](https://nvd.nist.gov/vuln/detail/CVE-2025-46570) et à l'excellent paper [InputSnatch](https://arxiv.org/abs/2411.18191). Un TTFT plus court que prévu révèle qu'un autre a déjà envoyé le même début de prompt.
 
 ## Le lab : prédictions et protocole
 
@@ -202,10 +202,9 @@ Le modèle nous l'impose. vLLM exige que le KV cache puisse contenir au moins un
 
 Le dossier `03-memory`, cette fois, retire la première ligne, ce qui réactive le prefix caching :
 
-```diff
-- --no-enable-prefix-caching
-  --enforce-eager
-  --max-model-len auto
+```text
+--enforce-eager
+--max-model-len auto
 ```
 
 Aux charges `wildchat`, `prefill` et `decode` s'ajoute `prefix`, qui imite cinq applications avec chacune son prompt système : 5 préfixes de 1 536 tokens (24 blocs), 256 tokens propres à chaque requête et 128 tokens de réponse.
@@ -234,7 +233,7 @@ Avant de lancer les deux runs, nous écrivons ce que nous pensons mesurer. Chaqu
 | Combien de temps sépare deux tokens (TPOT), avec une seule requête ?         | `decode`  | Environ 50 ms, jamais moins de 27 ms                        | Pareil                                                |
 | Que se passe-t-il au-delà de 16 requêtes simultanées ?                       | `prefill` | Les suivantes attendent dans la queue                       | Pareil                                                |
 
-Deux précautions encadrent la mesure. Tous les paliers rejouent les mêmes prompts, puisque la graine est fixe. Le cache est vidé avant chacun d'eux, sinon un palier profiterait du travail du précédent. Le rapport compte aussi deux nouvelles grandeurs, les préemptions et le taux de succès du cache, lues dans les métriques de vLLM.
+Tous les paliers rejouent les mêmes prompts, puisque la graine est fixe. Le cache est vidé avant chacun d'eux, sinon un palier profiterait du travail du précédent. Le rapport compte aussi deux nouvelles grandeurs, les préemptions et le taux de succès du cache, lues dans les métriques de vLLM.
 
 Le SLO ne change pas : un TTFT p95 sous 1 s et un TPOT p95 sous 50 ms. Il sera bien plus difficile à tenir. Le plancher théorique du decode passe de 5 à 27 ms par token et l'article 2 mesurait déjà 21 ms de plus que le sien, une énigme réservée au prochain article.
 
@@ -252,7 +251,7 @@ Tous les runs se sont terminés sans une seule requête en échec, pour 4 h 40 d
 | Combien de temps sépare deux tokens de `decode`, avec une seule requête ?   | Environ 50 ms, jamais moins de 27 ms  | 35 ms                                               |
 | Que se passe-t-il au-delà de 16 requêtes `prefill` ?                        | Les suivantes attendent dans la queue | Une 17e entre, les suivantes attendent              |
 
-Les prédictions de mémoire sont les plus proches de la mesure. Nos plus gros écarts portent sur le temps. Nous avions repris les mesures faites avec Qwen2.5-1.5B et elles se transposent mal à un modèle plus gros : le prefill est plus rapide que prévu et le decode dépasse son plancher de 8 ms, contre 21 ms dans l'article 2.
+Nous avons bien prédit la mémoire, beaucoup moins bien le temps. Nous avions repris les mesures faites avec Qwen2.5-1.5B et elles se transposent mal à un modèle plus gros : le prefill est plus rapide que prévu et le decode dépasse son plancher de 8 ms, contre 21 ms dans l'article 2.
 
 Les tableaux complets sont dans le repo, [sans prefix caching](https://github.com/scombat/vllm-lab/blob/main/results/03-memory-baseline/summary.md) et [avec](https://github.com/scombat/vllm-lab/blob/main/results/03-memory/summary.md).
 
@@ -282,11 +281,11 @@ Sans partage, 19 requêtes `prefix` au maximum tournent ensemble et les autres a
 
 À 64 requêtes simultanées, le serveur en termine 5 par seconde au lieu de 1,25, soit quatre fois plus. Le TTFT p95 tombe de 41 à 4 s et le TPOT p95 de 130 à 95 ms. Passer à 128 n'apporte plus rien : le débit stagne et le TTFT p95 remonte à 16 s.
 
-Le SLO, lui, lâche bien avant la mémoire. À 4 requêtes simultanées, 95 % le respectent avec le cache contre 50 % sans. À 16, il en reste 28 % avec le cache et aucune sans. À partir de 32, plus aucune ne le tient dans les deux cas.
+Notre SLO lâche bien avant la mémoire. Avec le cache, 95 % des requêtes le respectent à 4 requêtes simultanées et encore 28 % à 16, contre 50 % puis aucune sans cache. Plus personne ne le tient à partir de 32.
 
-Le cache coûte-t-il quelque chose quand il ne sert pas ? Sur `prefill`, sans aucun début commun, le taux de succès est nul et les deux runs se tiennent à 3 % près. Nous n'avons mesuré aucun surcoût.
+Nous avons aussi vérifié ce que coûte le cache quand il ne sert pas. Sur `prefill`, sans aucun début commun, le taux de succès est nul et les deux runs se tiennent à 3 % près : aucun surcoût visible.
 
-Les requêtes préemptées, elles, n'en ont pas profité. À 64 requêtes `decode`, nous comptons 858 préemptions avec le cache contre 854 sans, pour un débit presque identique (757 et 752 tokens par seconde). Notre hypothèse : quand la mémoire est pleine, les blocs libérés sont aussitôt repris par les autres requêtes.
+Le cache n'a presque rien changé pour les requêtes préemptées. À 64 requêtes `decode`, nous comptons 858 préemptions avec le cache contre 854 sans, pour un débit presque identique (757 et 752 tokens par seconde). Je pense que, la mémoire étant pleine, les autres requêtes reprennent aussitôt les blocs libérés. Je ne l'ai pas vérifié.
 
 ## Ce que l'on en retient pour la production
 
