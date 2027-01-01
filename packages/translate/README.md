@@ -42,7 +42,8 @@ stamps them all again.
 - code blocks: count, language, and content outside comments (`#`, `//`, `--`, `/* */`,
   `<!-- -->` by language; a `diff lang=…` block uses the inner language). Mermaid and math
   blocks are prose: only their count is compared;
-- inline code (commands, identifiers, paths are never translated);
+- inline code: the number of spans (a changed span is a warning: commands, identifiers and
+  paths are never translated, a label can be);
 - images (the same files, whatever the relative path and the alt text);
 - internal links: each French link must have its English counterpart (`ctx.expectedLink`);
 - `tags` (the English tags of the glossary), `highlight` (present in both or neither), the

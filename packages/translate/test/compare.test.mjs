@@ -84,7 +84,10 @@ test("a faithful translation passes", () => {
 test("each structural difference is an error", () => {
   const cases = [
     [enBody.replace("pnpm install", "npm install"), /code block 1 differs/],
-    [enBody.replace("`pnpm ci`", "`pnpm  ci`"), /inline code missing/],
+    [
+      enBody.replace("`pnpm ci`", "pnpm ci"),
+      /inline code: 1 in French, 0 in English/,
+    ],
     [enBody.replace("## Why", "### Why"), /heading level h3/],
     [enBody.replace("[!note]", "[!tip]"), /callouts/],
     [
@@ -102,6 +105,23 @@ test("each structural difference is an error", () => {
     const r = compareStructure(fr(), en({}, body), ctx);
     assert.match(r.errors.join("\n"), error, String(error));
   }
+});
+
+test("a changed inline code is a warning: it may be a translated label", () => {
+  const r = compareStructure(
+    fr(),
+    en({}, enBody.replace("`pnpm ci`", "`feline`")),
+    ctx,
+  );
+  assert.deepEqual(r.errors, []);
+  assert.match(
+    r.warnings.join("\n"),
+    /inline code missing or changed in English: `pnpm ci`/,
+  );
+  assert.match(
+    r.warnings.join("\n"),
+    /inline code not in the French version: `feline`/,
+  );
 });
 
 test("tags follow the glossary, list fields keep their length", () => {

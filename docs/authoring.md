@@ -286,6 +286,10 @@ footnotes, tables, formulas and callouts stay the same; headings keep their leve
 links point to the English pages (`/en/...`, English slugs, English tags), or keep the French
 link while the target has no English version.
 
+Inline code that holds a label (`félin`) is translated like the text. `translate:check` cannot
+tell it from a command, so a changed span is a warning to check while reading; a missing or an
+extra span still blocks the stamp.
+
 ### The source hash
 
 `sourceHash` is the fingerprint of the French version the English file translates: its body and
