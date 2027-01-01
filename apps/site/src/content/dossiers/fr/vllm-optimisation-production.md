@@ -6,6 +6,12 @@ status: ongoing
 showPlanned: true
 planned:
   - Scheduling, batching et optimisation du prefill
+  - La quantification
+  - Le speculative decoding
+  - Parallélisation et inférence distribuée
+  - Disaggregated serving
+  - Architecture de production
+  - Capacity planning et économie de l'inférence
 tags: [vllm, inference, optimisation-inference, llm]
 draft: false
 ---
