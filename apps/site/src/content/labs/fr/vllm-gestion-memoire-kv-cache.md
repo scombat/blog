@@ -208,7 +208,7 @@ Le dossier `03-memory`, cette fois, retire la première ligne, ce qui réactive 
   --max-model-len auto
 ```
 
-Aux charges `wildchat`, `prefill` et `decode` s'ajoute `prefix`, qui imite cinq applications avec chacune son prompt système : 5 préfixes de 1 536 tokens (24 blocs), 256 tokens propres à chaque requête et 128 tokens de réponse au maximum.
+Aux charges `wildchat`, `prefill` et `decode` s'ajoute `prefix`, qui imite cinq applications avec chacune son prompt système : 5 préfixes de 1 536 tokens (24 blocs), 256 tokens propres à chaque requête et 128 tokens de réponse.
 
 Sur cette charge, une requête occupe 30 blocs. Sans partage, il en tient 18. Avec partage, les cinq préfixes occupent 120 blocs une fois pour toutes et chaque requête n'en ajoute que 6 :
 
@@ -240,17 +240,17 @@ Le SLO ne change pas : un TTFT p95 sous 1 s et un TPOT p95 sous 50 ms. Il sera b
 
 ## Les résultats
 
-Les deux runs se sont terminés sans une seule requête en échec, pour 3 h 46 de GPU et un peu moins de 4 dollars. Reprenons nos questions avec la mesure en face :
+Tous les runs se sont terminés sans une seule requête en échec, pour 4 h 40 de GPU et un peu moins de 5 dollars. Reprenons nos questions avec la mesure en face :
 
-| Question                                                                    | Prédiction                            | Mesure                                                             |
-| --------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------ |
-| Combien de requêtes `prefix` tiennent en même temps, sans prefix caching ?  | Environ 18                            | 19                                                                 |
-| Et avec le prefix caching ?                                                 | Environ 70                            | 64, le maximum envoyé par le bench, avec un KV cache rempli à 91 % |
-| Combien de temps une requête `prefix` seule attend-elle son premier token ? | Environ 620 ms                        | Environ 460 ms                                                     |
-| Et quand le prompt système est déjà en cache ?                              | Environ 90 ms                         | Environ 110 ms                                                     |
-| À combien de requêtes simultanées `decode` fait-il déborder le KV cache ?   | 32                                    | 32                                                                 |
-| Combien de temps sépare deux tokens de `decode`, avec une seule requête ?   | Environ 50 ms, jamais moins de 27 ms  | 35 ms                                                              |
-| Que se passe-t-il au-delà de 16 requêtes `prefill` ?                        | Les suivantes attendent dans la queue | Une 17e entre, les suivantes attendent                             |
+| Question                                                                    | Prédiction                            | Mesure                                              |
+| --------------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------- |
+| Combien de requêtes `prefix` tiennent en même temps, sans prefix caching ?  | Environ 18                            | 19                                                  |
+| Et avec le prefix caching ?                                                 | Environ 70                            | 64 sans préemption, jusqu'à 86 avec des préemptions |
+| Combien de temps une requête `prefix` seule attend-elle son premier token ? | Environ 620 ms                        | Environ 450 ms                                      |
+| Et quand le prompt système est déjà en cache ?                              | Environ 90 ms                         | Environ 100 ms                                      |
+| À combien de requêtes simultanées `decode` fait-il déborder le KV cache ?   | 32                                    | 32                                                  |
+| Combien de temps sépare deux tokens de `decode`, avec une seule requête ?   | Environ 50 ms, jamais moins de 27 ms  | 35 ms                                               |
+| Que se passe-t-il au-delà de 16 requêtes `prefill` ?                        | Les suivantes attendent dans la queue | Une 17e entre, les suivantes attendent              |
 
 Les prédictions de mémoire sont les plus proches de la mesure. Nos plus gros écarts portent sur le temps. Nous avions repris les mesures faites avec Qwen2.5-1.5B et elles se transposent mal à un modèle plus gros : le prefill est plus rapide que prévu et le decode dépasse son plancher de 8 ms, contre 21 ms dans l'article 2.
 
@@ -260,13 +260,13 @@ Les tableaux complets sont dans le repo, [sans prefix caching](https://github.co
 
 Au démarrage, vLLM annonce 552 blocs, soit 35 328 tokens. Nous en attendions 540 : l'écart est de 2 %. Les chiffres de cette section viennent du run sans prefix caching.
 
-![Occupation maximale du KV cache et nombre de préemptions par palier, sans prefix caching : le cache est plein à 32 requêtes pour decode et prefill, les préemptions s'envolent à 64 pour decode et wildchat.](./vllm-gestion-memoire-kv-cache/memory.svg "Occupation du KV cache et préemptions par palier")
+![Occupation maximale du KV cache et nombre de préemptions par palier, sans prefix caching : le cache est plein à 32 requêtes pour decode, prefill et prefix, les préemptions s'envolent à 64 pour decode et wildchat.](./vllm-gestion-memoire-kv-cache/memory.svg "Occupation du KV cache et préemptions par palier")
 
 `decode` montre l'overcommit à l'œuvre. À 32 requêtes, tous les prompts entrent sans difficulté, avec 4 blocs chacun. En fin de réponse, chaque requête en occupe 19 et le KV cache ne peut en loger que 29 (552 ÷ 19). Trois requêtes sont de trop à chaque vague de 32. Le bench envoie l'équivalent de dix vagues et vLLM compte 30 préemptions.
 
 À ce palier, le prix reste modéré. Le TPOT p95 passe de 42 à 49 ms et le débit monte encore, de 379 à 636 tokens par seconde. Le goodput recule pourtant de 0,38 à 0,13 requête par seconde, car le TTFT p95 dépasse la seconde autorisée par notre SLO.
 
-À 64 requêtes, nous retrouvons le thrashing : 854 préemptions pour 640 requêtes. Deux fois plus de requêtes simultanées rapportent seulement 18 % de débit. Le TPOT p95 double, à 102 ms, et le TTFT p95 atteint 31 s. Les conversations de `wildchat` suivent la même pente, avec 6 préemptions à 32 requêtes et 701 à 64.
+À 64 requêtes, nous retrouvons le thrashing : 854 préemptions pour 640 requêtes. Deux fois plus de requêtes simultanées rapportent seulement 18 % de débit. Le TPOT p95 double (102 ms) et le TTFT p95 atteint 31 s. Les conversations de `wildchat` suivent la même pente, avec 6 préemptions à 32 requêtes et 701 à 64.
 
 `prefill` bloque dès l'admission. Un prompt de 2 000 tokens occupe 32 blocs et 17 prompts tiennent dans le KV cache, un de plus que prévu : le scheduler ne tient pas encore compte de la réponse. Chaque requête réclame ensuite un 33e bloc et la dernière arrivée est préemptée. Entre 32 et 64 requêtes, le débit ne bouge plus (environ 1,25 requête par seconde) et le TTFT p95 passe de 14 à 39 s.
 
@@ -276,13 +276,13 @@ Le recalcul coûte un peu moins cher que notre estimation. Le GPU traite ici un 
 
 Le taux de succès du cache suit la formule : 42,9 % à une requête et 85,0 % à 64.
 
-Sans partage, 19 requêtes `prefix` tournent ensemble et les autres attendent. Avec partage, les 64 requêtes du bench tiennent toutes dans un KV cache rempli à 91 %. Nos 70 places sont crédibles, il faudrait un palier de plus pour les vérifier.
+Sans partage, 19 requêtes `prefix` au maximum tournent ensemble et les autres attendent. Avec partage, les 64 requêtes du palier tiennent toutes dans un KV cache rempli à 92 %, sans une seule préemption. À 128 requêtes, il déborde : le scheduler en fait tourner jusqu'à 86 et nous comptons 195 préemptions. Avec les 552 blocs mesurés, notre formule donne 72 requêtes complètes, entre ces deux paliers.
 
-![Charge prefix avec et sans prefix caching : 64 requêtes en cours au lieu de 19, un TTFT p95 de 4 s au lieu de 33 s au palier de 64 requêtes.](./vllm-gestion-memoire-kv-cache/prefix.svg "La charge prefix, avec et sans prefix caching")
+![Charge prefix avec et sans prefix caching : 64 requêtes en cours au lieu de 19 et un TTFT p95 de 4 s au lieu de 41 s au palier de 64 ; 86 requêtes en cours et 16 s au palier de 128.](./vllm-gestion-memoire-kv-cache/prefix.svg "La charge prefix, avec et sans prefix caching")
 
-À 64 requêtes simultanées, le serveur en termine 5,7 par seconde au lieu de 1,55, soit 3,7 fois plus. Le TTFT p95 tombe de 33 à 4 s. Notre SLO d'une seconde reste dépassé à partir de 16 requêtes : le prefix caching repousse la saturation sans la supprimer.
+À 64 requêtes simultanées, le serveur en termine 5 par seconde au lieu de 1,25, soit quatre fois plus. Le TTFT p95 tombe de 41 à 4 s et le TPOT p95 de 130 à 95 ms. Passer à 128 n'apporte plus rien : le débit stagne et le TTFT p95 remonte à 16 s.
 
-Ce run a aussi révélé un défaut de notre protocole. Nous avions demandé 128 tokens de réponse pour `prefix`, or le modèle peut s'arrêter avant. Les réponses font 80 tokens en moyenne et certaines se limitent à quelques tokens. La comparaison reste juste, puisque la moyenne est la même dans les deux runs à 64 requêtes. Le TPOT p95 et le goodput de cette charge sont en revanche inexploitables, nous les laissons de côté.
+Le SLO, lui, lâche bien avant la mémoire. À 4 requêtes simultanées, 95 % le respectent avec le cache contre 50 % sans. À 16, il en reste 28 % avec le cache et aucune sans. À partir de 32, plus aucune ne le tient dans les deux cas.
 
 Le cache coûte-t-il quelque chose quand il ne sert pas ? Sur `prefill`, sans aucun début commun, le taux de succès est nul et les deux runs se tiennent à 3 % près. Nous n'avons mesuré aucun surcoût.
 
@@ -298,13 +298,13 @@ Les requêtes préemptées, elles, n'en ont pas profité. À 64 requêtes `decod
 
 **Isoler les clients.** Un cache partagé laisse une trace mesurable : une réponse plus rapide révèle qu'un autre a déjà envoyé le même début de prompt. vLLM accepte un `cache_salt` par requête, ajouté au hash du premier bloc, qui réserve le partage aux requêtes de même sel[^12].
 
-Ces chiffres valent pour un modèle dense en BF16 sur un seul GPU, avec des charges en partie synthétiques. Dans `decode` et `prefill`, toutes les réponses ont la même longueur, ce qui aggrave la pression : les requêtes d'une même vague grandissent ensemble et réclament leurs derniers blocs au même moment. Un trafic réel étale ces pics.
+Ces chiffres valent pour un modèle dense en BF16 sur un seul GPU, avec des charges en partie synthétiques. Sauf dans `wildchat`, toutes les réponses ont la même longueur, ce qui aggrave la pression : les requêtes d'une même vague grandissent ensemble et réclament leurs derniers blocs au même moment. Un trafic réel étale ces pics.
 
 ## Conclusion
 
 La capacité d'un serveur vLLM se calcule par une division : la mémoire laissée par les poids, rapportée à celle qu'occupe une requête. PagedAttention rend ce calcul presque exact, en ramenant le gaspillage à moins d'un bloc par requête. Le prefix caching réduit ensuite le diviseur, puisqu'un début commun est payé une seule fois.
 
-La mesure confirme ce calcul : 552 blocs pour 540 prévus et 3,7 fois plus de requêtes servies par seconde grâce aux préfixes communs. Nos prédictions de temps étaient moins bonnes (je me suis encore un peu trompé !).
+La mesure confirme ce calcul : 552 blocs pour 540 prévus et quatre fois plus de requêtes servies par seconde grâce aux préfixes communs. Nos prédictions de temps étaient moins bonnes (je me suis encore un peu trompé !).
 
 Le prochain article sera consacré au scheduler et à son budget de tokens. Il retirera aussi `--enforce-eager`, pour chercher l'origine des millisecondes de trop dans le decode.
 
