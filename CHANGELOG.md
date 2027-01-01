@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.2.0](https://github.com/scombat/blog/compare/v1.1.0...v1.2.0) (2027-01-01)
+
+
+### Contenus
+
+* announce the next vLLM labs in the series ([#76](https://github.com/scombat/blog/issues/76)) ([63539cf](https://github.com/scombat/blog/commit/63539cfff1a15534130b94a567ce4eead8ce137b))
+* publish the vLLM memory management lab ([#75](https://github.com/scombat/blog/issues/75)) ([49b26c9](https://github.com/scombat/blog/commit/49b26c92516685948e6d6a2ad8f5e7a58c648ad7))
+
+
+### Features
+
+* **site:** build a Markdown version of each page ([#70](https://github.com/scombat/blog/issues/70)) ([eb080d0](https://github.com/scombat/blog/commit/eb080d07bbec056713f1eaa10fe9c991afd29660))
+* **site:** name the site and its author in the home structured data ([#69](https://github.com/scombat/blog/issues/69)) ([31cd2e5](https://github.com/scombat/blog/commit/31cd2e573d1ce783ac1b436696da7784cc539ef4))
+* **site:** name the translation of every page in the sitemap ([#74](https://github.com/scombat/blog/issues/74)) ([09cdaa6](https://github.com/scombat/blog/commit/09cdaa6631049a5c805613576c1fd49b3f94e57e))
+* **site:** publish llms.txt in both languages ([#72](https://github.com/scombat/blog/issues/72)) ([a7a0716](https://github.com/scombat/blog/commit/a7a07165d56c722613a09ec176d1244fd29ec229))
+* **site:** serve favicon.ico and the Apple touch icon ([#73](https://github.com/scombat/blog/issues/73)) ([92dfa70](https://github.com/scombat/blog/commit/92dfa70e74eb471abb27fb37603d78965fb5e79b))
+
+
+### Bug Fixes
+
+* **ci:** try terraform init again when a provider download fails ([#68](https://github.com/scombat/blog/issues/68)) ([78356d2](https://github.com/scombat/blog/commit/78356d2eca47a2b43ae36da551cca637153d43ba))
+* **ci:** wait up to three minutes for a new PR environment ([#65](https://github.com/scombat/blog/issues/65)) ([bc46848](https://github.com/scombat/blog/commit/bc468487c484c8c4c9cdfbadd3beb3325346147d))
+* **site:** say a Markdown file asked directly is UTF-8 ([#71](https://github.com/scombat/blog/issues/71)) ([eee4c86](https://github.com/scombat/blog/commit/eee4c86371c5f1f7eebee57ff4433641e1ae0b22))
+
 ## [1.1.0](https://github.com/scombat/blog/compare/v1.0.0...v1.1.0) (2026-12-29)
 
 
