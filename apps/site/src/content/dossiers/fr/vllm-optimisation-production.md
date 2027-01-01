@@ -5,7 +5,6 @@ date: 2026-12-13
 status: ongoing
 showPlanned: true
 planned:
-  - La gestion de la mémoire
   - Scheduling, batching et optimisation du prefill
 tags: [vllm, inference, optimisation-inference, llm]
 draft: false

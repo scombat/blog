@@ -5,11 +5,10 @@ date: 2026-12-13
 status: ongoing
 showPlanned: true
 planned:
-  - Memory management
   - Scheduling, batching and prefill optimization
 tags: [vllm, inference, inference-optimization, llm]
 translationOf: vllm-optimisation-production
-sourceHash: e0bb2789f8617e67
+sourceHash: afebc0680d78c4ce
 draft: false
 ---
 
