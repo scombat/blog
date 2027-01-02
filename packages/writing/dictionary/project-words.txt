@@ -41,3 +41,4 @@ désidentifiés
 réidentification
 NFKC
 IBAN
+Sarathi
